@@ -46,7 +46,9 @@ pub static MENU: LazyLock<MenuSection> = LazyLock::new(|| {
     ]));
   // for testing, so only where it does anything
   let menu = if cfg!(debug_assertions) {
-    menu.section(MenuSection::new("Modes").configs(vec![crate::configs::ALL_MODES_OPEN.display()]))
+    menu
+      .section(MenuSection::new("Modes").configs(vec![crate::configs::ALL_MODES_OPEN.display()]))
+      .section(MenuSection::new("Scenes").configs(vec![frontbox_console::EDITOR_PREVIEW.display()]))
   } else {
     menu
   };

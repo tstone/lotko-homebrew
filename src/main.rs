@@ -141,6 +141,8 @@ async fn main() {
         ),
       ),
     ));
+    // for writing scenes, so not in a build that's played
+    let editor_preview = cfg!(debug_assertions).then(|| console.editor_preview());
     app.tracer(console);
     app.system(DmdMenuSystem::new(
       MenuSwitches {
@@ -268,6 +270,9 @@ async fn main() {
           start_button::SWITCH.q(),
         ),
     );
+    if let Some(editor_preview) = editor_preview {
+      app.system(editor_preview);
+    }
     app.system(
       CompetitiveGame::new(
         4,

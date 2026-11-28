@@ -21,6 +21,9 @@ const WITHER_AFTER: Duration = Duration::from_secs(15);
 /// The chance a wither that's due takes the last bloom
 const WITHER_CHANCE: f64 = 0.5;
 
+/// The chance a bloom spreads back to a neighbor that already bloomed, lighting it again for a bonus hit
+const RELIGHT_CHANCE: f64 = 0.35;
+
 /// LEDs on the arc ramp, which show the progress
 const ARC_LEDS: usize = 18;
 
@@ -32,12 +35,17 @@ const BASIN_Z: i8 = 10;
 /// completes it. Going 15 seconds without a bloom has an even chance to wither the last one, along with the spread it
 /// gave.
 ///
+/// A bloom has a chance to spread to each neighbor that already bloomed, which flashes again. Hitting it scores a mode
+/// shot, and it stays bloomed.
+///
 /// Every bloom fills a sixth of the arc ramp.
 pub struct MeridianBasinsMode {
   run: ModeRun,
   seeds: Vec<MainShot>,
   /// In the order they bloomed, so the last one withers first
   bloomed: Vec<MainShot>,
+  /// Bloomed shots lit again by a later bloom, for a bonus hit
+  relit: Vec<MainShot>,
   wither_timer: Option<u64>,
   progress_scene: ScenePlayer,
 }
@@ -52,6 +60,7 @@ impl MeridianBasinsMode {
       run: ModeRun::new(Mode::MeridianBasins, REQUIRED_HITS),
       seeds,
       bloomed: Vec::new(),
+      relit: Vec::new(),
       wither_timer: None,
       progress_scene: ScenePlayer::new(Self::progress_scene(0)),
     }
@@ -87,13 +96,22 @@ impl MeridianBasinsMode {
       .collect()
   }
 
-  /// The hit shot blooms, and any further hits from a spore burst bloom other lit shots
+  /// The hit shot blooms, or scores its bonus if it was relit, and any further hits from a spore burst bloom other lit
+  /// shots
   fn on_shot_hit(&mut self, shot: MainShot, ctx: &SystemContext) {
-    if !self.is_lit(shot) {
+    let relit = self.relit.contains(&shot);
+    if !relit && !self.is_lit(shot) {
       return;
     }
     let hits = ctx.systems.expect::<SporesSystem>().mode_shot(ctx.into());
-    self.bloom(shot, ctx);
+    if relit {
+      self.relit.retain(|other| *other != shot);
+      log::info!("MeridianBasins: {shot:?} hit while relit");
+      ctx.play_scene(&Self::bloom_scene(shot));
+      ctx.play_sfx(sounds::GUITAR_SWELL);
+    } else {
+      self.bloom(shot, ctx);
+    }
     self.bloom_random(hits - 1, ctx);
     self.after_blooms(hits, ctx);
   }
@@ -120,6 +138,29 @@ impl MeridianBasinsMode {
     );
     ctx.play_scene(&Self::bloom_scene(shot));
     ctx.play_sfx(sounds::GUITAR_SWELL);
+    self.relight_neighbors(shot, rand::random_bool);
+  }
+
+  /// Relights each bloomed neighbor that isn't relit yet, when `roll` passes
+  fn relight_neighbors(&mut self, shot: MainShot, mut roll: impl FnMut(f64) -> bool) {
+    for neighbor in shot.neighbors() {
+      if self.bloomed.contains(&neighbor) && !self.relit.contains(&neighbor) && roll(RELIGHT_CHANCE) {
+        log::info!("MeridianBasins: {shot:?} spread back to {neighbor:?}");
+        self.relit.push(neighbor);
+      }
+    }
+  }
+
+  /// A relit shot stays lit only while it's bloomed and next to another bloom
+  fn drop_stale_relit(&mut self) {
+    let bloomed = &self.bloomed;
+    self.relit.retain(|shot| {
+      bloomed.contains(shot)
+        && shot
+          .neighbors()
+          .iter()
+          .any(|neighbor| bloomed.contains(neighbor))
+    });
   }
 
   fn after_blooms(&mut self, hits: u8, ctx: &SystemContext) {
@@ -148,6 +189,7 @@ impl MeridianBasinsMode {
       return;
     }
     self.bloomed.pop();
+    self.drop_stale_relit();
     log::info!(
       "MeridianBasins: {shot:?} withered, {} left",
       self.bloomed.len()
@@ -168,7 +210,7 @@ impl MeridianBasinsMode {
   fn render(&mut self, ctx: &SystemContext) {
     for shot in MainShot::ALL {
       let leds = shot.hex_center();
-      if self.is_lit(shot) {
+      if self.is_lit(shot) || self.relit.contains(&shot) {
         ctx.declare_lights_flashing(leds, BASIN_Z, *MODE_COLOR);
       } else {
         ctx.undeclare_lights(leds, BASIN_Z);
@@ -278,6 +320,36 @@ mod tests {
     mode.bloomed.pop();
     assert!(!mode.is_lit(MainShot::DomeRamp));
     assert!(mode.is_lit(MainShot::LeftOrbit));
+  }
+
+  #[test]
+  fn a_bloom_can_relight_a_bloomed_neighbor() {
+    let mut mode = mode(&[MainShot::LeftOrbit, MainShot::RightOrbit]);
+    mode.bloomed.push(MainShot::LeftOrbit);
+    mode.bloomed.push(MainShot::DomeRamp);
+    mode.relight_neighbors(MainShot::DomeRamp, |_| true);
+    assert_eq!(mode.relit, vec![MainShot::LeftOrbit]);
+    assert!(!mode.is_lit(MainShot::LeftOrbit));
+  }
+
+  #[test]
+  fn a_failed_roll_relights_nothing() {
+    let mut mode = mode(&[MainShot::LeftOrbit, MainShot::RightOrbit]);
+    mode.bloomed.push(MainShot::LeftOrbit);
+    mode.bloomed.push(MainShot::DomeRamp);
+    mode.relight_neighbors(MainShot::DomeRamp, |_| false);
+    assert!(mode.relit.is_empty());
+  }
+
+  #[test]
+  fn withering_drops_the_relight_it_gave() {
+    let mut mode = mode(&[MainShot::LeftOrbit, MainShot::RightOrbit]);
+    mode.bloomed.push(MainShot::LeftOrbit);
+    mode.bloomed.push(MainShot::DomeRamp);
+    mode.relit.push(MainShot::LeftOrbit);
+    mode.bloomed.pop();
+    mode.drop_stale_relit();
+    assert!(mode.relit.is_empty());
   }
 
   #[test]

@@ -18,7 +18,8 @@ Growth spreading. The forest's seeds take root in the city's basins, and spread 
 1. At the start, 2 of the 6 main shots are seeded at random. They flash yellow, the farm's grow lights.
 2. Hit a flashing shot and it blooms: green energy bursts from it, and its hex goes dark, as it's done.
 3. A bloom spreads to the shots on either side, which start flashing. The outer orbits only have one neighbor, so the
-   middle shots spread further.
+   middle shots spread further. A neighbor that already bloomed has a 35% chance to be spread to: it flashes again,
+   and hitting it scores a mode shot. It stays bloomed, so it doesn't add progress.
 4. Bloom all 6 shots to complete the mode. That's always 6 hits, and there's always a flashing shot until then.
 5. Going 15 seconds without a bloom has an even chance to wither the last one: it goes back to flashing, and the
    shots it spread to go dark unless another bloom or a seed still lights them. If it's spared, it gets another chance

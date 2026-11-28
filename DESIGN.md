@@ -246,6 +246,7 @@ orbit) plus the drops. The pops, pop targets and vertical spinner are left to th
 - 2 main shots are seeded at random, flashing yellow: the farm's grow lights.
 - Hitting a flashing shot blooms it (it goes dark, as it's done), and the growth spreads to the shots on either side, which start
   flashing. The outer orbits have only one neighbor.
+- A neighbor that already bloomed has a 35% chance to flash again, as a bonus mode shot that adds no progress.
 - Every 15 seconds without a bloom, there's an even chance the last one withers back to flashing, along with the
   spread it gave.
 - Each hit of a Root Lash blooms a flashing shot at random.

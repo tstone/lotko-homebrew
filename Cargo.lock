@@ -1146,6 +1146,7 @@ dependencies = [
  "frontbox-gfx",
  "frontbox-lighting",
  "frontbox-scene",
+ "frontbox-sound",
  "log",
  "serde",
  "serde_json",

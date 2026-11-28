@@ -1,5 +1,6 @@
 - Hydrocore mode hexes should flash faster as time runs out
 - Nice to have: After completing a mode it can be attempted again, but harder
+- Roots grant score multipliers
 
 # Decisions to confirm
 

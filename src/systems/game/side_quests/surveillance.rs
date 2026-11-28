@@ -1,7 +1,7 @@
 use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
 use frontbox_pinball::tags::Playfield;
-use frontbox_pinball::{BallManagerExt, GameManagerExt, TurnPhase};
+use frontbox_pinball::{BallManagerExt, ScoreExt, TurnPhase};
 use frontbox_sound::SoundSystemExt;
 
 use crate::hardware::main_shot::MainShotHit;

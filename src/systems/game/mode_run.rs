@@ -1,6 +1,6 @@
 use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
-use frontbox_pinball::{BallSaveExt, GameManagerExt, ScoopEjected, ScoopSystem};
+use frontbox_pinball::{BallSaveExt, ScoopEjected, ScoopSystem, ScoreExt};
 use frontbox_sound::{CalloutCompleted, SoundSystemExt};
 
 use crate::hardware::lower_scoop::Lower;

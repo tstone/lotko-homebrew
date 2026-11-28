@@ -3,7 +3,7 @@
 use std::sync::LazyLock;
 
 use frontbox_core::prelude::*;
-use frontbox_pinball::{GameManager, Leaderboard, LeaderboardValue, LeaderboardsSystem};
+use frontbox_pinball::{GameManagerExt, Leaderboard, LeaderboardValue, LeaderboardsSystem};
 
 use crate::systems::game::Mode;
 
@@ -82,8 +82,7 @@ pub fn mini_wizard_total(mode: Mode) -> Option<&'static Leaderboard<u64>> {
 /// can be submitted each time it goes up.
 pub fn submit<T: LeaderboardValue>(board: &Leaderboard<T>, value: T, ctx: &SystemContext) {
   let player = ctx
-    .systems
-    .get_dyn::<dyn GameManager>()
+    .game_manager()
     .and_then(|game| Some(game.session()?.current_player()));
   let Some(player) = player else {
     return;

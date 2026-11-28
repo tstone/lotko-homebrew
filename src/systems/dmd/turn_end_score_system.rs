@@ -1,6 +1,6 @@
 use frontbox_core::prelude::*;
 use frontbox_gfx::scene::Value;
-use frontbox_pinball::{GameManagerExt, TurnEnding};
+use frontbox_pinball::{ScoreExt, TurnEnding};
 use frontbox_sound::SoundSystemExt;
 
 use crate::hardware::cabinet::DoubleFlipped;
@@ -26,15 +26,11 @@ impl TurnEndScoreSystem {
 
   fn on_turn_ending(&mut self, turn_ending: &TurnEnding, ctx: &SystemContext) {
     let score = ctx
-      .game_manager()
-      .and_then(|game| {
-        game
-          .session()
-          .and_then(|state| state.current_player_score())
-      })
+      .score_system()
+      .and_then(|score| score.current_score())
       .unwrap_or(0);
 
-    let label = format!("PLAYER {}", turn_ending.current_player + 1);
+    let label = format!("PLAYER {}", turn_ending.player + 1);
     self.screen.show(
       [("label", label.into()), ("score", Value::Int(score as i64))],
       ctx,

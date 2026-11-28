@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use frontbox_core::prelude::*;
 use frontbox_pinball::{
-  BallManagerExt, GameManagerExt, PlayerEntry, ScoopBallEntered, ScoopEntry, ScoopSystem, TurnPhase,
+  BallManagerExt, PlayerEntry, ScoopBallEntered, ScoopEntry, ScoopSystem, ScoreExt, TurnPhase,
 };
 use frontbox_sound::SoundSystemExt;
 

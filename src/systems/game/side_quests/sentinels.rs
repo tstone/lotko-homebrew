@@ -1,6 +1,6 @@
 use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
-use frontbox_pinball::{GameManagerExt, TurnPhase};
+use frontbox_pinball::{ScoreExt, TurnPhase};
 use frontbox_sound::SoundSystemExt;
 
 use crate::hardware::drop_bank::{self, DropBankCleared, DropBankSystem, DropBankTargetHit};

@@ -2,9 +2,7 @@ use std::sync::LazyLock;
 
 use frontbox_core::prelude::*;
 use frontbox_pinball::tags::*;
-use frontbox_pinball::{
-  GameManagerExt, ScoopBallEntered, ScoopEjectStarted, ScoopEntry, ScoopSystem,
-};
+use frontbox_pinball::{ScoopBallEntered, ScoopEjectStarted, ScoopEntry, ScoopSystem, ScoreExt};
 use frontbox_sound::SoundSystemExt;
 
 use crate::hardware::arc_ramp;

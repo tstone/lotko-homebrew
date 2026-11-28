@@ -2,7 +2,7 @@ use frontbox_core::prelude::*;
 use frontbox_gfx::scene::NumberFormat;
 use frontbox_lighting::prelude::*;
 use frontbox_pinball::{
-  ExtraBallGranted, ExtraBallUsed, GameManagerExt, TurnStartReason, TurnStarting,
+  ExtraBallGranted, ExtraBallUsed, GameManagerExt, ScoreExt, TurnStartReason, TurnStarting,
 };
 
 use crate::hardware::trough::DRAIN_LED;

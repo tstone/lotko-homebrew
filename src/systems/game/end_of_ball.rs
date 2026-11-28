@@ -47,11 +47,11 @@ impl System for EndOfBallSystem {
         .start(Continue, Duration::from_millis(500).once());
     } else if let Some(GameEnding { reason, .. }) = routine.downcast_ref::<GameEnding>() {
       // the forest promises to be back once it has taken enough of the city, as the last player to play left it. Their
-      // `ModeManager` is in their group, which this system (at the top level) has to name to reach.
-      let last_player_group = ctx
+      // `ModeManager` is in their team's group, which this system (at the top level) has to name to reach.
+      let last_team_group = ctx
         .game_manager()
-        .and_then(|game| game.player_group(game.session()?.current_player()));
-      let overgrown = last_player_group
+        .and_then(|game| game.team_group(game.session()?.current_team()?));
+      let overgrown = last_team_group
         .and_then(|group| ctx.systems.get_in::<ModeManager>(group))
         .is_some_and(|modes| modes.districts_completed() >= HIGH_OVERGROWTH);
       if overgrown && *reason != GameEndReason::SlamTilted {

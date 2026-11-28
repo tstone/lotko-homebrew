@@ -1,6 +1,6 @@
 use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
-use frontbox_pinball::GameManagerExt;
+use frontbox_pinball::ScoreExt;
 use frontbox_sound::SoundSystemExt;
 use rand::prelude::IndexedRandom;
 

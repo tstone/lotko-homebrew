@@ -29,6 +29,9 @@ use crate::systems::dmd::*;
 use crate::systems::game::*;
 use crate::systems::non_game::*;
 
+/// The game type where everyone plays together, as the menu names it
+const CO_OP_GAME_TYPE: &str = "Co-op";
+
 #[tokio::main]
 async fn main() {
   let virtual_mode = std::env::var("VIRTUAL").is_ok();
@@ -168,6 +171,7 @@ async fn main() {
     app.system(DmdPointsSystem::new().z(BASE_DMD_LAYER));
     app.system(DmdWarningSystem::new());
     app.system(DmdInitialsEntrySystem::new().z(INITIALS_ENTRY_DMD_LAYER));
+    app.system(DmdActivityMenuSystem::new().z(INITIALS_ENTRY_DMD_LAYER));
 
     // hardware ops
     app.system(drop_bank::DropBankSystem::new());
@@ -255,6 +259,16 @@ async fn main() {
     app.system(GameGreeting::new());
     app.system(TiltPresenter::new());
     app.system(
+      MachineCoordinator::new(STANDARD_GAME_TYPE)
+        .menu_opens_when_held(&action_button::SWITCH, Duration::from_millis(1250))
+        .menu_opens_when_held(&LEFT_FLIPPER_SWITCH1, Duration::from_millis(2500))
+        .menu_switches(
+          LEFT_FLIPPER_SWITCH1.q(),
+          RIGHT_FLIPPER_SWITCH1.q(),
+          start_button::SWITCH.q(),
+        ),
+    );
+    app.system(
       CompetitiveGame::new(
         4,
         systems![
@@ -283,7 +297,12 @@ async fn main() {
         ],
         SwitchQ::tag::<frontbox_pinball::tags::Playfield>(),
       )
-      .tilt_bob(&cabinet::TILT_BOB_SWITCH),
+      .tilt_bob(&cabinet::TILT_BOB_SWITCH)
+      // co-op: everyone on one team, sharing a score and the forest's progress
+      .game_types([
+        STANDARD_GAME_TYPE.into(),
+        GameType::new(CO_OP_GAME_TYPE).teams(1),
+      ]),
     );
   })
   .run()

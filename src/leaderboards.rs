@@ -27,15 +27,15 @@ pub static BIGGEST_FLOOD: LazyLock<Leaderboard<u64>> =
 
 /// The most Halcyon Vents has scored in a game
 pub static HALCYON_VENTS_CHAMPION: LazyLock<Leaderboard<u64>> =
-  LazyLock::new(|| Leaderboard::highest("Halcyon Vents Champion", 1).key("halcyon_vents_champion"));
+  LazyLock::new(|| Leaderboard::highest("Halcyon Champ", 1).key("halcyon_vents_champion"));
 
 /// The most one Groundswell has scored
 pub static GROUNDSWELL_CHAMPION: LazyLock<Leaderboard<u64>> =
-  LazyLock::new(|| Leaderboard::highest("Groundswell Champion", 1).key("groundswell_champion"));
+  LazyLock::new(|| Leaderboard::highest("Groundswell Champ", 1).key("groundswell_champion"));
 
 /// The most one Heartwood multiball has scored
 pub static HEARTWOOD_CHAMPION: LazyLock<Leaderboard<u64>> =
-  LazyLock::new(|| Leaderboard::highest("Heartwood Champion", 1).key("heartwood_champion"));
+  LazyLock::new(|| Leaderboard::highest("Heartwood Champ", 1).key("heartwood_champion"));
 
 /// The most times the roots were spread in a game
 pub static DEEP_ROOTS: LazyLock<Leaderboard<u32>> =
@@ -43,11 +43,11 @@ pub static DEEP_ROOTS: LazyLock<Leaderboard<u32>> =
 
 /// The most spores applied in a game
 pub static SPORE_CHAMPION: LazyLock<Leaderboard<u32>> =
-  LazyLock::new(|| Leaderboard::highest("Spore Champion", 1).key("spore_champion"));
+  LazyLock::new(|| Leaderboard::highest("Spore Champ", 1).key("spore_champion"));
 
 /// The longest run of reflex shots
 pub static ARC_STREAK_CHAMPION: LazyLock<Leaderboard<u32>> =
-  LazyLock::new(|| Leaderboard::highest("ArcStreak Champion", 1).key("arc_streak_champion"));
+  LazyLock::new(|| Leaderboard::highest("ArcStreak Champ", 1).key("arc_streak_champion"));
 
 /// The most sets of cameras blinded in a game
 pub static BLIND_SPOT: LazyLock<Leaderboard<u32>> =

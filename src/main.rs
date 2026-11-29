@@ -310,12 +310,18 @@ async fn main() {
         SwitchQ::tag::<frontbox_pinball::tags::Playfield>(),
       )
       .tilt_bob(&cabinet::TILT_BOB_SWITCH)
-      // co-op: everyone on one team, sharing a score and the forest's progress
+      // a team shares a score and the forest's progress
       .game_types([
         GameType::new(STANDARD_GAME_TYPE).description("Highest score wins"),
+        GameType::new("2v2")
+          .teams(2)
+          .description("Players 1 and 3 against 2 and 4"),
+        GameType::new("1v3")
+          .first_player_alone()
+          .description("Player 1 against everyone else"),
         GameType::new(CO_OP_GAME_TYPE)
           .teams(1)
-          .description("Team-based"),
+          .description("Everyone on one team"),
       ]),
     );
   })

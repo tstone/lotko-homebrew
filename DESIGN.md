@@ -802,12 +802,12 @@ default entry. They're shown in this order, after the high scores:
 | Category | Measure |
 |---|---|
 | Biggest Flood | Highest Helix Vaults total in a game |
-| Halcyon Vents Champion | Highest Halcyon Vents total in a game |
-| Groundswell Champion | Highest total from one Groundswell |
-| Heartwood Champion | Highest total from one Heartwood multiball |
+| Halcyon Champ | Highest Halcyon Vents total in a game |
+| Groundswell Champ | Highest total from one Groundswell |
+| Heartwood Champ | Highest total from one Heartwood multiball |
 | Deep Roots | Most times the roots were spread in a game |
-| Spore Champion | Most spores applied in a game |
-| ArcStreak Champion | Longest run of reflex shots |
+| Spore Champ | Most spores applied in a game |
+| ArcStreak Champ | Longest run of reflex shots |
 | Blind Spot | Most camera sets blinded in a game |
 
 Left out for now:

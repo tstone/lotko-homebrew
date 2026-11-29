@@ -1,5 +1,13 @@
 Scene(
   version: 2,
+  modulators: {
+    "Modulator 1": (
+      waveform: (
+        attack: Linear,
+      ),
+      rate: 1.0,
+    ),
+  },
   timing: (
     duration: 8.0,
     cycle: Once,
@@ -260,23 +268,88 @@ Scene(
       ),
     ),
     Lights(
+      lights: Tag("Playfield"),
+      z: 5,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Full",
+        fill: (
+          base: Noise(
+            scale: Fixed(0.32),
+            octaves: 3,
+            evolution: Keyframes(
+              keys: [
+                (
+                  at: 0.0,
+                  value: 0.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 4.02,
+                  value: 1.34,
+                  curve: Linear,
+                ),
+              ],
+              cycle: Once,
+            ),
+            seed: 664408899,
+            stops: [
+              (
+                at: Fixed(0.0),
+                color: Fixed(0, 0, 0, 255),
+              ),
+              (
+                at: Fixed(1.0),
+                color: Fixed(47, 168, 205, 255),
+              ),
+            ],
+          ),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (
+                  at: 0.0,
+                  value: 1.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 3.59,
+                  value: 1.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 6.16,
+                  value: 0.0,
+                  curve: Linear,
+                ),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+      ),
+    ),
+    Lights(
       lights: Every,
       z: 5,
       surface: Area("Playfield"),
       layer: (
         fill: (
           transform: [
-            Rotate(Fixed(90.0)),
+            Rotate(
+              degrees: Fixed(90.0),
+              anchor: Fixed(0.0, 0.0),
+            ),
           ],
           base: Gradient(
             stops: [
               (
                 at: Fixed(0.0),
-                color: Fixed(0, 255, 255, 255),
+                color: Fixed(45, 162, 201, 255),
               ),
               (
                 at: Fixed(1.0),
-                color: Fixed(0, 10, 120, 255),
+                color: Fixed(2, 48, 78, 255),
               ),
             ],
             style: Linear,

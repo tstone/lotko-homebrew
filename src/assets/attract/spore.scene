@@ -2,7 +2,7 @@ Scene(
   version: 2,
   timing: (
     duration: 5.0,
-    cycle: Forever,
+    cycle: Once,
   ),
   layers: [
     Display(

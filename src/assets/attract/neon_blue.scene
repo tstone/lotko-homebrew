@@ -1,0 +1,62 @@
+Scene(
+  version: 2,
+  modulators: {
+    "Modulator 1": (
+      waveform: (
+        attack: Linear,
+      ),
+      rate: 1.5,
+    ),
+  },
+  timing: (
+    duration: 6.0,
+    cycle: Forever,
+  ),
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Neon Blue",
+        fill: (
+          base: Image(
+            name: "dmd/neon-blue.png",
+          ),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      surface: Area("Playfield"),
+      layer: (
+        name: "Pinwheel",
+        fill: (
+          base: Solid(Fixed(10, 127, 204, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(0.068, 10.068)),
+            Revolve(
+              center: Fixed(0.0, -21.149107),
+              angle: Fixed(360.0),
+              count: Fixed(6.0),
+            ),
+            Translate(Fixed(9.807, 21.417)),
+            Rotate(
+              degrees: Modulated(
+                modulator: "Modulator 1",
+                spread: Float(-180.0, 180.0),
+                phase: Fixed(0.0),
+              ),
+              anchor: Fixed(0.0, 0.0),
+            ),
+          ],
+          base: Star(
+            radius: Fixed(28.0),
+            legs: Fixed(2.0),
+            leg_width: Fixed(0.31),
+          ),
+        ),
+      ),
+    ),
+  ],
+)

@@ -123,7 +123,6 @@ async fn main() {
     app.system(credits());
     app.system(CoinDoorSystem::new(coin_door::OPEN_SWITCH.name));
     app.system(SoundLoaderSystem::new());
-    app.system(attract_mode_leds());
     app.system(Multi::new(
       "switch combos",
       vec![
@@ -160,19 +159,22 @@ async fn main() {
       &MENU,
     ));
     app.system(
-      DmdAttractSystem::new(vec![
-        AttractScreen::Scene("dmd/intro.scene"),
-        AttractScreen::Scene("dmd/neon_blue.scene"),
-        AttractScreen::Scene("dmd/spore.scene"),
+      AttractSystem::new(vec![
+        AttractScreen::Scene("attract/intro.scene"),
+        AttractScreen::Scene("attract/neon_blue.scene"),
+        AttractScreen::Scene("attract/spore.scene"),
         AttractScreen::LastScore(0),
         AttractScreen::LastScore(1),
         AttractScreen::PressStart,
         AttractScreen::LastScore(2),
         AttractScreen::LastScore(3),
         AttractScreen::Leaderboards,
-        AttractScreen::Scene("dmd/fast_frontbox_logos.scene"),
+        AttractScreen::Scene("attract/fast_frontbox_logos.scene"),
       ])
-      .flippers(LEFT_FLIPPER_SWITCH1.name, RIGHT_FLIPPER_SWITCH1.name)
+      .press_start_scene("attract/press_start.scene")
+      .last_score_scene("attract/last_score.scene")
+      .leaderboard_scene("attract/leaderboard.scene")
+      .flippers(&LEFT_FLIPPER_SWITCH1, &RIGHT_FLIPPER_SWITCH1)
       .z(BASE_DMD_LAYER),
     );
     app.system(DmdPointsSystem::new().z(BASE_DMD_LAYER));

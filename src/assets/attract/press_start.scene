@@ -1,0 +1,98 @@
+Scene(
+  version: 2,
+  modulators: {
+    "Modulator 1": (
+      waveform: (
+        attack: Linear,
+      ),
+      rate: 3.0,
+    ),
+  },
+  timing: (
+    duration: 1.0,
+    cycle: Times(12),
+  ),
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Text",
+        fill: (
+          base: Solid(Modulated(
+            modulator: "Modulator 1",
+            spread: Pool([
+              Color(94, 191, 121, 255),
+              Color(0, 255, 0, 255),
+            ]),
+            phase: Fixed(0.0),
+          )),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(64.0, 16.0)),
+          ],
+          base: Text(
+            text: Fixed("Press Start"),
+            font: "frontbox/fonts/TenFatGuys.ttf",
+            size: Fixed(16.0),
+            width: Fixed(124.0),
+            height: Fixed(16.0),
+            align: Center,
+            vertical_align: Middle,
+            kerning: Fixed(0.0),
+            leading: Fixed(0.0),
+          ),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      surface: Area("Playfield"),
+      layer: (
+        name: "Circle",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 0)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(-3.051, 45.949)),
+          ],
+          base: Circle(
+            radius: Keyframes(
+              keys: [
+                (
+                  at: 0.0,
+                  value: 50.953,
+                  curve: Linear,
+                ),
+                (
+                  at: 1.0,
+                  value: 1.5,
+                  curve: Linear,
+                ),
+              ],
+              cycle: Once,
+            ),
+          ),
+          adjust: [
+            Stroke(
+              width: Fixed(5.0),
+              fill: (
+                base: Solid(Fixed(94, 191, 121, 255)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  ],
+)

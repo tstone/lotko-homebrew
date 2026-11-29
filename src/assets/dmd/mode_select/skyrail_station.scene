@@ -22,13 +22,13 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(64.0, 16.0)),
+            Translate(Fixed(58.0, 16.0)),
           ],
           base: Text(
             text: Fixed("SKYRAIL STATION"),
             font: "frontbox/fonts/TenFatGuys.ttf",
             size: Fixed(16.0),
-            width: Fixed(124.0),
+            width: Fixed(112.0),
             height: Fixed(32.0),
             align: Center,
             vertical_align: Middle,

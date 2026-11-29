@@ -1,14 +1,13 @@
-use std::collections::HashMap;
-
 use frontbox_core::prelude::*;
 use frontbox_pinball::{
   BallManagerExt, PlayerEntry, ScoopBallEntered, ScoopEntry, ScoopSystem, ScoreExt, TurnPhase,
 };
 use frontbox_sound::SoundSystemExt;
+use frontbox_widgets::{CarouselPage, DmdCarousel, Side};
 
 use crate::hardware::cabinet::{self, action_button, start_button};
 use crate::hardware::lower_scoop::Lower;
-use crate::systems::dmd::{DmdScreen, MENU_DMD_LAYER};
+use crate::systems::dmd::MENU_DMD_LAYER;
 use crate::systems::game::{
   self, ExtraBallCollected, ExtraBallSystem, Mode, ModeManager, ScoopQualifier,
 };
@@ -34,8 +33,8 @@ pub struct ModeSelectSystem {
   timeout_timer: Option<u64>,
   /// A flipper is down and moves the selection when it's let go, unless the other joins it to choose
   pending_move: Option<bool>,
-  /// Each mode's menu screen, made the first time it's selected
-  screens: HashMap<Mode, DmdScreen>,
+  /// Each mode's menu screen is a page, which the flippers turn between
+  carousel: DmdCarousel,
 }
 
 impl ModeSelectSystem {
@@ -44,7 +43,7 @@ impl ModeSelectSystem {
       state: State::Idle,
       timeout_timer: None,
       pending_move: None,
-      screens: HashMap::new(),
+      carousel: DmdCarousel::new().z(MENU_DMD_LAYER),
     }
   }
 
@@ -89,7 +88,7 @@ impl ModeSelectSystem {
       };
       self.timeout_timer = Some(ctx.timers.start(MenuTimedOut, timeout.once()));
       self.state = State::Menu { rows, selected: 0 };
-      self.show_selection(ctx);
+      self.show_selection(None, ctx);
     }
   }
 
@@ -107,7 +106,8 @@ impl ModeSelectSystem {
         MENU_TIMEOUT
       };
       self.timeout_timer = Some(ctx.timers.start(MenuTimedOut, timeout.once()));
-      self.show_selection(ctx);
+      let from = if ahead { Side::Right } else { Side::Left };
+      self.show_selection(Some(from), ctx);
     }
   }
 
@@ -140,16 +140,14 @@ impl ModeSelectSystem {
     }
     if matches!(self.state, State::Menu { .. }) {
       ctx.systems.expect::<ModeManager>().hide_menu(ctx.into());
-      self
-        .screens
-        .values_mut()
-        .for_each(|screen| screen.clear(ctx));
+      self.carousel.clear(ctx);
     }
     self.pending_move = None;
     self.state = State::Idle;
   }
 
-  fn show_selection(&mut self, ctx: &SystemContext) {
+  /// Shows the highlighted mode's screen, turning to it from `from`, or straight away without
+  fn show_selection(&mut self, from: Option<Side>, ctx: &SystemContext) {
     let State::Menu { rows, selected } = &self.state else {
       return;
     };
@@ -160,11 +158,12 @@ impl ModeSelectSystem {
       .expect::<ModeManager>()
       .show_menu(rows.clone(), mode, ctx.into());
 
-    self
-      .screens
-      .entry(mode)
-      .or_insert_with(|| DmdScreen::new(mode.menu_scene(), MENU_DMD_LAYER))
-      .show([("color", mode.color().into())], ctx);
+    let page = CarouselPage::new(mode.menu_scene()).variable("color", mode.color());
+    self.carousel.show_arrows(rows.len() > 1);
+    match from {
+      Some(from) => self.carousel.turn_to(page, from, ctx),
+      None => self.carousel.show(page, ctx),
+    }
   }
 
   fn hold_ball(&self, ctx: &SystemContext) {

@@ -1,0 +1,124 @@
+Scene(
+  version: 2,
+  // two mode select pages, each a face of a 4-sided prism: one shows, then the prism turns right to bring the other
+  // round from the left, and then on round again to the first
+  timing: (
+    duration: 3.6,
+    cycle: Forever,
+  ),
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Meridian Basins",
+        fill: (
+          base: Scene(
+            name: "dmd/mode_select/meridian_basins.scene",
+            width: 128,
+            height: 32,
+            size: Native,
+          ),
+          transform: [
+            // goes off to the right, then comes back round from the left once it's out of sight
+            Prism(
+              turn: Keyframes(
+                keys: [
+                  (at: 0.0, value: 0.0),
+                  (at: 1.5, value: 0.0),
+                  (at: 1.8, value: 90.0, curve: EaseInOut),
+                  (at: 1.81, value: -90.0),
+                  (at: 3.3, value: -90.0),
+                  (at: 3.6, value: 0.0, curve: EaseInOut),
+                ],
+                cycle: Once,
+              ),
+              faces: Fixed(4.0),
+            ),
+          ],
+          adjust: [
+            // darker as it turns away
+            Brightness(Keyframes(
+              keys: [
+                (at: 0.0, value: 1.0),
+                (at: 1.5, value: 1.0),
+                (at: 1.8, value: 0.2, curve: EaseInOut),
+                (at: 3.3, value: 0.2),
+                (at: 3.6, value: 1.0, curve: EaseInOut),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(64.0, 16.0)),
+          ],
+          base: Rect(
+            width: Fixed(128.0),
+            height: Fixed(32.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Cargo Quay",
+        fill: (
+          base: Scene(
+            name: "dmd/mode_select/cargo_quay.scene",
+            width: 128,
+            height: 32,
+            size: Native,
+          ),
+          transform: [
+            // comes round from the left as the other goes, then goes off to the right
+            Prism(
+              turn: Keyframes(
+                keys: [
+                  (at: 0.0, value: -90.0),
+                  (at: 1.5, value: -90.0),
+                  (at: 1.8, value: 0.0, curve: EaseInOut),
+                  (at: 3.3, value: 0.0),
+                  (at: 3.6, value: 90.0, curve: EaseInOut),
+                ],
+                cycle: Once,
+              ),
+              faces: Fixed(4.0),
+            ),
+          ],
+          adjust: [
+            Brightness(Keyframes(
+              keys: [
+                (at: 0.0, value: 0.2),
+                (at: 1.5, value: 0.2),
+                (at: 1.8, value: 1.0, curve: EaseInOut),
+                (at: 3.3, value: 1.0),
+                (at: 3.6, value: 0.2, curve: EaseInOut),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(64.0, 16.0)),
+          ],
+          base: Rect(
+            width: Fixed(128.0),
+            height: Fixed(32.0),
+          ),
+        ),
+      ),
+    ),
+  ],
+)

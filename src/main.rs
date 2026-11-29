@@ -16,6 +16,7 @@ use systems::*;
 mod hardware;
 mod helix;
 mod leaderboards;
+mod meridian;
 pub mod menu;
 mod metrics;
 mod roots;
@@ -94,6 +95,10 @@ async fn main() {
     app.resources().add::<frontbox_scene::ImageGenerators>(
       helix::VatGenerator::NAME,
       std::sync::Arc::new(helix::VatGenerator),
+    );
+    app.resources().add::<frontbox_scene::ImageGenerators>(
+      meridian::BasinGenerator::NAME,
+      std::sync::Arc::new(meridian::BasinGenerator),
     );
 
     let ball_save_scene = scene!("ball_save.scene");
@@ -305,8 +310,10 @@ async fn main() {
       .tilt_bob(&cabinet::TILT_BOB_SWITCH)
       // co-op: everyone on one team, sharing a score and the forest's progress
       .game_types([
-        STANDARD_GAME_TYPE.into(),
-        GameType::new(CO_OP_GAME_TYPE).teams(1),
+        GameType::new(STANDARD_GAME_TYPE).description("Highest score wins"),
+        GameType::new(CO_OP_GAME_TYPE)
+          .teams(1)
+          .description("Team-based"),
       ]),
     );
   })

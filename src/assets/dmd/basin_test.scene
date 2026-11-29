@@ -1,0 +1,611 @@
+Scene(
+  version: 2,
+  variables: {
+    // how bright the grow lights are, and how grown each row's crops, which a game would set as the mode goes
+    "basin_light": Value("basin_light"),
+    "back_growth": Value("back_growth"),
+    "front_growth": Value("front_growth"),
+    // how far each row has slid left: the back row half as far as the front, as it's further away
+    "back_pan": Value("back_pan"),
+    "front_pan": Value("front_pan"),
+  },
+  values: {
+    "basin_light": Float(Keyframes(
+      keys: [
+        (at: 0.0, value: 0.0),
+        (at: 0.4, value: 0.0),
+        (at: 1.2, value: 1.0, curve: EaseIn),
+        (at: 12.0, value: 1.0),
+      ],
+      cycle: Once,
+    )),
+    "back_growth": Float(Keyframes(
+      keys: [
+        (at: 0.0, value: 0.0),
+        (at: 1.2, value: 0.0),
+        (at: 4.0, value: 1.0, curve: EaseInOut),
+        (at: 12.0, value: 1.0),
+      ],
+      cycle: Once,
+    )),
+    "front_growth": Float(Keyframes(
+      keys: [
+        (at: 0.0, value: 0.0),
+        (at: 2.0, value: 0.0),
+        (at: 5.0, value: 1.0, curve: EaseInOut),
+        (at: 12.0, value: 1.0),
+      ],
+      cycle: Once,
+    )),
+    // each row slides a whole number of basins, so it's where it started when the scene comes around
+    "back_pan": Vec2(Keyframes(
+      keys: [
+        (at: 0.0, value: (0.0, 0.0)),
+        (at: 12.0, value: (-18.0, 0.0)),
+      ],
+      cycle: Once,
+    )),
+    "front_pan": Vec2(Keyframes(
+      keys: [
+        (at: 0.0, value: (0.0, 0.0)),
+        (at: 12.0, value: (-48.0, 0.0)),
+      ],
+      cycle: Once,
+    )),
+  },
+  timing: (
+    // a multiple of the basins' period, so their sway loops without a jump
+    duration: 12.0,
+    cycle: Forever,
+  ),
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+      ),
+    ),
+    // the back row: smaller, dimmer and higher, with one more basin than fits so the slide never shows an end
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Back Basin 1",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("back_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(2.0),
+              "width": Fixed(16.0),
+              "height": Fixed(18.0),
+              "variant": Fixed(20.0),
+            },
+            size: Native,
+          ),
+          adjust: [
+            Brightness(Fixed(0.4)),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Variable("back_pan")),
+            Translate(Fixed(9.0, 11.0)),
+          ],
+          base: Rect(
+            width: Fixed(16.0),
+            height: Fixed(18.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Back Basin 2",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("back_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(2.0),
+              "width": Fixed(16.0),
+              "height": Fixed(18.0),
+              "variant": Fixed(21.0),
+            },
+            size: Native,
+          ),
+          adjust: [
+            Brightness(Fixed(0.4)),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Variable("back_pan")),
+            Translate(Fixed(27.0, 11.0)),
+          ],
+          base: Rect(
+            width: Fixed(16.0),
+            height: Fixed(18.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Back Basin 3",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("back_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(2.0),
+              "width": Fixed(16.0),
+              "height": Fixed(18.0),
+              "variant": Fixed(22.0),
+            },
+            size: Native,
+          ),
+          adjust: [
+            Brightness(Fixed(0.4)),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Variable("back_pan")),
+            Translate(Fixed(45.0, 11.0)),
+          ],
+          base: Rect(
+            width: Fixed(16.0),
+            height: Fixed(18.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Back Basin 4",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("back_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(2.0),
+              "width": Fixed(16.0),
+              "height": Fixed(18.0),
+              "variant": Fixed(23.0),
+            },
+            size: Native,
+          ),
+          adjust: [
+            Brightness(Fixed(0.4)),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Variable("back_pan")),
+            Translate(Fixed(63.0, 11.0)),
+          ],
+          base: Rect(
+            width: Fixed(16.0),
+            height: Fixed(18.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Back Basin 5",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("back_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(2.0),
+              "width": Fixed(16.0),
+              "height": Fixed(18.0),
+              "variant": Fixed(24.0),
+            },
+            size: Native,
+          ),
+          adjust: [
+            Brightness(Fixed(0.4)),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Variable("back_pan")),
+            Translate(Fixed(81.0, 11.0)),
+          ],
+          base: Rect(
+            width: Fixed(16.0),
+            height: Fixed(18.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Back Basin 6",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("back_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(2.0),
+              "width": Fixed(16.0),
+              "height": Fixed(18.0),
+              "variant": Fixed(25.0),
+            },
+            size: Native,
+          ),
+          adjust: [
+            Brightness(Fixed(0.4)),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Variable("back_pan")),
+            Translate(Fixed(99.0, 11.0)),
+          ],
+          base: Rect(
+            width: Fixed(16.0),
+            height: Fixed(18.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Back Basin 7",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("back_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(2.0),
+              "width": Fixed(16.0),
+              "height": Fixed(18.0),
+              "variant": Fixed(26.0),
+            },
+            size: Native,
+          ),
+          adjust: [
+            Brightness(Fixed(0.4)),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Variable("back_pan")),
+            Translate(Fixed(117.0, 11.0)),
+          ],
+          base: Rect(
+            width: Fixed(16.0),
+            height: Fixed(18.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Back Basin 8",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("back_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(2.0),
+              "width": Fixed(16.0),
+              "height": Fixed(18.0),
+              "variant": Fixed(27.0),
+            },
+            size: Native,
+          ),
+          adjust: [
+            Brightness(Fixed(0.4)),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Variable("back_pan")),
+            Translate(Fixed(135.0, 11.0)),
+          ],
+          base: Rect(
+            width: Fixed(16.0),
+            height: Fixed(18.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Back Basin 9",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("back_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(2.0),
+              "width": Fixed(16.0),
+              "height": Fixed(18.0),
+              "variant": Fixed(28.0),
+            },
+            size: Native,
+          ),
+          adjust: [
+            Brightness(Fixed(0.4)),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Variable("back_pan")),
+            Translate(Fixed(153.0, 11.0)),
+          ],
+          base: Rect(
+            width: Fixed(16.0),
+            height: Fixed(18.0),
+          ),
+        ),
+      ),
+    ),
+    // the front row, its pipes joined into one line
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Front Basin 1",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("front_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(3.0),
+              "width": Fixed(24.0),
+              "height": Fixed(24.0),
+              "variant": Fixed(1.0),
+            },
+            size: Native,
+          ),
+        ),
+        region: (
+          transform: [
+            Translate(Variable("front_pan")),
+            Translate(Fixed(12.0, 20.0)),
+          ],
+          base: Rect(
+            width: Fixed(24.0),
+            height: Fixed(24.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Front Basin 2",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("front_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(3.0),
+              "width": Fixed(24.0),
+              "height": Fixed(24.0),
+              "variant": Fixed(2.0),
+            },
+            size: Native,
+          ),
+        ),
+        region: (
+          transform: [
+            Translate(Variable("front_pan")),
+            Translate(Fixed(36.0, 20.0)),
+          ],
+          base: Rect(
+            width: Fixed(24.0),
+            height: Fixed(24.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Front Basin 3",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("front_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(3.0),
+              "width": Fixed(24.0),
+              "height": Fixed(24.0),
+              "variant": Fixed(3.0),
+            },
+            size: Native,
+          ),
+        ),
+        region: (
+          transform: [
+            Translate(Variable("front_pan")),
+            Translate(Fixed(60.0, 20.0)),
+          ],
+          base: Rect(
+            width: Fixed(24.0),
+            height: Fixed(24.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Front Basin 4",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("front_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(3.0),
+              "width": Fixed(24.0),
+              "height": Fixed(24.0),
+              "variant": Fixed(4.0),
+            },
+            size: Native,
+          ),
+        ),
+        region: (
+          transform: [
+            Translate(Variable("front_pan")),
+            Translate(Fixed(84.0, 20.0)),
+          ],
+          base: Rect(
+            width: Fixed(24.0),
+            height: Fixed(24.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Front Basin 5",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("front_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(3.0),
+              "width": Fixed(24.0),
+              "height": Fixed(24.0),
+              "variant": Fixed(5.0),
+            },
+            size: Native,
+          ),
+        ),
+        region: (
+          transform: [
+            Translate(Variable("front_pan")),
+            Translate(Fixed(108.0, 20.0)),
+          ],
+          base: Rect(
+            width: Fixed(24.0),
+            height: Fixed(24.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Front Basin 6",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("front_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(3.0),
+              "width": Fixed(24.0),
+              "height": Fixed(24.0),
+              "variant": Fixed(6.0),
+            },
+            size: Native,
+          ),
+        ),
+        region: (
+          transform: [
+            Translate(Variable("front_pan")),
+            Translate(Fixed(132.0, 20.0)),
+          ],
+          base: Rect(
+            width: Fixed(24.0),
+            height: Fixed(24.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Front Basin 7",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("front_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(3.0),
+              "width": Fixed(24.0),
+              "height": Fixed(24.0),
+              "variant": Fixed(7.0),
+            },
+            size: Native,
+          ),
+        ),
+        region: (
+          transform: [
+            Translate(Variable("front_pan")),
+            Translate(Fixed(156.0, 20.0)),
+          ],
+          base: Rect(
+            width: Fixed(24.0),
+            height: Fixed(24.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Front Basin 8",
+        fill: (
+          base: External(
+            generator: "basin",
+            settings: {
+              "growth": Variable("front_growth"),
+              "light": Variable("basin_light"),
+              "plants": Fixed(3.0),
+              "width": Fixed(24.0),
+              "height": Fixed(24.0),
+              "variant": Fixed(8.0),
+            },
+            size: Native,
+          ),
+        ),
+        region: (
+          transform: [
+            Translate(Variable("front_pan")),
+            Translate(Fixed(180.0, 20.0)),
+          ],
+          base: Rect(
+            width: Fixed(24.0),
+            height: Fixed(24.0),
+          ),
+        ),
+      ),
+    ),
+  ],
+)

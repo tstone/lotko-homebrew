@@ -1,6 +1,7 @@
 use frontbox_core::prelude::*;
 use frontbox_pinball::tags::*;
 
+use crate::hardware::colors;
 use crate::hardware::more_tags::*;
 use crate::hardware::planes;
 
@@ -14,6 +15,7 @@ hardware_defs! {
     .location(Vec3::new(2.233, 32.135, 0.0).relative_to(&planes::PLAYFIELD));
 
   pub TARGET_LED: LedDefinition = LedDefinition::single(NAME)
+    .correction(&colors::FAST_SINGLES)
     .tag(Playfield)
     .tag(Insert)
     .tag(Circle)

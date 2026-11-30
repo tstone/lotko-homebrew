@@ -3,8 +3,8 @@ use std::sync::LazyLock;
 use frontbox_core::prelude::*;
 use frontbox_pinball::tags::*;
 
-use crate::hardware::colors;
 use crate::hardware::arc_ramp::State::*;
+use crate::hardware::colors;
 use crate::hardware::more_tags::ArcRamp;
 use crate::hardware::planes;
 
@@ -21,18 +21,18 @@ hardware_defs! {
     .tag(Playfield)
     .location(Vec3::new(1.703, 7.966, -1.75).relative_to(&planes::PLAYFIELD));
 
-  pub SUBWAY_LEDS: LedDefinition = LedDefinition::multi("arc_subway").correction(&colors::SPEAKERS_AND_ARC)
+  pub SUBWAY_LEDS: LedDefinition = LedDefinition::multi("arc_subway").correction(&colors::FLEXIBLE_STRIPS)
     .locations(LedLayout::strip(11, Vec3::new(1.545, 15.809, -2.25), 76.0f32.to_radians(), 0.55).relative_to(&planes::PLAYFIELD))
     .tag(ArcRamp)
     .tag(Playfield);
 
   /// Wired from the left end, by the subway, to the right end, as the port runs from the left flasher to the center one
-  pub ARC_LEDS: LedDefinition = LedDefinition::multi("arc").correction(&colors::SPEAKERS_AND_ARC)
+  pub ARC_LEDS: LedDefinition = LedDefinition::multi("arc").correction(&colors::FLEXIBLE_STRIPS)
     .locations(LedLayout::arc(18, Vec3::new(4.072, 0.059, 0.0), 3.5, 180.0f32.to_radians(), 180.0f32.to_radians(), LedLayoutDirection::Clockwise).relative_to(&planes::ARC_RAMP))
     .tag(ArcRamp)
     .tag(Playfield);
 
-  pub HEX_LEDS: LedDefinition = LedDefinition::multi("arc_ramp_lane").correction(&colors::HEXES)
+  pub HEX_LEDS: LedDefinition = LedDefinition::multi("arc_ramp_lane").correction(&colors::PCB_LEDS)
     .tag(Playfield)
     .tag(Insert)
     .tag(Lane)

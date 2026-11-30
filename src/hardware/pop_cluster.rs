@@ -1,6 +1,7 @@
 use frontbox_core::prelude::*;
 use frontbox_pinball::tags::*;
 
+use crate::hardware::colors;
 use crate::hardware::more_tags::*;
 use crate::hardware::planes;
 use crate::hardware::vspinner;
@@ -40,6 +41,7 @@ pub mod left {
       .location(Vec3::new(6.416, 20.377, 0.0).relative_to(&planes::PLAYFIELD));
 
     pub POP_LED: LedDefinition = LedDefinition::single("l_pop_led")
+    .correction(&colors::FAST_SINGLES)
       .tag(Playfield)
       .tag(SmallArrow)
       .tag(Insert)
@@ -47,6 +49,7 @@ pub mod left {
       .location(Vec3::new(8.064, 21.215, 0.0).relative_to(&planes::PLAYFIELD));
 
     pub TARGET_LED: LedDefinition = LedDefinition::single("l_target_led")
+    .correction(&colors::FAST_SINGLES)
       .tag(Playfield)
       .tag(Insert)
       .tag(SmallArrow)
@@ -79,6 +82,7 @@ pub mod upper_right {
       .location(Vec3::new(15.127, 12.698, 0.0).relative_to(&planes::PLAYFIELD));
 
     pub POP_LED: LedDefinition = LedDefinition::single("ur_pop_led")
+    .correction(&colors::FAST_SINGLES)
       .tag(Playfield)
       .tag(Insert)
       .tag(SmallArrow)
@@ -86,6 +90,7 @@ pub mod upper_right {
       .location(Vec3::new(16.743, 15.376, 0.0).relative_to(&planes::PLAYFIELD));
 
     pub TARGET_LED: LedDefinition = LedDefinition::single("ur_target_led")
+    .correction(&colors::FAST_SINGLES)
       .tag(Playfield)
       .tag(Insert)
       .tag(SmallArrow)
@@ -117,6 +122,7 @@ pub mod lower_right {
       .location(Vec3::new(15.99, 25.497, 0.0).relative_to(&planes::PLAYFIELD));
 
     pub POP_LED: LedDefinition = LedDefinition::single("lr_pop_led")
+    .correction(&colors::FAST_SINGLES)
       .tag(Playfield)
       .tag(Insert)
       .tag(SmallArrow)
@@ -124,6 +130,7 @@ pub mod lower_right {
       .location(Vec3::new(14.376, 24.787, 0.0).relative_to(&planes::PLAYFIELD));
 
     pub TARGET_LED: LedDefinition = LedDefinition::single("lr_target_led")
+    .correction(&colors::FAST_SINGLES)
       .tag(Playfield)
       .tag(Insert)
       .tag(SmallArrow)

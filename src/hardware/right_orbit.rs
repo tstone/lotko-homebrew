@@ -17,7 +17,7 @@ hardware_defs! {
     .tag(Playfield)
     .location(Vec3::new(15.572, 1.916, 1.0).relative_to(&planes::PLAYFIELD));
 
-  pub HEX_LEDS: LedDefinition = LedDefinition::multi(NAME).correction(&colors::HEXES)
+  pub HEX_LEDS: LedDefinition = LedDefinition::multi(NAME).correction(&colors::PCB_LEDS)
     .locations(LedLayout::ring(6, Vec3::new(18.031, 15.394, 0.0), 0.5, 42.0f32.to_radians(), LedLayoutDirection::Clockwise).relative_to(&planes::PLAYFIELD))
     .locations([Vec3::new(18.031, 15.394, 0.0).relative_to(&planes::PLAYFIELD)])
     .tag(Playfield)

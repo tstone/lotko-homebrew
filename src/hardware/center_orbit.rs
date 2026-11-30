@@ -24,12 +24,13 @@ hardware_defs! {
     .location(Vec3::new(11.4, 5.354, 0.0).relative_to(&planes::PLAYFIELD));
 
   pub SPINNER_LED: LedDefinition = LedDefinition::single("center_spinner")
+    .correction(&colors::FAST_SINGLES)
     .tag(Circle)
     .tag(Insert)
     .tag(Playfield)
     .location(Vec3::new(12.69, 5.652, 0.0).relative_to(&planes::PLAYFIELD));
 
-  pub HEX_LEDS: LedDefinition = LedDefinition::multi(NAME).correction(&colors::HEXES)
+  pub HEX_LEDS: LedDefinition = LedDefinition::multi(NAME).correction(&colors::PCB_LEDS)
     .locations(LedLayout::ring(6, Vec3::new(11.772, 10.203, 0.0), 0.5, 40.0f32.to_radians(), LedLayoutDirection::Clockwise).relative_to(&planes::PLAYFIELD))
     .locations([Vec3::new(11.772, 10.203, 0.0).relative_to(&planes::PLAYFIELD)])
     .tag(Playfield)

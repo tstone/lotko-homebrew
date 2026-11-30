@@ -8,6 +8,7 @@ use crate::hardware::planes;
 
 hardware_defs! {
   pub SOLARIUM_ATRIUMS: LedDefinition = LedDefinition::single("sol_atriums")
+    .correction(&colors::FAST_SINGLES)
     .tag(Playfield)
     .tag(Insert)
     .tag(Circle)
@@ -15,6 +16,7 @@ hardware_defs! {
     .location(Vec3::new(8.851, 24.224, 0.0).relative_to(&planes::PLAYFIELD));
 
   pub SKYRAIL_STATION: LedDefinition = LedDefinition::single("skyrail")
+    .correction(&colors::FAST_SINGLES)
     .tag(Playfield)
     .tag(Insert)
     .tag(Circle)
@@ -22,6 +24,7 @@ hardware_defs! {
     .location(Vec3::new(6.327, 27.505, 0.0).relative_to(&planes::PLAYFIELD));
 
   pub NIMBUS_PROMENADE: LedDefinition = LedDefinition::single("nim_prom")
+    .correction(&colors::FAST_SINGLES)
     .tag(Playfield)
     .tag(Insert)
     .tag(Circle)
@@ -29,6 +32,7 @@ hardware_defs! {
     .location(Vec3::new(7.773, 29.201, 0.0).relative_to(&planes::PLAYFIELD));
 
   pub MERIDIAN_BASINS: LedDefinition = LedDefinition::single("meridian_basin")
+    .correction(&colors::FAST_SINGLES)
     .tag(Playfield)
     .tag(Insert)
     .tag(Circle)
@@ -36,6 +40,7 @@ hardware_defs! {
     .location(Vec3::new(5.623, 31.04, 0.0).relative_to(&planes::PLAYFIELD));
 
   pub HYDRO_CORE: LedDefinition = LedDefinition::single("hydro_core")
+    .correction(&colors::FAST_SINGLES)
     .tag(Playfield)
     .tag(Insert)
     .tag(Circle)
@@ -43,13 +48,14 @@ hardware_defs! {
     .location(Vec3::new(11.829, 31.639, 0.0).relative_to(&planes::PLAYFIELD));
 
   pub APEX_TERRACES: LedDefinition = LedDefinition::single("apex_terraces")
+    .correction(&colors::FAST_SINGLES)
     .tag(Playfield)
     .tag(Insert)
     .tag(Circle)
     .tag(CityMap)
     .location(Vec3::new(12.311, 27.882, 0.0).relative_to(&planes::PLAYFIELD));
 
-  pub SPORE_COUNT_BAR: LedDefinition = LedDefinition::multi("spore_count").correction(&colors::STRIPS)
+  pub SPORE_COUNT_BAR: LedDefinition = LedDefinition::multi("spore_count").correction(&colors::PCB_LEDS)
     .locations(LedLayout::strip(16, Vec3::new(10.891, 33.849, 0.0), 180.0f32.to_radians(), 0.25).relative_to(&planes::PLAYFIELD))
     .tag(Playfield)
     .tag(CityMap);

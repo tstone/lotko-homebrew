@@ -6,6 +6,7 @@ use frontbox_pinball::{ScoopBallEntered, ScoopEjectStarted, ScoopEntry, ScoopSys
 use frontbox_sound::SoundSystemExt;
 
 use crate::hardware::arc_ramp;
+use crate::hardware::colors;
 use crate::hardware::more_tags::*;
 use crate::hardware::planes;
 
@@ -41,12 +42,14 @@ hardware_defs! {
     .location(Vec3::new(1.675, 25.596, -1.5).relative_to(&planes::PLAYFIELD));
 
   pub LEFT_BOLT: LedDefinition = LedDefinition::single("scoop_bolt_l")
+    .correction(&colors::FAST_SINGLES)
     .tag(Bolt)
     .tag(Insert)
     .tag(Playfield)
     .location(Vec3::new(2.393, 28.11, 0.0).relative_to(&planes::PLAYFIELD));
 
   pub RIGHT_BOLT: LedDefinition = LedDefinition::single("scoop_bolt_r")
+    .correction(&colors::FAST_SINGLES)
     .tag(Bolt)
     .tag(Insert)
     .tag(Playfield)

@@ -2,6 +2,7 @@ use frontbox_core::prelude::*;
 use frontbox_pinball::tags::*;
 
 use crate::hardware::captive_ball::State::*;
+use crate::hardware::colors;
 use crate::hardware::more_tags::*;
 use crate::hardware::planes;
 
@@ -17,12 +18,14 @@ hardware_defs! {
     .location(Vec3::new(10.304, 8.47, 0.0).relative_to(&planes::PLAYFIELD));
 
   pub LEFT_BOLT: LedDefinition = LedDefinition::single("l_cap_ball_bolt")
+    .correction(&colors::FAST_SINGLES)
     .tag(Bolt)
     .tag(Insert)
     .tag(Playfield)
     .location(Vec3::new(9.724, 11.797, 0.0).relative_to(&planes::PLAYFIELD));
 
   pub RIGHT_BOLT: LedDefinition = LedDefinition::single("r_cap_ball_bolt")
+    .correction(&colors::FAST_SINGLES)
     .tag(Bolt)
     .tag(Insert)
     .tag(Playfield)

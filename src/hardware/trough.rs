@@ -2,10 +2,11 @@ use frontbox_core::prelude::*;
 use frontbox_pinball::TroughSystem;
 use frontbox_pinball::tags::*;
 
-use crate::hardware::{more_tags::*, planes};
+use crate::hardware::{colors, more_tags::*, planes};
 
 hardware_defs! {
   pub DRAIN_LED: LedDefinition = LedDefinition::single("drain")
+    .correction(&colors::FAST_SINGLES)
     .tag(Circle)
     .tag(Playfield)
     .location(Vec3::new(9.143, 39.724, 0.0).relative_to(&planes::PLAYFIELD));

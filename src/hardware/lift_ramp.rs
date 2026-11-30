@@ -43,13 +43,14 @@ hardware_defs! {
     .location(Vec3::new(12.945, 2.357, 2.0).relative_to(&planes::PLAYFIELD));
 
   pub BOLT_LED: LedDefinition = LedDefinition::single("lift_ramp_bolt")
+    .correction(&colors::FAST_SINGLES)
     .tag(Playfield)
     .tag(Insert)
     .tag(Bolt)
     .tag(Lane)
     .location(Vec3::new(14.118, 10.827, 0.0).relative_to(&planes::PLAYFIELD));
 
-  pub HEX_LEDS: LedDefinition = LedDefinition::multi("lift_ramp_lane").correction(&colors::HEXES)
+  pub HEX_LEDS: LedDefinition = LedDefinition::multi("lift_ramp_lane").correction(&colors::PCB_LEDS)
     .locations(LedLayout::ring(6, Vec3::new(13.5, 14.068, 0.0), 0.5, 42.0f32.to_radians(), LedLayoutDirection::Clockwise).relative_to(&planes::PLAYFIELD))
     .locations([Vec3::new(13.5, 14.068, 0.0).relative_to(&planes::PLAYFIELD)])
     .tag(Playfield)

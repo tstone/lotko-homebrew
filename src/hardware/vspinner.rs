@@ -27,12 +27,14 @@ pub mod left_ray {
   use super::*;
   hardware_defs! {
     pub LED1: LedDefinition = LedDefinition::single("vs_left_ray1")
+    .correction(&colors::FAST_SINGLES)
       .tag(Circle)
       .tag(Insert)
       .tag(Playfield)
       .location(Vec3::new(8.741, 18.65, 0.0).relative_to(&planes::PLAYFIELD));
 
     pub LED2: LedDefinition = LedDefinition::single("vs_left_ray2")
+    .correction(&colors::FAST_SINGLES)
       .tag(Circle)
       .tag(Insert)
       .tag(Playfield)
@@ -40,12 +42,14 @@ pub mod left_ray {
 
 
     pub LED3: LedDefinition = LedDefinition::single("vs_left_ray3")
+    .correction(&colors::FAST_SINGLES)
       .tag(Circle)
       .tag(Insert)
       .tag(Playfield)
       .location(Vec3::new(11.137, 18.458, 0.0).relative_to(&planes::PLAYFIELD));
 
     pub LED4: LedDefinition = LedDefinition::single("vs_left_ray4")
+    .correction(&colors::FAST_SINGLES)
       .tag(Circle)
       .tag(Insert)
       .tag(Playfield)
@@ -66,18 +70,21 @@ pub mod upper_right_ray {
   use super::*;
   hardware_defs! {
     pub LED1: LedDefinition = LedDefinition::single("vs_ur_ray1")
+    .correction(&colors::FAST_SINGLES)
       .tag(Circle)
       .tag(Insert)
       .tag(Playfield)
       .location(Vec3::new(15.716, 14.458, 0.0).relative_to(&planes::PLAYFIELD));
 
     pub LED2: LedDefinition = LedDefinition::single("vs_ur_ray2")
+    .correction(&colors::FAST_SINGLES)
       .tag(Circle)
       .tag(Insert)
       .tag(Playfield)
       .location(Vec3::new(15.182, 15.54, 0.0).relative_to(&planes::PLAYFIELD));
 
     pub LED3: LedDefinition = LedDefinition::single("vs_ur_ray3")
+    .correction(&colors::FAST_SINGLES)
       .tag(Circle)
       .tag(Insert)
       .tag(Playfield)
@@ -97,18 +104,21 @@ pub mod lower_right_ray {
   use super::*;
   hardware_defs! {
     pub LED1: LedDefinition = LedDefinition::single("vs_lr_ray1")
+    .correction(&colors::FAST_SINGLES)
       .tag(Circle)
       .tag(Insert)
       .tag(Playfield)
       .location(Vec3::new(15.936, 21.845, 0.0).relative_to(&planes::PLAYFIELD));
 
     pub LED2: LedDefinition = LedDefinition::single("vs_lr_ray2")
+    .correction(&colors::FAST_SINGLES)
       .tag(Circle)
       .tag(Insert)
       .tag(Playfield)
       .location(Vec3::new(15.411, 20.793, 0.0).relative_to(&planes::PLAYFIELD));
 
     pub LED3: LedDefinition = LedDefinition::single("vs_lr_ray3")
+    .correction(&colors::FAST_SINGLES)
       .tag(Circle)
       .tag(Insert)
       .tag(Playfield)

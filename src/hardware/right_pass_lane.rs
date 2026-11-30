@@ -1,6 +1,7 @@
 use frontbox_core::prelude::*;
 use frontbox_pinball::tags::*;
 
+use crate::hardware::colors;
 use crate::hardware::more_tags::*;
 use crate::hardware::planes;
 
@@ -20,6 +21,7 @@ hardware_defs! {
     .location(Vec3::new(19.11, 30.29, 0.0).relative_to(&planes::PLAYFIELD));
 
   pub ARROW_LED: LedDefinition = LedDefinition::single("r_pass_lane_arr")
+    .correction(&colors::FAST_SINGLES)
     .tag(Playfield)
     .tag(Insert)
     .tag(SmallArrow)

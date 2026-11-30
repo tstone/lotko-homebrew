@@ -8,7 +8,7 @@ use crate::hardware::left_outlane::{self, LeftOutlaneRollover};
 use crate::hardware::right_outlane::{self, RightOutlaneRollover};
 use crate::hardware::right_pass_lane::RightPassLaneHit;
 use crate::hardware::slingshots::{self, LeftSlingHit, RightSlingHit};
-use crate::systems::game::{fill_scene, heartbeat_scene};
+use crate::systems::game::{SAVE_COLOR, fill_scene, heartbeat_scene};
 use crate::systems::{Callout, SayExt, sounds};
 
 /// Sling hits to light a side, for its first save and each after (start values). Past the last, it stays there.
@@ -65,7 +65,7 @@ impl OutlaneSaveSystem {
     let lit = outlane.grown(RING_LEDS);
     side
       .rings()
-      .map(|ring| fill_scene(&ring.q(), RING_LEDS, lit, Rgba::lime()))
+      .map(|ring| fill_scene(&ring.q(), RING_LEDS, lit, SAVE_COLOR))
   }
 
   /// Light a side that isn't lit, if there is one. Returns whether one was.
@@ -151,7 +151,7 @@ impl OutlaneSaveSystem {
     let lit_scene = &mut self.lit_scenes[side as usize];
     if outlane.lit && lit_scene.is_none() {
       *lit_scene = Some(ScenePlayer::started(
-        heartbeat_scene(&side.led().q(), Rgba::lime(), Duration::from_millis(1600)),
+        heartbeat_scene(&side.led().q(), SAVE_COLOR, Duration::from_millis(1600)),
         ctx,
       ));
     } else if !outlane.lit

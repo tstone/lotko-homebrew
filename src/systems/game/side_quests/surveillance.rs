@@ -9,7 +9,8 @@ use crate::hardware::pop_cluster::{self, PopBumper};
 use crate::leaderboards;
 use crate::systems::game::side_quests::SentinelsDispatched;
 use crate::systems::game::{
-  ModeManager, ModeSelectSystem, OutlaneSaveSystem, ScoopQualifier, flash_scene, points, ray_scene,
+  ModeManager, ModeSelectSystem, OutlaneSaveSystem, STEWARD_COLOR, ScoopQualifier, flash_scene,
+  points, ray_scene,
 };
 use crate::systems::{Callout, SayExt, sounds};
 
@@ -80,7 +81,7 @@ impl SurveillanceSystem {
 
   fn on_pop_hit(&mut self, pop: PopBumper, ctx: &SystemContext) {
     let led = pop_cluster::led_for_pop(&pop).q();
-    ctx.play_scene(&flash_scene(&led, Rgba::red()));
+    ctx.play_scene(&flash_scene(&led, STEWARD_COLOR));
     if self.cameras.pop(pop) {
       self.on_camera_hit(pop, ctx);
     }
@@ -186,7 +187,7 @@ impl SurveillanceSystem {
     for pop in PopBumper::ALL {
       let led = pop_cluster::target_led_for_pop(&pop).q();
       if self.is_enabled() && self.cameras.is_watching(pop) {
-        ctx.declare_lights(&led, 0, Rgba::red());
+        ctx.declare_lights(&led, 0, STEWARD_COLOR);
       } else {
         ctx.undeclare_lights(&led, 0);
       }

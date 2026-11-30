@@ -7,7 +7,7 @@ use frontbox_pinball::{
 
 use crate::hardware::trough::DRAIN_LED;
 use crate::systems::dmd::{ANNOUNCEMENT_DMD_LAYER, DmdScreen};
-use crate::systems::game::{DistrictCompleted, ModeManager, points};
+use crate::systems::game::{DistrictCompleted, ModeManager, SAVE_COLOR, points};
 use crate::systems::{Callout, SayExt};
 
 /// How long the extra ball and shoot again screens are shown
@@ -115,7 +115,7 @@ impl ExtraBallSystem {
   /// The drain LED stays lit while the player has an extra ball to use
   fn update_shoot_again(&self, ctx: &SystemContext) {
     if ctx.extra_balls() > 0 {
-      ctx.declare_lights(&DRAIN_LED.q(), 0, Rgba::yellow());
+      ctx.declare_lights(&DRAIN_LED.q(), 0, SAVE_COLOR);
     } else {
       ctx.undeclare_lights(&DRAIN_LED.q(), 0);
     }

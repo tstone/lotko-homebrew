@@ -16,7 +16,7 @@ Scene(
       layer: (
         name: Some("smolder"),
         fill: (
-          base: Solid(Fixed(255, 80, 0, 255)),
+          base: Solid(Fixed(252, 112, 85, 255)),
           adjust: [
             Opacity(Random(
               picks: [
@@ -62,7 +62,7 @@ Scene(
       layer: (
         name: Some("debris"),
         fill: (
-          base: Solid(Fixed(255, 110, 0, 255)),
+          base: Solid(Fixed(248, 139, 0, 255)),
           adjust: [
             Opacity(Visit(
               traversal: "debris",
@@ -122,7 +122,7 @@ Scene(
               width: Fixed(1.5),
               align: Inside,
               fill: (
-                base: Solid(Fixed(255, 200, 80, 255)),
+                base: Solid(Fixed(252, 200, 0, 255)),
                 adjust: [
                   Opacity(Keyframes(
                     keys: [
@@ -145,7 +145,7 @@ Scene(
       layer: (
         name: Some("flash"),
         fill: (
-          base: Solid(Fixed(255, 240, 200, 255)),
+          base: Solid(Fixed(241, 237, 213, 255)),
           adjust: [
             Brightness(Fixed(1.5)),
             Opacity(Keyframes(

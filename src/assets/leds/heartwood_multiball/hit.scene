@@ -17,7 +17,7 @@ Scene(
             stops: [
               (
                 at: Fixed(0.0),
-                color: Fixed(140, 255, 0, 255),
+                color: Fixed(100, 180, 0, 255),
               ),
               (
                 at: Fixed(1.0),

@@ -30,7 +30,7 @@ Scene(
       layer: (
         name: "Pinwheel",
         fill: (
-          base: Solid(Fixed(10, 127, 204, 255)),
+          base: Solid(Fixed(0, 139, 232, 255)),
         ),
         region: (
           transform: [

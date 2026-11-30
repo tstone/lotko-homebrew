@@ -16,27 +16,27 @@ Scene(
             keys: [
               (
                 at: 0.0,
-                value: (0, 255, 0, 255),
+                value: (0, 154, 84, 255),
                 curve: Linear,
               ),
               (
                 at: 0.1,
-                value: (140, 0, 255, 255),
+                value: (130, 62, 197, 255),
                 curve: EaseOut,
               ),
               (
                 at: 0.25,
-                value: (0, 255, 0, 255),
+                value: (0, 154, 84, 255),
                 curve: EaseIn,
               ),
               (
                 at: 0.35,
-                value: (140, 0, 255, 255),
+                value: (130, 62, 197, 255),
                 curve: EaseOut,
               ),
               (
                 at: 1.0,
-                value: (0, 60, 0, 255),
+                value: (0, 116, 95, 255),
                 curve: EaseIn,
               ),
             ],

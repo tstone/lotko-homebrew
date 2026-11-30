@@ -3,12 +3,12 @@ use std::collections::HashSet;
 use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
 use frontbox_pinball::{ScoopBallEntered, ScoopEjected, ScoreExt, TurnPhase};
-use frontbox_scene::{Completes, PlayableScene};
+use frontbox_scene::{Completes, PlayableScene, ScenePlayer};
 use frontbox_sound::{SoundSystem, SoundSystemExt};
 
 use crate::hardware::lower_scoop::Lower;
 use crate::hardware::main_shot::{MainShot, MainShotHit};
-use crate::systems::game::{flash_scene, points};
+use crate::systems::game::{COMBO_COLOR, flash_scene, points};
 use crate::systems::{Callout, SayExt, sounds};
 
 /// How long after a shot the next one continues a route
@@ -20,6 +20,9 @@ const WINDOW: Duration = Duration::from_secs(4);
 /// Each shot must come within [`WINDOW`] of the last, except that time in the left scoop doesn't count. A lift ramp
 /// shot with the ramp up goes to the wireform, which breaks the route. Runs alongside modes and multiballs.
 ///
+/// While the window is open, the hex rings of the shots that would make a route not yet made pulse pink, and a route
+/// made flashes its shots pink.
+///
 /// Belongs in the player template.
 #[derive(Clone)]
 pub struct ComboSystem {
@@ -27,6 +30,8 @@ pub struct ComboSystem {
   window_timer: Option<u64>,
   /// The ball went into the scoop during a route, which carries on once it's ejected
   in_scoop: bool,
+  /// The pulse on the shots that continue a route
+  next_scene: Option<ScenePlayer>,
 }
 
 impl ComboSystem {
@@ -35,6 +40,7 @@ impl ComboSystem {
       routes: Routes::new(),
       window_timer: None,
       in_scoop: false,
+      next_scene: None,
     }
   }
 
@@ -42,6 +48,7 @@ impl ComboSystem {
     self.cancel_window(ctx);
     if hit.ramp_up {
       self.routes.break_route();
+      self.show_next_shots(ctx);
       return;
     }
 
@@ -50,13 +57,14 @@ impl ComboSystem {
     for route in made {
       self.pay(route, ctx);
     }
+    self.show_next_shots(ctx);
     if self.routes.take_gridlock() {
       log::info!("Combos: gridlock");
       ctx.add_points(points::GRIDLOCK);
       ctx.play_sfx(sounds::IMPACT_CINEMATIC_HEAVY);
       ctx.say(Callout::OakStay);
       let shots: Vec<&LightQ> = MainShot::ALL.iter().map(|shot| shot.hex_center()).collect();
-      ctx.play_scene(&flash_scene(&LightQ::any(shots), Rgba::green()));
+      ctx.play_scene(&flash_scene(&LightQ::any(shots), COMBO_COLOR));
     }
   }
 
@@ -67,8 +75,28 @@ impl ComboSystem {
     } else {
       points::COMBO
     });
-    let shots: Vec<&LightQ> = route.shots().iter().map(|shot| shot.hex_center()).collect();
+    let shots: Vec<&LightQ> = route
+      .shots()
+      .iter()
+      .flat_map(|shot| [shot.hex_center(), shot.hex_ring()])
+      .collect();
     ctx.play_scene(&route_scene(&LightQ::any(shots)));
+  }
+
+  /// Pulses the shots that continue the route while the window is open, or nothing
+  fn show_next_shots(&mut self, ctx: &SystemContext) {
+    if let Some(mut scene) = self.next_scene.take() {
+      scene.stop(ctx);
+    }
+    let shots = self.routes.next_shots();
+    if shots.is_empty() || (self.window_timer.is_none() && !self.in_scoop) {
+      return;
+    }
+    let rings: Vec<&LightQ> = shots.iter().map(|shot| shot.hex_ring()).collect();
+    self.next_scene = Some(ScenePlayer::started(
+      next_shots_scene(&LightQ::any(rings)),
+      ctx,
+    ));
   }
 
   fn cancel_window(&mut self, ctx: &SystemContext) {
@@ -94,6 +122,7 @@ impl System for ComboSystem {
     self.cancel_window(ctx);
     self.in_scoop = false;
     self.routes.break_route();
+    self.show_next_shots(ctx);
     ctx.deactivate_light_declarations();
   }
 
@@ -103,6 +132,7 @@ impl System for ComboSystem {
     } else if event.is::<WindowClosed>() {
       self.window_timer = None;
       self.routes.break_route();
+      self.show_next_shots(ctx);
     } else if event.is::<ScoopBallEntered<Lower>>() && self.window_timer.is_some() {
       // the window waits while the ball is held
       self.cancel_window(ctx);
@@ -116,7 +146,12 @@ impl System for ComboSystem {
 
 /// A flash on `leds` with the sound of a route being made
 fn route_scene(leds: &LightQ) -> PlayableScene<Completes> {
-  completing_scene!("combos/route.scene", leds.clone())
+  completing_scene!("combos/route.scene", leds.clone()).variable("color", COMBO_COLOR)
+}
+
+/// A quick pulse on `leds`, over a mode's attention
+fn next_shots_scene(leds: &LightQ) -> PlayableScene {
+  scene!("combos/next_shots.scene", leds.clone()).variable("color", COMBO_COLOR)
 }
 
 #[derive(serde::Serialize, Event)]
@@ -211,6 +246,23 @@ impl Routes {
     made
   }
 
+  /// The shots that would make a route not yet made, after the shots made in a row
+  fn next_shots(&self) -> Vec<MainShot> {
+    let mut next = Vec::new();
+    for route in Route::ALL {
+      if self.made.contains(&route) {
+        continue;
+      }
+      let shots = route.shots();
+      for driven in 1..shots.len() {
+        if self.driven.ends_with(&shots[..driven]) && !next.contains(&shots[driven]) {
+          next.push(shots[driven]);
+        }
+      }
+    }
+    next
+  }
+
   fn break_route(&mut self) {
     self.driven.clear();
   }
@@ -265,6 +317,22 @@ mod tests {
     let made = routes.shot(DomeRamp);
     assert!(made.contains(&Route::Cloverleaf));
     assert!(made.contains(&Route::ReturnTrip));
+  }
+
+  #[test]
+  fn the_next_shots_are_those_of_routes_not_made() {
+    let mut routes = Routes::new();
+    assert!(routes.next_shots().is_empty());
+    routes.shot(DomeRamp);
+    assert_eq!(routes.next_shots(), vec![LiftRamp, RightOrbit]);
+    routes.shot(LiftRamp);
+    // Interchange is made, and Cloverleaf, Express Line and Return Trip go on from the lift ramp
+    assert_eq!(routes.next_shots(), vec![DomeRamp, ArcRamp]);
+  }
+
+  #[test]
+  fn the_next_shots_scene_loads() {
+    next_shots_scene(&LightQ::Every);
   }
 
   #[test]

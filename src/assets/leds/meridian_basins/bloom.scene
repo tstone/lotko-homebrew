@@ -42,7 +42,7 @@ Scene(
               width: Fixed(1.5),
               align: Inside,
               fill: (
-                base: Solid(Fixed(80, 255, 40, 255)),
+                base: Solid(Fixed(100, 180, 0, 255)),
                 adjust: [
                   Opacity(Keyframes(
                     keys: [
@@ -72,7 +72,7 @@ Scene(
       surface: Area("Playfield"),
       layer: (
         fill: (
-          base: Solid(Fixed(200, 255, 120, 255)),
+          base: Solid(Fixed(139, 230, 200, 255)),
           adjust: [
             Opacity(Keyframes(
               keys: [
@@ -121,7 +121,7 @@ Scene(
       surface: Area("Playfield"),
       layer: (
         fill: (
-          base: Solid(Fixed(0, 255, 60, 255)),
+          base: Solid(Fixed(0, 154, 84, 255)),
           adjust: [
             Opacity(Visit(
               traversal: "tendrils",

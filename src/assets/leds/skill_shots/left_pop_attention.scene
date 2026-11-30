@@ -37,11 +37,11 @@ Scene(
             stops: [
               (
                 at: Fixed(0.0),
-                color: Fixed(127, 0, 210, 255),
+                color: Fixed(130, 62, 197, 255),
               ),
               (
                 at: Fixed(0.16666667),
-                color: Fixed(127, 0, 210, 255),
+                color: Fixed(130, 62, 197, 255),
               ),
               (
                 at: Fixed(0.16666667),
@@ -65,7 +65,7 @@ Scene(
       layer: (
         name: "pop",
         fill: (
-          base: Solid(Fixed(127, 0, 210, 255)),
+          base: Solid(Fixed(130, 62, 197, 255)),
           adjust: [
             Opacity(Keyframes(
               keys: [

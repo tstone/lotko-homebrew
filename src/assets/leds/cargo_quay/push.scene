@@ -36,7 +36,7 @@ Scene(
       layer: (
         name: Some("tail"),
         fill: (
-          base: Solid(Fixed(255, 90, 0, 255)),
+          base: Solid(Fixed(252, 112, 85, 255)),
           adjust: [
             Opacity(Fixed(0.4)),
             Opacity(Keyframes(
@@ -76,7 +76,7 @@ Scene(
       layer: (
         name: Some("container"),
         fill: (
-          base: Solid(Fixed(255, 160, 40, 255)),
+          base: Solid(Fixed(248, 139, 0, 255)),
           adjust: [
             Opacity(Keyframes(
               keys: [

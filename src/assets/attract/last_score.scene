@@ -1,13 +1,13 @@
 Scene(
   version: 2,
-  timing: (
-    duration: 6.0,
-    cycle: Once,
-  ),
   variables: {
     "label": Text("Player 1"),
     "score": Int(4231890),
   },
+  timing: (
+    duration: 6.0,
+    cycle: Once,
+  ),
   layers: [
     Display(
       display: "Dmd",
@@ -29,7 +29,7 @@ Scene(
               anchor: Fixed(0.0, 0.0),
             ),
           ],
-          base: Solid(Fixed(85, 212, 212, 255)),
+          base: Solid(Fixed(0, 214, 231, 255)),
         ),
         region: (
           transform: [
@@ -73,6 +73,76 @@ Scene(
             vertical_align: Middle,
             kerning: Fixed(0.0),
             leading: Fixed(0.0),
+          ),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Every,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Full",
+        fill: (
+          base: Cells(
+            scale: Fixed(0.18),
+            jitter: Fixed(1.0),
+            evolution: Fixed(0.0),
+            seed: 945175081,
+            stops: [
+              (
+                at: Fixed(0.7),
+                color: Random(
+                  picks: [
+                    (
+                      at: 0.0,
+                      smooth_in: 0.0,
+                      smooth_out: 0.0,
+                    ),
+                  ],
+                  spread: Pool([
+                    Color(130, 62, 197, 255),
+                    Color(174, 111, 232, 255),
+                    Color(79, 13, 117, 255),
+                    Color(120, 31, 106, 255),
+                    Color(173, 0, 112, 255),
+                    Color(227, 60, 135, 255),
+                    Color(223, 0, 75, 255),
+                    Color(160, 44, 70, 255),
+                    Color(255, 0, 0, 255),
+                    Color(252, 112, 85, 255),
+                    Color(248, 139, 0, 255),
+                    Color(252, 200, 0, 255),
+                  ]),
+                  seed: 3037221881,
+                ),
+              ),
+              (
+                at: Fixed(1.0),
+                color: Random(
+                  picks: [
+                    (
+                      at: 0.0,
+                      smooth_in: 0.0,
+                      smooth_out: 0.0,
+                    ),
+                  ],
+                  spread: Pool([
+                    Color(180, 179, 0, 255),
+                    Color(100, 180, 0, 255),
+                    Color(0, 154, 84, 255),
+                    Color(23, 207, 168, 255),
+                    Color(0, 116, 95, 255),
+                    Color(0, 214, 231, 255),
+                    Color(0, 175, 231, 255),
+                    Color(69, 123, 158, 255),
+                    Color(0, 139, 232, 255),
+                    Color(12, 104, 190, 255),
+                    Color(38, 82, 135, 255),
+                  ]),
+                  seed: 507588948,
+                ),
+              ),
+            ],
           ),
         ),
       ),

@@ -30,8 +30,8 @@ Scene(
           base: Solid(Modulated(
             modulator: "Modulator 1",
             spread: Pool([
-              Color(94, 191, 121, 255),
-              Color(0, 255, 0, 255),
+              Color(23, 207, 168, 255),
+              Color(0, 154, 84, 255),
             ]),
             phase: Fixed(0.0),
           )),
@@ -87,7 +87,7 @@ Scene(
             Stroke(
               width: Fixed(5.0),
               fill: (
-                base: Solid(Fixed(94, 191, 121, 255)),
+                base: Solid(Fixed(23, 207, 168, 255)),
               ),
             ),
           ],

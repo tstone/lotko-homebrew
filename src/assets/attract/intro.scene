@@ -300,7 +300,7 @@ Scene(
               ),
               (
                 at: Fixed(1.0),
-                color: Fixed(47, 168, 205, 255),
+                color: Fixed(0, 175, 231, 255),
               ),
             ],
           ),
@@ -345,11 +345,11 @@ Scene(
             stops: [
               (
                 at: Fixed(0.0),
-                color: Fixed(45, 162, 201, 255),
+                color: Fixed(0, 175, 231, 255),
               ),
               (
                 at: Fixed(1.0),
-                color: Fixed(2, 48, 78, 255),
+                color: Fixed(26, 39, 82, 255),
               ),
             ],
             style: Linear,

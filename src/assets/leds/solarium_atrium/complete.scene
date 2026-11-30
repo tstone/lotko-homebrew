@@ -11,7 +11,7 @@ Scene(
       surface: Sequence,
       layer: (
         fill: (
-          base: Solid(Fixed(127, 0, 210, 255)),
+          base: Solid(Fixed(174, 111, 232, 255)),
           adjust: [
             Opacity(Keyframes(
               keys: [

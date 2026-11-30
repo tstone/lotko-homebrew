@@ -21,7 +21,7 @@ Scene(
       layer: (
         name: Some("left signal"),
         fill: (
-          base: Solid(Fixed(255, 170, 0, 255)),
+          base: Solid(Fixed(252, 200, 0, 255)),
           adjust: [
             Opacity(Keyframes(
               keys: [
@@ -92,7 +92,7 @@ Scene(
       layer: (
         name: Some("center signal"),
         fill: (
-          base: Solid(Fixed(255, 170, 0, 255)),
+          base: Solid(Fixed(252, 200, 0, 255)),
           adjust: [
             Opacity(Keyframes(
               keys: [

@@ -16,14 +16,8 @@ const MUSIC_FOLDER: &str = "/userdata/home/armsom/music";
 /// The Helix Vaults' growth medium, a neon yellow-green
 const HELIX_VAULTS_COLOR: Rgba<u8> = Rgba([170, 255, 0, 255]);
 
-/// Meridian Basins' grow lights, a yellow between Helix Vaults' yellow-green and Apex's gold
-const MERIDIAN_BASINS_COLOR: Rgba<u8> = Rgba([255, 220, 0, 255]);
-
-/// The Caldera Generator's embers, a deeper orange than Cargo Quay's
-const CALDERA_GENERATOR_COLOR: Rgba<u8> = Rgba([255, 75, 0, 255]);
-
-/// Halcyon Vents' clean air, a pale sky blue
-const HALCYON_VENTS_COLOR: Rgba<u8> = Rgba([120, 200, 255, 255]);
+/// Groundswell's deep moss, the forest's darkest green
+const GROUNDSWELL_COLOR: Rgba<u8> = Rgba([0, 116, 95, 255]);
 
 /// A stop on the route up the city (DESIGN.md, Primary progression): a district or a mini-wizard
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize)]
@@ -124,17 +118,17 @@ impl Mode {
 
   pub fn color(&self) -> Rgba<u8> {
     match self {
-      Self::MeridianBasins => MERIDIAN_BASINS_COLOR,
+      Self::MeridianBasins => Rgba::olive(),
       Self::CargoQuay => Rgba::orange(),
       Self::NimbusPromenade => Rgba::magenta(),
       Self::HydroCore => Rgba::cyan(),
-      Self::CalderaGenerator => CALDERA_GENERATOR_COLOR,
+      Self::CalderaGenerator => Rgba::coral(),
       Self::HelixVaults => HELIX_VAULTS_COLOR,
       Self::SkyrailStation => Rgba::blue(),
-      Self::Groundswell => Rgba::bronze(),
+      Self::Groundswell => GROUNDSWELL_COLOR,
       Self::ApexTerraces => Rgba::yellow(),
-      Self::HalcyonVents => HALCYON_VENTS_COLOR,
-      Self::SolariumAtrium => Rgba::purple(),
+      Self::HalcyonVents => Rgba::sky(),
+      Self::SolariumAtrium => Rgba::lavender(),
     }
   }
 

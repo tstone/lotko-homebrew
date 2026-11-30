@@ -2459,7 +2459,7 @@ Scene(
       surface: Area("Playfield"),
       layer: (
         fill: (
-          base: Solid(Fixed(0, 255, 40, 255)),
+          base: Solid(Fixed(0, 154, 84, 255)),
           adjust: [
             Opacity(Keyframes(
               keys: [

@@ -94,14 +94,18 @@ Until the palettes exist, the recorded SFX stand in like this:
 
   | Tier | Colors |
   |---|---|
-  | 1 | Meridian yellow (255, 220, 0), Cargo Quay orange |
+  | 1 | Meridian olive, Cargo Quay orange |
   | Gate 1 | Nimbus magenta |
-  | 2 | Hydro cyan, Helix Vaults neon yellow-green (the only green place), Skyrail blue |
-  | 3 | Apex gold, Halcyon Vents pale sky blue (120, 200, 255) |
-  | Gate 2 | Caldera Generator ember (255, 75, 0) |
-  | Finale | Solarium purple |
-  | Off the map | Groundswell bronze, Heartwood lime |
-- **The Steward is red.** Anything the Steward does to the playfield (a blocked walkway, a watching camera) is lit red,
+  | 2 | Hydro cyan, Helix Vaults chartreuse (the only green place), Skyrail blue |
+  | 3 | Apex gold (the palette's yellow), Halcyon Vents sky blue |
+  | Gate 2 | Caldera Generator ember (coral) |
+  | Finale | Solarium lavender |
+  | Off the map | Groundswell deep moss, Heartwood lime |
+- **Saves are turquoise and combos pink.** Ball save, outlane saves and extra balls are turquoise, so they read
+  apart from the forest's green, and combos are pink. No mode uses either.
+- **The palette.** Every color is on lotko's palette (`src/assets/palette.hex`): Frontbox 36 with solid red in place
+  of its `fe435d`, and a neon chartreuse added. Code names the shared colors in `src/systems/game/colors.rs`.
+- **The Steward is solid red (255, 0, 0).** Anything the Steward does to the playfield (a blocked walkway, a watching camera) is lit red,
   and red means the player can't make that shot count right now. No district or forest effect uses red.
 - **Lit means "hit this".** A shot stays lit only while hitting it does something. Once it's done, it goes dark.
 - **The system tick is 67ms** (about 15 updates a second), so anything strobing faster than about 7Hz aliases. Design
@@ -283,7 +287,7 @@ orbit) plus the drops. The pops, pop targets and vertical spinner are left to th
 **Nimbus Promenade: choke points.** The Steward is sealing the walkways between the pavilions to keep the forest out
 of the upper city.
 - All 6 main shots start lit magenta. These are the open walkways.
-- It takes 2 hits to close a walkway: the first weakens it (purple), and the second closes it (dark for the rest of
+- It takes 2 hits to close a walkway: the first weakens it (plum), and the second closes it (dark for the rest of
   the mode). A closed shot isn't lit, so nothing lit is ever done.
 - Every few seconds the Steward blocks a walkway that isn't closed: it flashes red, then stays red for 8 seconds. It
   never blocks the last one that can be hit. A blocked walkway keeps its progress for when the block lifts.
@@ -438,10 +442,10 @@ A takeover mode: the city's drones are the drop targets.
   (nearest the arc ramp) the right. Knocking one down grows its orbit's ring a segment, like an orbit hit. The orbits
   can be hard to make, and confusing, so this is a second way in.
 - **Clearing the bank ends a Root Lash's cooldown**, so the roots grow again straight away.
-- **The strips show the way to Groundswell.** Each target's strip fills bronze with its orbit's spreads toward
+- **The strips show the way to Groundswell.** Each target's strip fills deep moss with its orbit's spreads toward
   lighting Groundswell, and is lit only while the target is standing.
 - The Sentinels and Groundswell have the drops to themselves while they run, so none of this happens then.
-- A full ring spreads the roots, scoring their value, and arms **Root Lash** on the action button. It's bronze, and
+- A full ring spreads the roots, scoring their value, and arms **Root Lash** on the action button. It's deep moss, and
   pulses lime while a district mode or mini-wizard is running.
 - Pressing it during a mode counts as 2 shots in it. With no mode running, it stays armed. It doesn't fire while the ball is in the shooter lane (the button launches it) or the mode select menu is open.
 - After a lash, the roots stop growing until 50 more playfield switch hits. A spread while a lash is armed only
@@ -605,11 +609,11 @@ Lines in quotes are callouts: **S** is the Steward, **O** is the Oaks. Lines are
 | Game start | Roots ignite at the spinner, then a wave runs down to the flippers | S: *"Good morning, residents. The city is clear."* O: *"Wake."* | Roots crack through the title |
 | Ball start | City-white scan down the playfield, then the forest ambient for the current overgrowth level | S: a status line, e.g. *"Overgrowth at twelve percent."* | Player / ball / overgrowth % |
 | Mode select | The scoop bolts pulse. Available districts on the city map pulse in their colors; the highlighted one is solid | Wooden clicks to move; a deep impact to choose | The currently selected city region. Name and perk |
-| Ball save | A green radial pulse from the drain | O: *"Again."* | Roots catch a falling ball |
+| Ball save | A turquoise radial pulse from the drain | O: *"Again."* | Roots catch a falling ball |
 | Extra ball lit | The left scoop bolts flash white | S: *"Unregistered resident detected near scoop."* | EXTRA BALL LIT |
 | Extra ball collected | A growth from the roots to the drain LED, which stays lit amber | S: *"Error. Invalid resident."* | A second root breaks the surface |
 | Outlane save growing | Each sling hit grows the roots a step up that side's post rings | A short creak | — |
-| Outlane save lit | Both post rings on that side are full; the outlane LED glows green with a slow heartbeat | O, whispered: *"Hold."* | — |
+| Outlane save lit | Both post rings on that side are full; the outlane LED glows turquoise with a slow heartbeat | O, whispered: *"Hold."* | — |
 | Outlane save used | Roots surge from the outlane up to the plunger lane; the post rings empty | O: *"Not yet."* S: *"Retrieval… failed."* | Roots grab the ball as it falls and throw it back |
 | Drain | Forest effects pull back into the roots; GI dims | S: *"Growth contained."* As integrity drops, it sounds less sure | Roots withdraw underground |
 | Tilt | Everything snaps to city white, then goes off | S, smug: *"Thank you for your cooperation."* | TILT in a clean city font |
@@ -660,8 +664,8 @@ A boardwalk of open-air pavilions high among the clouds. The main shots are the 
 | Phase | LEDs | Sound / callouts | DMD |
 |---|---|---|---|
 | Start | Magenta runs out from the center of the playfield along every main shot, lighting the walkways | S: *"The Promenade is closed for maintenance. Walkways will be sealed shortly."* | A map of walkways between pavilion lanterns |
-| Attention | Open walkways glow magenta and weakened ones purple, each with a slow shimmer. Before a block, the target shot flickers red for a moment, then stays red like a shutter coming down | Faint wind chimes; a metal latch on each block. S: *"Walkway four… sealed."* | Shutters drop over walkways |
-| Hit | Weaken: a purple flash and the shot goes purple. Close: growth bursts from the shot's center into its hex, then it goes dark. Blocked: a red flash | A thick wooden thump + the boardwalk splintering; a blocked shot is an error buzz and S: *"Restricted area."* | Roots knot across the walkway |
+| Attention | Open walkways glow magenta and weakened ones plum, each with a slow shimmer. Before a block, the target shot flickers red for a moment, then stays red like a shutter coming down | Faint wind chimes; a metal latch on each block. S: *"Walkway four… sealed."* | Shutters drop over walkways |
+| Hit | Weaken: a plum flash and the shot goes plum. Close: growth bursts from the shot's center into its hex, then it goes dark. Blocked: a red flash | A thick wooden thump + the boardwalk splintering; a blocked shot is an error buzz and S: *"Restricted area."* | Roots knot across the walkway |
 | Intensity | A magenta haze (noise field) drifts over the shots that are still open. Seals come faster. 75%: the backbox speaker LEDs pulse with the music | The chimes detune; seals sound more frantic | Clouds roll in |
 | Completion | Every walkway floods green at once. A growth spreads from the roots in every direction, Nimbus lights on the map, and growth climbs to Skyrail and Apex | S: *"Access to the upper city is… restricted."* O: *"The way is open."* | Camera pans up to the upper districts |
 
@@ -690,14 +694,14 @@ The luxury tower district with its manicured terraced gardens. The Steward's sho
 | Intensity | Terrace bands rise faster. 75%: the backbox goes gold | The chimes go out of tune | The towers sway |
 | Completion | The manicured gold breaks into a wild green noise field over the whole playfield | S: *"This is a… premium… area."* O: *"Nothing is yours."* | The towers are covered in green |
 
-#### Solarium Atrium — crawling vine, purple
+#### Solarium Atrium — crawling vine, lavender
 
 The glass dome at the top of the city. A vine crawls across the glass.
 
 | Phase | LEDs | Sound / callouts | DMD |
 |---|---|---|---|
-| Start | A purple sweep from the top down, then a vine grows from the roots to the first shot | S: *"Atrium integrity: excellent. There is nothing on the glass."* | The dome from below, in clear light |
-| Attention | The vine's head (the lit shot) glows purple with a green trail. | Slow glass stress groans | The vine's head moves across the dome |
+| Start | A lavender sweep from the top down, then a vine grows from the roots to the first shot | S: *"Atrium integrity: excellent. There is nothing on the glass."* | The dome from below, in clear light |
+| Attention | The vine's head (the lit shot) glows lavender with a green trail. | Slow glass stress groans | The vine's head moves across the dome |
 | Hit | A white shatter flash radiates from the shot; the vine speeds up | Glass cracking; louder each hit | A crack spreads |
 | Intensity | Cracks build up: white points flicker across the playfield. 75%: GI shifts to a warm purple-white like sunlight through broken glass | Groans become creaks; S stutters: *"There is nothing on the… glass."* | The dome is crazed with cracks |
 | Completion | The dome shatters: a white burst over the whole playfield, then green comes down from the top as a plane sweep | A huge shatter and falling glass. O: *"Open sky."* | The glass falls and the vine fills the frame |
@@ -732,15 +736,15 @@ change.
 
 | Moment | LEDs | Sound / callouts | DMD |
 |---|---|---|---|
-| Combo in progress | A path flow runs along the shot just made toward the flipper it fed, and the shots that would continue a route blink green | A rising engine note per shot | — |
-| Route made | Green light races along the whole route in order, shot to shot, then fades | Car horn and a tire screech. S: *"Traffic advisory: unregistered vehicle on the Interchange."* | Route name over a road map, with the path drawn in green |
-| Gridlock | All 8 routes light at once, then every main shot goes to a stalled red and pulses before going green | A city-wide horn jam. S: *"All routes… gridlocked."* O: *"Stay."* | A traffic map with every road in green |
+| Combo in progress | A path flow runs along the shot just made toward the flipper it fed, and the hex rings of the shots that would continue a route pulse pink | A rising engine note per shot | — |
+| Route made | Pink light races along the whole route in order, shot to shot, then fades | Car horn and a tire screech. S: *"Traffic advisory: unregistered vehicle on the Interchange."* | Route name over a road map, with the path drawn in green |
+| Gridlock | All 8 routes light at once, then every main shot goes to a stalled red and pulses before going pink | A city-wide horn jam. S: *"All routes… gridlocked."* O: *"Stay."* | A traffic map with every road in green |
 
 ### Multiballs
 
 | Multiball | LEDs | Sound / callouts | DMD |
 |---|---|---|---|
-| **Groundswell** lit | The left scoop lights bronze | S: *"Seismic activity alert."* | — |
+| **Groundswell** lit | The left scoop lights deep moss | S: *"Seismic activity alert."* | — |
 | **Groundswell** start | An earthquake: noise-driven strobing across everything, then a plane sweep from the roots up into the backbox | S: *"Seismic event detected."* O: *"Rise."* | The ground splits under the city |
 | **Groundswell** jackpot | A green radial wave from the shot | A heavy hit; S counts the damage | JACKPOT with cracks |
 | **Groundswell** super jackpot | A foundation breaks: a plane sweep from the drops up into the backbox | The biggest impact in the game | Tower toppling |

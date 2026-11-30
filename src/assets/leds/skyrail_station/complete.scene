@@ -15,7 +15,7 @@ Scene(
       layer: (
         name: Some("the forest takes over"),
         fill: (
-          base: Solid(Fixed(80, 255, 40, 255)),
+          base: Solid(Fixed(100, 180, 0, 255)),
           adjust: [
             Opacity(Visit(
               traversal: "spread",
@@ -59,7 +59,7 @@ Scene(
       layer: (
         name: Some("roots"),
         fill: (
-          base: Solid(Fixed(200, 255, 120, 255)),
+          base: Solid(Fixed(139, 230, 200, 255)),
           adjust: [
             Opacity(Visit(
               traversal: "roots",
@@ -107,7 +107,7 @@ Scene(
       layer: (
         name: Some("line 1 closes"),
         fill: (
-          base: Solid(Fixed(0, 0, 255, 255)),
+          base: Solid(Fixed(12, 104, 190, 255)),
           adjust: [
             Opacity(Keyframes(
               keys: [
@@ -138,7 +138,7 @@ Scene(
       layer: (
         name: Some("line 2 closes"),
         fill: (
-          base: Solid(Fixed(0, 0, 255, 255)),
+          base: Solid(Fixed(12, 104, 190, 255)),
           adjust: [
             Opacity(Keyframes(
               keys: [
@@ -169,7 +169,7 @@ Scene(
       layer: (
         name: Some("line 3 closes"),
         fill: (
-          base: Solid(Fixed(0, 0, 255, 255)),
+          base: Solid(Fixed(12, 104, 190, 255)),
           adjust: [
             Opacity(Keyframes(
               keys: [
@@ -200,7 +200,7 @@ Scene(
       layer: (
         name: Some("line 4 closes"),
         fill: (
-          base: Solid(Fixed(0, 0, 255, 255)),
+          base: Solid(Fixed(12, 104, 190, 255)),
           adjust: [
             Opacity(Keyframes(
               keys: [
@@ -231,7 +231,7 @@ Scene(
       layer: (
         name: Some("line 5 closes"),
         fill: (
-          base: Solid(Fixed(0, 0, 255, 255)),
+          base: Solid(Fixed(12, 104, 190, 255)),
           adjust: [
             Opacity(Keyframes(
               keys: [
@@ -262,7 +262,7 @@ Scene(
       layer: (
         name: Some("line 6 closes"),
         fill: (
-          base: Solid(Fixed(0, 0, 255, 255)),
+          base: Solid(Fixed(12, 104, 190, 255)),
           adjust: [
             Opacity(Keyframes(
               keys: [
@@ -313,7 +313,7 @@ Scene(
               width: Fixed(2.0),
               align: Inside,
               fill: (
-                base: Solid(Fixed(255, 200, 80, 255)),
+                base: Solid(Fixed(252, 200, 0, 255)),
                 adjust: [
                   Opacity(Keyframes(
                     keys: [
@@ -338,7 +338,7 @@ Scene(
       layer: (
         name: Some("crash"),
         fill: (
-          base: Solid(Fixed(255, 240, 200, 255)),
+          base: Solid(Fixed(241, 237, 213, 255)),
           adjust: [
             Brightness(Fixed(1.5)),
             Opacity(Keyframes(
@@ -376,7 +376,7 @@ Scene(
       layer: (
         name: Some("sparks"),
         fill: (
-          base: Solid(Fixed(255, 110, 0, 255)),
+          base: Solid(Fixed(248, 139, 0, 255)),
           adjust: [
             Opacity(Visit(
               traversal: "sparks",
@@ -417,7 +417,7 @@ Scene(
       layer: (
         name: Some("derailing car"),
         fill: (
-          base: Solid(Fixed(255, 230, 170, 255)),
+          base: Solid(Fixed(241, 237, 213, 255)),
           adjust: [
             Opacity(Visit(
               traversal: "derail",
@@ -455,7 +455,7 @@ Scene(
       layer: (
         name: Some("power failing"),
         fill: (
-          base: Solid(Fixed(0, 0, 255, 255)),
+          base: Solid(Fixed(12, 104, 190, 255)),
           adjust: [
             Opacity(Random(
               picks: [

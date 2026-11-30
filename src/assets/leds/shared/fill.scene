@@ -1,7 +1,7 @@
 Scene(
   version: 2,
   params: {
-    "color": Color(0, 255, 0, 255),
+    "color": Color(0, 154, 84, 255),
     "width": Float(0.0),
   },
   layers: [

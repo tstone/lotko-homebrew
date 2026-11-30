@@ -24,7 +24,7 @@ Scene(
       layer: (
         name: "Title",
         fill: (
-          base: Solid(Fixed(255, 255, 255, 255)),
+          base: Solid(Fixed(0, 214, 231, 255)),
         ),
         region: (
           transform: [
@@ -49,7 +49,7 @@ Scene(
       layer: (
         name: "Name",
         fill: (
-          base: Solid(Fixed(255, 255, 255, 255)),
+          base: Solid(Fixed(227, 60, 135, 255)),
         ),
         region: (
           transform: [
@@ -112,9 +112,20 @@ Scene(
                       smooth_out: 0.0,
                     ),
                   ],
-                  spread: Color(
-                    hue: (0.0, 103.0),
-                  ),
+                  spread: Pool([
+                    Color(130, 62, 197, 255),
+                    Color(174, 111, 232, 255),
+                    Color(79, 13, 117, 255),
+                    Color(120, 31, 106, 255),
+                    Color(173, 0, 112, 255),
+                    Color(227, 60, 135, 255),
+                    Color(223, 0, 75, 255),
+                    Color(160, 44, 70, 255),
+                    Color(255, 0, 0, 255),
+                    Color(252, 112, 85, 255),
+                    Color(248, 139, 0, 255),
+                    Color(252, 200, 0, 255),
+                  ]),
                   seed: 534812508,
                 ),
               ),
@@ -128,9 +139,19 @@ Scene(
                       smooth_out: 0.0,
                     ),
                   ],
-                  spread: Color(
-                    hue: (161.0, 306.0),
-                  ),
+                  spread: Pool([
+                    Color(180, 179, 0, 255),
+                    Color(100, 180, 0, 255),
+                    Color(0, 154, 84, 255),
+                    Color(23, 207, 168, 255),
+                    Color(0, 116, 95, 255),
+                    Color(0, 214, 231, 255),
+                    Color(0, 175, 231, 255),
+                    Color(69, 123, 158, 255),
+                    Color(0, 139, 232, 255),
+                    Color(12, 104, 190, 255),
+                    Color(38, 82, 135, 255),
+                  ]),
                   seed: 741931863,
                 ),
               ),

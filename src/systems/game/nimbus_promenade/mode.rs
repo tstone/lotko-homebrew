@@ -7,14 +7,14 @@ use rand::prelude::IndexedRandom;
 use crate::hardware::lower_scoop::Lower;
 use crate::hardware::main_shot::{MainShot, MainShotHit};
 use crate::systems::game::{
-  Mode, ModeManager, ModeRun, RootLashed, SporesSystem, flash_scene, glow_scene,
+  Mode, ModeManager, ModeRun, RootLashed, STEWARD_COLOR, SporesSystem, flash_scene, glow_scene,
 };
 use crate::systems::{Callout, SayExt, sounds};
 
 const REQUIRED_CLOSURES: u8 = 3;
 
-/// A walkway hit once, between open (magenta) and closed (dark)
-const WEAKENED_COLOR: Rgba<u8> = Rgba([120, 0, 255, 255]);
+/// A walkway hit once, between open (magenta) and closed (dark), in plum
+const WEAKENED_COLOR: Rgba<u8> = Rgba([120, 31, 106, 255]);
 
 /// The time between blocks, before closures speed them up (start value)
 const BLOCK_INTERVAL: Duration = Duration::from_secs(6);
@@ -172,7 +172,7 @@ impl NimbusPromenadeMode {
   fn on_blocked_hit(&mut self, shot: MainShot, ctx: &SystemContext) {
     log::info!("NimbusPromenade: {shot:?} hit while blocked");
     ctx.play_sfx(sounds::ERROR1);
-    ctx.play_scene(&flash_scene(shot.hex_ring(), Rgba::red()));
+    ctx.play_scene(&flash_scene(shot.hex_ring(), STEWARD_COLOR));
     let block = self.blocks[shot as usize];
     if self.complained_about != block {
       self.complained_about = block;
@@ -271,7 +271,7 @@ impl NimbusPromenadeMode {
 
     for shot in MainShot::ALL {
       if self.is_blocked(shot) {
-        ctx.declare_lights(shot.hex_center(), 0, Rgba::red());
+        ctx.declare_lights(shot.hex_center(), 0, STEWARD_COLOR);
       }
     }
   }

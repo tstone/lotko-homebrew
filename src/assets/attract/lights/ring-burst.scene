@@ -48,11 +48,11 @@ Scene(
                   stops: [
                     (
                       at: Fixed(0.0),
-                      color: Fixed(0, 255, 255, 255),
+                      color: Fixed(0, 214, 231, 255),
                     ),
                     (
                       at: Fixed(1.0),
-                      color: Fixed(255, 212, 0, 255),
+                      color: Fixed(252, 200, 0, 255),
                     ),
                   ],
                   style: Conical,

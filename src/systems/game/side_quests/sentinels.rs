@@ -6,7 +6,7 @@ use frontbox_sound::SoundSystemExt;
 use crate::hardware::drop_bank::{self, DropBankCleared, DropBankSystem, DropBankTargetHit};
 use crate::hardware::lift_ramp::LiftRampSystem;
 use crate::systems::game::side_quests::{LockLit, SentinelsDispatched};
-use crate::systems::game::{ModeManager, Perk, flash_scene, points};
+use crate::systems::game::{ModeManager, Perk, STEWARD_COLOR, flash_scene, points};
 use crate::systems::{Callout, SayExt, sounds};
 
 /// The city's drones are the drop targets (DESIGN.md, Sentinels). Surveillance dispatches them
@@ -52,7 +52,7 @@ impl SentinelsSystem {
       drones: 0,
       toward_lock: 0,
       bolt_scene: ScenePlayer::new(
-        scene!("startable/lift_ramp_attention.scene").variable("color", Rgba::red()),
+        scene!("startable/lift_ramp_attention.scene").variable("color", STEWARD_COLOR),
       ),
       flashers_scene: ScenePlayer::new(scene!("side/sentinels_flashers.scene")),
     }
@@ -170,7 +170,7 @@ impl SentinelsSystem {
       if !self.running || down {
         ctx.undeclare_lights(&target.q(), 0);
       } else {
-        ctx.declare_lights(&target.q(), 0, Rgba::red());
+        ctx.declare_lights(&target.q(), 0, STEWARD_COLOR);
       }
     }
   }

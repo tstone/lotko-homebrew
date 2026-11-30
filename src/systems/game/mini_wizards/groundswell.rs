@@ -34,7 +34,7 @@ impl GroundswellMode {
     }
   }
 
-  /// A drop strip or the lift ramp, in the roots' bronze
+  /// A drop strip or the lift ramp, in its deep moss
   fn attention_scene(leds: &LightQ) -> PlayableScene {
     glow_scene(leds, Mode::Groundswell.color())
   }

@@ -12,7 +12,7 @@ Scene(
       layer: (
         name: Some("the forest takes over"),
         fill: (
-          base: Solid(Fixed(80, 255, 40, 255)),
+          base: Solid(Fixed(100, 180, 0, 255)),
           adjust: [
             Opacity(Visit(
               traversal: "spread",
@@ -76,7 +76,7 @@ Scene(
               width: Fixed(2.0),
               align: Inside,
               fill: (
-                base: Solid(Fixed(255, 140, 20, 255)),
+                base: Solid(Fixed(248, 139, 0, 255)),
                 adjust: [
                   Opacity(Keyframes(
                     keys: [
@@ -99,7 +99,7 @@ Scene(
       layer: (
         name: Some("flash"),
         fill: (
-          base: Solid(Fixed(255, 240, 200, 255)),
+          base: Solid(Fixed(241, 237, 213, 255)),
           adjust: [
             Brightness(Fixed(1.5)),
             Opacity(Keyframes(

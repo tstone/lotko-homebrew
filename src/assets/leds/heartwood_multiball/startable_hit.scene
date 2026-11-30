@@ -50,7 +50,7 @@ Scene(
       layer: (
         name: "rings",
         fill: (
-          base: Solid(Fixed(140, 255, 0, 255)),
+          base: Solid(Fixed(100, 180, 0, 255)),
           adjust: [
             Opacity(Keyframes(
               keys: [
@@ -94,7 +94,7 @@ Scene(
       layer: (
         name: "flashers",
         fill: (
-          base: Solid(Fixed(140, 255, 0, 255)),
+          base: Solid(Fixed(100, 180, 0, 255)),
         ),
       ),
     ),

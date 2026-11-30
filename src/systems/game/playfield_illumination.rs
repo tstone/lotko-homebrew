@@ -3,7 +3,7 @@ use frontbox_lighting::prelude::*;
 use frontbox_pinball::tags::GeneralIllumination;
 
 use crate::hardware::{arc_ramp, gi};
-use crate::systems::game::{ModeManager, ModeSlotsChanged};
+use crate::systems::game::{ModeManager, ModeSlotsChanged, STEWARD_COLOR};
 
 #[derive(Clone)]
 pub struct PlayfieldIllumination {
@@ -48,7 +48,7 @@ impl System for PlayfieldIllumination {
       ctx.declare_lights(&arc_ramp::SUBWAY_LEDS.q(), -1, self.color);
       let sentinels_half = gi::sentinels_half();
       if self.sentinels {
-        ctx.declare_lights(&sentinels_half, 1, Rgba::red());
+        ctx.declare_lights(&sentinels_half, 1, STEWARD_COLOR);
       } else {
         ctx.undeclare_lights(&sentinels_half, 1);
       }

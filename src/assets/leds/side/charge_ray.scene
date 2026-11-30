@@ -1,7 +1,7 @@
 Scene(
   version: 2,
   params: {
-    "color": Color(140, 0, 255, 255),
+    "color": Color(130, 62, 197, 255),
   },
   timing: (
     duration: 0.6,

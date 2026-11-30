@@ -48,19 +48,19 @@ Scene(
             stops: [
               (
                 at: Fixed(0.0),
-                color: Fixed(0, 255, 255, 255),
+                color: Fixed(0, 214, 231, 255),
               ),
               (
                 at: Fixed(0.033333335),
-                color: Fixed(0, 255, 255, 255),
+                color: Fixed(0, 214, 231, 255),
               ),
               (
                 at: Fixed(0.033333335),
-                color: Fixed(179, 255, 255, 255),
+                color: Fixed(157, 205, 220, 255),
               ),
               (
                 at: Fixed(0.1),
-                color: Fixed(179, 255, 255, 255),
+                color: Fixed(157, 205, 220, 255),
               ),
               (
                 at: Fixed(0.1),
@@ -72,19 +72,19 @@ Scene(
               ),
               (
                 at: Fixed(0.23333333),
-                color: Fixed(0, 255, 255, 255),
+                color: Fixed(0, 214, 231, 255),
               ),
               (
                 at: Fixed(0.3),
-                color: Fixed(0, 255, 255, 255),
+                color: Fixed(0, 214, 231, 255),
               ),
               (
                 at: Fixed(0.3),
-                color: Fixed(179, 255, 255, 255),
+                color: Fixed(157, 205, 220, 255),
               ),
               (
                 at: Fixed(0.36666667),
-                color: Fixed(179, 255, 255, 255),
+                color: Fixed(157, 205, 220, 255),
               ),
               (
                 at: Fixed(0.36666667),
@@ -96,19 +96,19 @@ Scene(
               ),
               (
                 at: Fixed(0.5),
-                color: Fixed(0, 255, 255, 255),
+                color: Fixed(0, 214, 231, 255),
               ),
               (
                 at: Fixed(0.56666666),
-                color: Fixed(0, 255, 255, 255),
+                color: Fixed(0, 214, 231, 255),
               ),
               (
                 at: Fixed(0.56666666),
-                color: Fixed(179, 255, 255, 255),
+                color: Fixed(157, 205, 220, 255),
               ),
               (
                 at: Fixed(0.6333333),
-                color: Fixed(179, 255, 255, 255),
+                color: Fixed(157, 205, 220, 255),
               ),
               (
                 at: Fixed(0.6333333),
@@ -120,19 +120,19 @@ Scene(
               ),
               (
                 at: Fixed(0.76666665),
-                color: Fixed(0, 255, 255, 255),
+                color: Fixed(0, 214, 231, 255),
               ),
               (
                 at: Fixed(0.8333333),
-                color: Fixed(0, 255, 255, 255),
+                color: Fixed(0, 214, 231, 255),
               ),
               (
                 at: Fixed(0.8333333),
-                color: Fixed(179, 255, 255, 255),
+                color: Fixed(157, 205, 220, 255),
               ),
               (
                 at: Fixed(0.9),
-                color: Fixed(179, 255, 255, 255),
+                color: Fixed(157, 205, 220, 255),
               ),
               (
                 at: Fixed(0.9),

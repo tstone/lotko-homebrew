@@ -50,7 +50,7 @@ Scene(
       layer: (
         name: Some("tail 4"),
         fill: (
-          base: Solid(Fixed(0, 0, 255, 255)),
+          base: Solid(Fixed(12, 104, 190, 255)),
           adjust: [
             Opacity(Fixed(0.1)),
             Opacity(Variable("opacity")),
@@ -76,7 +76,7 @@ Scene(
       layer: (
         name: Some("tail 3"),
         fill: (
-          base: Solid(Fixed(0, 0, 255, 255)),
+          base: Solid(Fixed(12, 104, 190, 255)),
           adjust: [
             Opacity(Fixed(0.22)),
             Opacity(Variable("opacity")),
@@ -102,7 +102,7 @@ Scene(
       layer: (
         name: Some("tail 2"),
         fill: (
-          base: Solid(Fixed(0, 0, 255, 255)),
+          base: Solid(Fixed(12, 104, 190, 255)),
           adjust: [
             Opacity(Fixed(0.38)),
             Opacity(Variable("opacity")),
@@ -128,7 +128,7 @@ Scene(
       layer: (
         name: Some("tail 1"),
         fill: (
-          base: Solid(Fixed(0, 0, 255, 255)),
+          base: Solid(Fixed(12, 104, 190, 255)),
           adjust: [
             Opacity(Fixed(0.6)),
             Opacity(Variable("opacity")),
@@ -154,7 +154,7 @@ Scene(
       layer: (
         name: Some("head"),
         fill: (
-          base: Solid(Fixed(110, 110, 255, 255)),
+          base: Solid(Fixed(0, 139, 232, 255)),
           adjust: [
             Opacity(Variable("opacity")),
           ],

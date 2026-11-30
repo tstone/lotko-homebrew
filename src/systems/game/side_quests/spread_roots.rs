@@ -41,7 +41,7 @@ const STRIP_LEDS: usize = 4;
 /// [`LASH_COOLDOWN_SWITCHES`] playfield switch hits. A spread while a lash is armed only scores. The rings start over
 /// each ball.
 ///
-/// An armed lash is bronze on the action button, and pulses lime while there's a mode to strike in.
+/// An armed lash is in Groundswell's deep moss on the action button, and pulses lime while there's a mode to strike in.
 ///
 /// The drop targets feed the orbits, one each, in [`ORBITS`] order: knocking one down grows its orbit's ring a segment,
 /// and clearing the bank ends a Root Lash's cooldown. Each target's strip shows its orbit's spreads toward Groundswell
@@ -92,7 +92,7 @@ impl SpreadRootsSystem {
       &target_strip(index).q(),
       STRIP_LEDS,
       strip_lit(spreads, needed),
-      Rgba::bronze(),
+      Mode::Groundswell.color(),
     )
   }
 
@@ -101,7 +101,7 @@ impl SpreadRootsSystem {
       orbit.hex_ring(),
       SEGMENTS as usize,
       grown as usize,
-      Rgba::bronze(),
+      Mode::Groundswell.color(),
     )
   }
 
@@ -135,7 +135,7 @@ impl SpreadRootsSystem {
     log::info!("SpreadRoots: {shot:?} spread");
     ctx.add_points(points::ROOTS_SPREAD);
     ctx.play_sfx(sounds::IMPACT_DIRT);
-    ctx.play_scene(&flash_scene(shot.hex_ring(), Rgba::bronze()));
+    ctx.play_scene(&flash_scene(shot.hex_ring(), Mode::Groundswell.color()));
     self.spreads += 1;
     leaderboards::submit(&leaderboards::DEEP_ROOTS, self.spreads, ctx);
 
@@ -251,7 +251,7 @@ impl SpreadRootsSystem {
     self.lash = Lash::CoolingDown(0);
     ctx.play_sfx(sounds::IMPACT_DIRT);
     for orbit in ORBITS {
-      ctx.play_scene(&flash_scene(orbit.hex_ring(), Rgba::bronze()));
+      ctx.play_scene(&flash_scene(orbit.hex_ring(), Mode::Groundswell.color()));
     }
     ctx.emit(RootLashed { hits: LASH_HITS });
     self.render(ctx);
@@ -267,7 +267,7 @@ impl SpreadRootsSystem {
     }
   }
 
-  /// The action button while a lash is armed: lime and pulsing with a mode to strike in, and bronze until there is one
+  /// The action button while a lash is armed: lime and pulsing with a mode to strike in, and deep moss until there is one
   fn render(&mut self, ctx: &SystemContext) {
     let led = action_button::LED.q();
     let armed = self.lash == Lash::Armed;
@@ -284,7 +284,7 @@ impl SpreadRootsSystem {
       glow.stop(ctx);
     }
     if armed {
-      ctx.declare_lights(&led, 0, Rgba::bronze());
+      ctx.declare_lights(&led, 0, Mode::Groundswell.color());
     } else {
       ctx.undeclare_lights(&led, 0);
     }

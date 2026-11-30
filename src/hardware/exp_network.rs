@@ -13,7 +13,8 @@ pub fn exp_network() -> ExpNetwork {
       .wire_led_port(
         3,
         LedPort::ws2812().leds(vec![&cabinet::action_button::LED]),
-      ),
+      )
+      .wire_power_filter(1),
     ExpBoard::fp_exp0081(JumperState::Open, JumperState::Open)
       .wire_led_port(
         2,

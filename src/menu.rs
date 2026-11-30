@@ -40,6 +40,7 @@ pub static MENU: LazyLock<MenuSection> = LazyLock::new(|| {
       configs::TURN_COUNT.display(),
       configs::BALL_SAVE_TIME.display(),
       configs::MAX_EXTRA_BALLS.display(),
+      crate::configs::EXTRA_BALL_POINTS.display(),
       configs::TILT_WARNINGS.display(),
       configs::TILT_WARNINGS_PER_TURN.display(),
       configs::INITIALS_ENTRY_TIMEOUT.display(),

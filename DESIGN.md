@@ -554,7 +554,7 @@ Ways to light one, each once per game:
   holds the ball for the animation.
 - If the extra ball and a mode are lit together, the extra ball is collected first, then the mode select menu opens.
 - **Operator settings:** most extra balls per game (`MAX_EXTRA_BALLS`, framework default 5). Past the limit, each
-  source awards points, so setting it to 0 gives points instead (for competition).
+  source awards `EXTRA_BALL_POINTS` (default 10M) instead, so setting it to 0 gives points instead (for competition).
 - The drain LED (shoot again) stays lit amber while an extra ball is waiting.
 
 ### Timed ball saves

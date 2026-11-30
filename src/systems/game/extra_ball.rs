@@ -2,12 +2,12 @@ use frontbox_core::prelude::*;
 use frontbox_gfx::scene::NumberFormat;
 use frontbox_lighting::prelude::*;
 use frontbox_pinball::{
-  ExtraBallGranted, ExtraBallUsed, GameManagerExt, ScoreExt, TurnStartReason, TurnStarting,
+  ExtraBallAward, ExtraBallGranted, ExtraBallUsed, GameManagerExt, TurnStartReason, TurnStarting,
 };
 
 use crate::hardware::trough::DRAIN_LED;
 use crate::systems::dmd::{ANNOUNCEMENT_DMD_LAYER, DmdScreen};
-use crate::systems::game::{DistrictCompleted, ModeManager, SAVE_COLOR, points};
+use crate::systems::game::{DistrictCompleted, ModeManager, SAVE_COLOR};
 use crate::systems::{Callout, SayExt};
 
 /// How long the extra ball and shoot again screens are shown
@@ -25,7 +25,7 @@ pub enum ExtraBallSource {
 /// Lights and collects extra balls (DESIGN.md, Extra balls). A source lights one (`light`), and a shot to the front of
 /// the left scoop collects it (`collect_at_scoop`, from `ModeSelectSystem`, which goes first with anything lit); a ball
 /// coming in from the arc ramp's subway doesn't. Collecting grants the extra ball, or awards points once the player is
-/// at the `MAX_EXTRA_BALLS` limit.
+/// at the `MAX_EXTRA_BALLS` limit (`EXTRA_BALL_POINTS`, given by the game manager).
 ///
 /// While one is lit, the scoop bolts flash white. While the player has one to use, the drain LED (shoot again) is amber.
 ///
@@ -88,18 +88,23 @@ impl ExtraBallSystem {
   fn collect(&mut self, ctx: &SystemContext) {
     self.lit -= 1;
     ctx.say(Callout::ErrorInvalidResident);
-    if ctx.grant_extra_ball() {
-      log::info!("Extra ball collected");
-      self.show("EXTRA BALL", ctx);
-      ctx.say(Callout::OakExtraBall);
-      self.update_shoot_again(ctx);
-    } else {
-      log::info!("Extra ball collected past the limit, awarding points");
-      ctx.add_points(points::EXTRA_BALL_AS_POINTS);
-      self.show(
-        &NumberFormat::Grouped.write(points::EXTRA_BALL_AS_POINTS as i64),
-        ctx,
-      );
+    match ctx.grant_extra_ball() {
+      ExtraBallAward::ExtraBall => {
+        log::info!("Extra ball collected");
+        self.show("EXTRA BALL", ctx);
+        ctx.say(Callout::OakExtraBall);
+        self.update_shoot_again(ctx);
+      }
+      ExtraBallAward::Points(points) => {
+        log::info!(
+          "Extra ball collected past the limit, {} points instead",
+          points
+        );
+        self.show(&NumberFormat::Grouped.write(points as i64), ctx);
+      }
+      ExtraBallAward::Nothing => {
+        log::info!("Extra ball collected past the limit, nothing given");
+      }
     }
     self.update_lit_scene(ctx);
   }

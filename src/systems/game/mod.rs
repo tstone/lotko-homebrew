@@ -101,8 +101,6 @@ mod points {
   pub static EXCL_START: u64 = 350_000;
   pub static BONUS_PER_CITY_MODE: u64 = 5_000_000;
   pub static BONUS_PER_SPORE: u64 = 15_000;
-  /// Awarded for collecting an extra ball once the player is at the limit
-  pub static EXTRA_BALL_AS_POINTS: u64 = 10_000_000;
   /// Each spin of the center spinner, doubled by the Apex perk
   pub static CENTER_SPIN: u64 = 10_000;
   pub static SKILL_SHOT: u64 = 500_000;

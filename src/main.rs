@@ -324,6 +324,7 @@ async fn main() {
         SwitchQ::tag::<frontbox_pinball::tags::Playfield>(),
       )
       .tilt_bob(&cabinet::TILT_BOB_SWITCH)
+      .extra_ball_points(&crate::configs::EXTRA_BALL_POINTS)
       // a team shares a score and the forest's progress
       .game_types([
         GameType::new(STANDARD_GAME_TYPE).description("Highest score wins"),

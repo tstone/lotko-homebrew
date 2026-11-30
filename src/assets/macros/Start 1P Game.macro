@@ -1,0 +1,17 @@
+(
+  steps: [
+    (
+      after_ms: 0,
+      action: Hit(
+        switch: "start",
+        hold_ms: 100,
+      ),
+    ),
+    (
+      after_ms: 0,
+      action: PlayMacro(
+        name: "macros/Serve Ball.macro",
+      ),
+    ),
+  ],
+)

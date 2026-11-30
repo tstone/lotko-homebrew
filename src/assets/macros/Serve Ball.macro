@@ -1,0 +1,16 @@
+(
+  steps: [
+    (
+      after_ms: 0,
+      action: Open(
+        switch: "trough_6",
+      ),
+    ),
+    (
+      after_ms: 50,
+      action: Close(
+        switch: "plunge_lane_sw",
+      ),
+    ),
+  ],
+)

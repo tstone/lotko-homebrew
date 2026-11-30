@@ -1,7 +1,7 @@
 use frontbox_console::WebTracer;
 use frontbox_core::prelude::*;
-use frontbox_display::menu::{DmdMenuSystem, MenuSwitches};
-use frontbox_display::{DisplayDefinition, DisplaySystem, DmdWarningSystem};
+use frontbox_display::menu::{DmdMenuSystem, MenuSwitches, OperatorMenuSystem};
+use frontbox_display::{DisplayDefinition, DisplaySystem, WarningSystem};
 use frontbox_dmd::{PanelType, Pin2Dmd};
 use frontbox_lighting::prelude::*;
 use frontbox_pinball::*;
@@ -153,7 +153,7 @@ async fn main() {
     // for writing scenes, so not in a build that's played
     let editor_preview = cfg!(debug_assertions).then(|| console.editor_preview());
     app.tracer(console);
-    app.system(DmdMenuSystem::new(
+    app.system(OperatorMenuSystem::new(
       MenuSwitches {
         back_btn: coin_door::MENU_GREEN_SWITCH.name,
         select_btn: coin_door::MENU_BLACK_SWITCH.name,
@@ -163,6 +163,7 @@ async fn main() {
       },
       &MENU,
     ));
+    app.system(DmdMenuSystem::new());
     app.system(
       AttractSystem::new(vec![
         AttractScreen::Scene("attract/intro.scene"),
@@ -182,15 +183,15 @@ async fn main() {
       .flippers(&LEFT_FLIPPER_SWITCH1, &RIGHT_FLIPPER_SWITCH1)
       .z(BASE_DMD_LAYER),
     );
-    app.system(DmdPointsSystem::new().z(BASE_DMD_LAYER));
+    app.system(PointsSystem::new().z(BASE_DMD_LAYER));
     app.system(DmdFlavorPanel::new());
     app.system(StatusPagesSystem::new(
       &LEFT_FLIPPER_SWITCH1,
       &RIGHT_FLIPPER_SWITCH1,
     ));
-    app.system(DmdWarningSystem::new());
-    app.system(DmdInitialsEntrySystem::new().z(INITIALS_ENTRY_DMD_LAYER));
-    app.system(DmdActivityMenuSystem::new().z(INITIALS_ENTRY_DMD_LAYER));
+    app.system(WarningSystem::new());
+    app.system(InitialsEntrySystem::new().z(INITIALS_ENTRY_DMD_LAYER));
+    app.system(ActivityMenuSystem::new().z(INITIALS_ENTRY_DMD_LAYER));
 
     // hardware ops
     app.system(drop_bank::DropBankSystem::new());

@@ -3,7 +3,7 @@ use frontbox_pinball::{
   BallManagerExt, PlayerEntry, ScoopBallEntered, ScoopEntry, ScoopSystem, ScoreExt, TurnPhase,
 };
 use frontbox_sound::SoundSystemExt;
-use frontbox_widgets::{CarouselPage, DmdCarousel, Side};
+use frontbox_widgets::{CarouselPage, Carousel, Side};
 
 use crate::hardware::cabinet::{self, action_button, start_button};
 use crate::hardware::lower_scoop::Lower;
@@ -34,7 +34,7 @@ pub struct ModeSelectSystem {
   /// A flipper is down and moves the selection when it's let go, unless the other joins it to choose
   pending_move: Option<bool>,
   /// Each mode's menu screen is a page, which the flippers turn between
-  carousel: DmdCarousel,
+  carousel: Carousel,
 }
 
 impl ModeSelectSystem {
@@ -43,7 +43,7 @@ impl ModeSelectSystem {
       state: State::Idle,
       timeout_timer: None,
       pending_move: None,
-      carousel: DmdCarousel::new().z(MENU_DMD_LAYER),
+      carousel: Carousel::new().z(MENU_DMD_LAYER),
     }
   }
 

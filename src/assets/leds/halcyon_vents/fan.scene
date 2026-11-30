@@ -1,0 +1,122 @@
+Scene(
+  version: 2,
+  variables: {
+    "color": Color(0, 175, 231, 255),
+    "blade_1": Float(0.0),
+    "blade_1_visible": Bool(true),
+    "blade_2": Float(120.0),
+    "blade_2_visible": Bool(true),
+    "blade_3": Float(240.0),
+    "blade_3_visible": Bool(true),
+  },
+  layers: [
+    Lights(
+      lights: Tag("Playfield"),
+      z: 9,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("Blade 1"),
+        visible: Variable("blade_1_visible"),
+        fill: (
+          base: Solid(Param("color")),
+          adjust: [
+            Opacity(Fixed(0.6)),
+          ],
+        ),
+        region: (
+          transform: [
+            Rotate(
+              degrees: Variable("blade_1"),
+              anchor: Fixed(0.0, 15.0),
+            ),
+            Translate(Fixed(13.48, 18.34)),
+          ],
+          base: Polygon(
+            points: [
+              Fixed(-0.64, 0.0),
+              Fixed(-2.56, -9.0),
+              Fixed(-3.6, -20.4),
+              Fixed(-1.6, -30.0),
+              Fixed(1.6, -30.0),
+              Fixed(3.6, -20.4),
+              Fixed(2.56, -9.0),
+              Fixed(0.64, 0.0),
+            ],
+          ),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 9,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("Blade 2"),
+        visible: Variable("blade_2_visible"),
+        fill: (
+          base: Solid(Param("color")),
+          adjust: [
+            Opacity(Fixed(0.6)),
+          ],
+        ),
+        region: (
+          transform: [
+            Rotate(
+              degrees: Variable("blade_2"),
+              anchor: Fixed(0.0, 15.0),
+            ),
+            Translate(Fixed(13.48, 18.34)),
+          ],
+          base: Polygon(
+            points: [
+              Fixed(-0.64, 0.0),
+              Fixed(-2.56, -9.0),
+              Fixed(-3.6, -20.4),
+              Fixed(-1.6, -30.0),
+              Fixed(1.6, -30.0),
+              Fixed(3.6, -20.4),
+              Fixed(2.56, -9.0),
+              Fixed(0.64, 0.0),
+            ],
+          ),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 9,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("Blade 3"),
+        visible: Variable("blade_3_visible"),
+        fill: (
+          base: Solid(Param("color")),
+          adjust: [
+            Opacity(Fixed(0.6)),
+          ],
+        ),
+        region: (
+          transform: [
+            Rotate(
+              degrees: Variable("blade_3"),
+              anchor: Fixed(0.0, 15.0),
+            ),
+            Translate(Fixed(13.48, 18.34)),
+          ],
+          base: Polygon(
+            points: [
+              Fixed(-0.64, 0.0),
+              Fixed(-2.56, -9.0),
+              Fixed(-3.6, -20.4),
+              Fixed(-1.6, -30.0),
+              Fixed(1.6, -30.0),
+              Fixed(3.6, -20.4),
+              Fixed(2.56, -9.0),
+              Fixed(0.64, 0.0),
+            ],
+          ),
+        ),
+      ),
+    ),
+  ],
+)

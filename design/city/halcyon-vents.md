@@ -1,6 +1,6 @@
 # Halcyon Vents
 
-**Status:** built as the old Canopy (renamed), the tier 3 multiball. The direction below is sketched.
+**Status:** built as the fan: break its blades at the pops, and restart it at the orbits.
 
 ## The place
 
@@ -14,22 +14,22 @@ The forest made the air once. When the founders cleared it, they had to build ma
 
 The turbines, and the city breathing.
 
-## Why Canopy fits
-
-Canopy's spinners become the plant's turbines, building up air, and the ramps vent it. Its story (the forest's canopy spreading over the city) becomes this place's ending: the trees take back the job of making the air.
-
 ## Gameplay
 
-A 2-ball multiball, carried over from Canopy, which was 3-ball.
+The plant's great fan turns over the playfield, centered on the pop cluster, with a blade for each pop.
 
-1. The vertical spinner, the center spinner and the pops are the turbines. Each spin and pop builds the value.
-2. The ramps are lit. A ramp vents the air and collects the value, which then starts building again from the base.
-3. Vent 3 times to complete it.
-4. It ends when one ball is left.
+1. The fan turns, and each pop with a whole blade has its arrows lit.
+2. A lit pop, or its target, breaks that blade. The fan jams and slows to a stop, and the three orbits light.
+3. Any orbit starts the fan again, a little faster, and the next blade can be broken.
+4. With one blade left, a second ball comes in. It ends when play is back to one ball.
+5. Breaking the last blade completes it.
+
+A Root Lash does what the next shot would: breaks a blade, or restarts the fan.
 
 ## Lighting
 
-**Today (Canopy):** the ramps glow in the mode color, and a collect flashes the ramp's ring green.
+**Today:** a sky blue propeller sweeps the playfield around the pop cluster, a broken blade gone from it. The lit pops'
+arrows glow, a broken blade flashes them white, and the orbits glow while the fan is jammed.
 
 **Direction:**
 
@@ -44,11 +44,12 @@ A 2-ball multiball, carried over from Canopy, which was 3-ball.
 The plant has an obvious background sound: the deep hum of turbines and the rush of moving air.
 
 - Turbines spinning up as the value builds.
-- A vent: a big exhale of air.
+- A broken blade: a metal hit (`metal-hit`). A restart: a wind gust, one of two at random (`wind-gust-1`, `wind-gust-2`).
 - Recorded: `oak/higher`, written for Canopy.
 
 ## Display
 
+- **Flavor panel:** the fan in its housing, turning as the playfield's does, a broken blade a stub.
 - **Start:** the turbines and stacks of the plant.
 - **Completion:** the turbines slowing, and leaves where the machines were.
 
@@ -56,4 +57,3 @@ The plant has an obvious background sound: the deep hum of turbines and the rush
 
 - Its color.
 - It's in tier 3, on the mountain beside Apex Terraces, and takes over the wind scrubbers from Apex's story. Apex's file still needs them taken out.
-- Whether it stays a multiball.

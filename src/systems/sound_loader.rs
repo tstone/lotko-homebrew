@@ -55,6 +55,10 @@ pub mod sounds {
   pub const GUITAR_SWELL: &str = "guitar_swell";
   pub const SLIME: &str = "slime";
   pub const SLIME2: &str = "slime2";
+  pub const CINEMATIC_BOOM: &str = "cinematic_boom";
+  pub const METAL_HIT: &str = "metal_hit";
+  pub const WIND_GUST1: &str = "wind_gust1";
+  pub const WIND_GUST2: &str = "wind_gust2";
 
   pub const LANE_HITS: LazyLock<Vec<&'static str>> =
     LazyLock::new(|| vec![LANE_HIT1, LANE_HIT2, LANE_HIT3, LANE_HIT4]);
@@ -76,6 +80,10 @@ pub mod sounds {
   pub fn city_hit(progress: f32) -> &'static str {
     let last = CITY_HITS.len() - 1;
     CITY_HITS[(progress.clamp(0.0, 1.0) * last as f32).round() as usize]
+  }
+
+  pub fn rnd_wind_gust() -> &'static str {
+    [WIND_GUST1, WIND_GUST2].choose(&mut rand::rng()).unwrap()
   }
 
   pub fn rnd_latch() -> &'static str {
@@ -121,6 +129,10 @@ pub mod sounds_bytes {
   pub static HUM: &[u8] = include_bytes!("../assets/sfx/hum.mp3");
   pub static IMPACT_CINEMATIC_HEAVY: &[u8] =
     include_bytes!("../assets/sfx/impact-cinematic-heavy.mp3");
+  pub static CINEMATIC_BOOM: &[u8] = include_bytes!("../assets/sfx/cinematic-boom.mp3");
+  pub static METAL_HIT: &[u8] = include_bytes!("../assets/sfx/metal-hit.mp3");
+  pub static WIND_GUST1: &[u8] = include_bytes!("../assets/sfx/wind-gust-1.mp3");
+  pub static WIND_GUST2: &[u8] = include_bytes!("../assets/sfx/wind-gust-2.mp3");
   pub static IMPACT_DIRT: &[u8] = include_bytes!("../assets/sfx/impact-dirt.mp3");
   pub static LATCH_DOUBLE: &[u8] = include_bytes!("../assets/sfx/latch-double.mp3");
   pub static LATCH_HEAVY1: &[u8] = include_bytes!("../assets/sfx/latch-heavy1.mp3");
@@ -203,6 +215,10 @@ impl System for SoundLoaderSystem {
     snd.preload_embedded(sounds::GUITAR_SWELL, sounds_bytes::GUITAR_SWELL);
     snd.preload_embedded(sounds::SLIME, sounds_bytes::SLIME);
     snd.preload_embedded(sounds::SLIME2, sounds_bytes::SLIME2);
+    snd.preload_embedded(sounds::CINEMATIC_BOOM, sounds_bytes::CINEMATIC_BOOM);
+    snd.preload_embedded(sounds::METAL_HIT, sounds_bytes::METAL_HIT);
+    snd.preload_embedded(sounds::WIND_GUST1, sounds_bytes::WIND_GUST1);
+    snd.preload_embedded(sounds::WIND_GUST2, sounds_bytes::WIND_GUST2);
 
     for line in Callout::ALL {
       snd.preload_embedded(line.key(), line.bytes());

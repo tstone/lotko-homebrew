@@ -335,8 +335,9 @@ the balls play on, and marks it completed.
 
 - **Helix Vaults** (tier 2, 2-ball, design/city/helix-vaults.md). The forest drains the biomatter vats. Orbit hits
   drain the vat, and after enough of them a ramp lights for a rupture. Complete: 3 ruptures.
-- **Halcyon Vents** (tier 3, 2-ball, design/city/halcyon-vents.md). The spinners and pops are the plant's turbines and
-  build value; the ramps vent it, and the value starts over from its base. Complete: 3 vents.
+- **Halcyon Vents** (tier 3, design/city/halcyon-vents.md). A fan turns over the playfield around the pop cluster, a
+  blade for each pop. A lit pop or its target breaks its blade and jams the fan; any orbit starts it again, faster.
+  It starts on one ball, and the second comes in with one blade left. Complete: all 3 blades broken.
 - **Caldera Generator** (gate 2, 2-ball, design/city/caldera-generator.md). The forest cuts the city's power. GI goes
   off and the playfield goes dark except for the roots (the vertical spinner's ring and the pop rays) and lit shots.
   Each hit darkens another shot. When they're all dark, the scoop is the super jackpot. Complete: the super jackpot.
@@ -355,8 +356,8 @@ worth about 1B from the modes alone, before side quests and bonus.
 | 3: Hydro, Skyrail | 3.5M | 70M | 105M |
 | 3: Helix Vaults | (own scoring) | 110M | 235M |
 | 4: Apex | 4.25M | 80M | 105M |
-| 4: Halcyon Vents | (own scoring) | 225M | 345–375M |
-| 5: Caldera Generator | (own scoring) | 225M | 375M |
+| 4: Halcyon Vents | (own scoring) | 150M | 220M |
+| 5: Caldera Generator | (own scoring) | 175M | 325M |
 | 6: Solarium | 5M | 90M | 120M |
 
 Districts and multiballs on the same step don't match yet: the multiballs kept the values they had as mini-wizards,
@@ -368,7 +369,8 @@ and Groundswell is valued as tier 3. To rebalance.
   - **Helix Vaults:** 1M an orbit, super jackpots of 20M times how many.
   - **Caldera Generator:** 4M a shot, and a 120M super jackpot.
   - **Groundswell:** 3M a target times the clears so far plus one, and 16M times the clears on each clear.
-  - **Halcyon Vents:** builds from 25M, at 250K a spin, 1M a pop and 5M a Root Lash hit.
+  - **Halcyon Vents:** 10M a blade times the blades broken, and a step shot (4.25M) for each orbit that restarts the
+    fan.
 - A burst or a Root Lash doubles a shot's points along with its progress. Where a shot can't count twice (Hydro,
   Nimbus, Skyrail), it still scores double.
 
@@ -520,7 +522,7 @@ becoming a punishment.
   foundations. Each drop target is a jackpot, and each bank clear breaks a foundation for a super jackpot. Complete:
   3 foundations. Only the targets still standing are lit, so a knocked down target goes dark until the bank
   comes back up.
-- Valued as tier 3: 3M a target times the clears so far plus one, 16M times the clears on each clear, and 225M to
+- Valued as tier 3: 3M a target times the clears so far plus one, 16M times the clears on each clear, and 150M to
   complete.
 
 ### Heartwood multiball

@@ -1,0 +1,262 @@
+Scene(
+  version: 2,
+  variables: {
+    "blade_1": Float(0.0),
+    "blade_1_visible": Bool(true),
+    "blade_1_broken": Bool(false),
+    "blade_2": Float(120.0),
+    "blade_2_visible": Bool(true),
+    "blade_2_broken": Bool(false),
+    "blade_3": Float(240.0),
+    "blade_3_visible": Bool(true),
+    "blade_3_broken": Bool(false),
+  },
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(16.0, 16.0)),
+          ],
+          base: Rect(
+            width: Fixed(32.0),
+            height: Fixed(32.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Blade 1",
+        visible: Variable("blade_1_visible"),
+        fill: (
+          base: Solid(Fixed(0, 175, 231, 255)),
+        ),
+        region: (
+          transform: [
+            Rotate(
+              degrees: Variable("blade_1"),
+              anchor: Fixed(0.0, 6.5),
+            ),
+            Translate(Fixed(16.0, 16.0)),
+          ],
+          base: Polygon(
+            points: [
+              Fixed(-0.64, 0.0),
+              Fixed(-2.56, -3.9),
+              Fixed(-3.6, -8.84),
+              Fixed(-1.6, -13.0),
+              Fixed(1.6, -13.0),
+              Fixed(3.6, -8.84),
+              Fixed(2.56, -3.9),
+              Fixed(0.64, 0.0),
+            ],
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Blade 2",
+        visible: Variable("blade_2_visible"),
+        fill: (
+          base: Solid(Fixed(0, 175, 231, 255)),
+        ),
+        region: (
+          transform: [
+            Rotate(
+              degrees: Variable("blade_2"),
+              anchor: Fixed(0.0, 6.5),
+            ),
+            Translate(Fixed(16.0, 16.0)),
+          ],
+          base: Polygon(
+            points: [
+              Fixed(-0.64, 0.0),
+              Fixed(-2.56, -3.9),
+              Fixed(-3.6, -8.84),
+              Fixed(-1.6, -13.0),
+              Fixed(1.6, -13.0),
+              Fixed(3.6, -8.84),
+              Fixed(2.56, -3.9),
+              Fixed(0.64, 0.0),
+            ],
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Blade 3",
+        visible: Variable("blade_3_visible"),
+        fill: (
+          base: Solid(Fixed(0, 175, 231, 255)),
+        ),
+        region: (
+          transform: [
+            Rotate(
+              degrees: Variable("blade_3"),
+              anchor: Fixed(0.0, 6.5),
+            ),
+            Translate(Fixed(16.0, 16.0)),
+          ],
+          base: Polygon(
+            points: [
+              Fixed(-0.64, 0.0),
+              Fixed(-2.56, -3.9),
+              Fixed(-3.6, -8.84),
+              Fixed(-1.6, -13.0),
+              Fixed(1.6, -13.0),
+              Fixed(3.6, -8.84),
+              Fixed(2.56, -3.9),
+              Fixed(0.64, 0.0),
+            ],
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Stub 1",
+        visible: Variable("blade_1_broken"),
+        fill: (
+          base: Solid(Fixed(0, 175, 231, 255)),
+        ),
+        region: (
+          transform: [
+            Rotate(
+              degrees: Variable("blade_1"),
+              anchor: Fixed(0.0, 2.5),
+            ),
+            Translate(Fixed(16.0, 16.0)),
+          ],
+          base: Polygon(
+            points: [
+              Fixed(-0.64, 0.0),
+              Fixed(-2.56, -1.5),
+              Fixed(-3.6, -3.4),
+              Fixed(-1.6, -5.0),
+              Fixed(1.6, -5.0),
+              Fixed(3.6, -3.4),
+              Fixed(2.56, -1.5),
+              Fixed(0.64, 0.0),
+            ],
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Stub 2",
+        visible: Variable("blade_2_broken"),
+        fill: (
+          base: Solid(Fixed(0, 175, 231, 255)),
+        ),
+        region: (
+          transform: [
+            Rotate(
+              degrees: Variable("blade_2"),
+              anchor: Fixed(0.0, 2.5),
+            ),
+            Translate(Fixed(16.0, 16.0)),
+          ],
+          base: Polygon(
+            points: [
+              Fixed(-0.64, 0.0),
+              Fixed(-2.56, -1.5),
+              Fixed(-3.6, -3.4),
+              Fixed(-1.6, -5.0),
+              Fixed(1.6, -5.0),
+              Fixed(3.6, -3.4),
+              Fixed(2.56, -1.5),
+              Fixed(0.64, 0.0),
+            ],
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Stub 3",
+        visible: Variable("blade_3_broken"),
+        fill: (
+          base: Solid(Fixed(0, 175, 231, 255)),
+        ),
+        region: (
+          transform: [
+            Rotate(
+              degrees: Variable("blade_3"),
+              anchor: Fixed(0.0, 2.5),
+            ),
+            Translate(Fixed(16.0, 16.0)),
+          ],
+          base: Polygon(
+            points: [
+              Fixed(-0.64, 0.0),
+              Fixed(-2.56, -1.5),
+              Fixed(-3.6, -3.4),
+              Fixed(-1.6, -5.0),
+              Fixed(1.6, -5.0),
+              Fixed(3.6, -3.4),
+              Fixed(2.56, -1.5),
+              Fixed(0.64, 0.0),
+            ],
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Housing",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 0)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(16.0, 16.0)),
+          ],
+          base: Circle(
+            radius: Fixed(14.5),
+          ),
+          adjust: [
+            Stroke(
+              width: Fixed(1.5),
+              fill: (
+                base: Solid(Fixed(111, 152, 169, 255)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Hub",
+        fill: (
+          base: Solid(Fixed(255, 255, 255, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(16.0, 16.0)),
+          ],
+          base: Circle(
+            radius: Fixed(2.5),
+          ),
+        ),
+      ),
+    ),
+  ],
+)

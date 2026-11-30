@@ -129,7 +129,7 @@ impl ModeSelectSystem {
         ctx.systems.expect::<ScoopQualifier>().used(ctx.into());
       }
       ctx.add_points(game::points::EXCL_START);
-      ctx.play_sfx(sounds::IMPACT_CINEMATIC_HEAVY);
+      ctx.play_sfx(sounds::CINEMATIC_BOOM);
     }
     self.release_ball(ctx);
   }

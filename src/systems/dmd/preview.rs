@@ -277,6 +277,42 @@ mod tests {
         at: 0.0,
       },
       Shot {
+        shown: vec![
+          points(42_310_890, 1),
+          strip(),
+          shown(
+            "dmd/flavor/halcyon_vents.scene",
+            1,
+            &[
+              ("blade_1", Value::Float(20.0)),
+              ("blade_2", Value::Float(140.0)),
+              ("blade_3", Value::Float(260.0)),
+            ],
+          ),
+        ],
+        at: 0.0,
+      },
+      Shot {
+        shown: vec![
+          points(42_310_890, 1),
+          strip(),
+          shown(
+            "dmd/flavor/halcyon_vents.scene",
+            1,
+            &[
+              ("blade_1", Value::Float(75.0)),
+              ("blade_2", Value::Float(195.0)),
+              ("blade_3", Value::Float(315.0)),
+              ("blade_1_visible", Value::Bool(false)),
+              ("blade_1_broken", Value::Bool(true)),
+              ("blade_3_visible", Value::Bool(false)),
+              ("blade_3_broken", Value::Bool(true)),
+            ],
+          ),
+        ],
+        at: 0.0,
+      },
+      Shot {
         shown: vec![points(42_310_890, 1), strip(), root_card(0.3)],
         at: 0.15,
       },

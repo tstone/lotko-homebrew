@@ -84,7 +84,8 @@ mod points {
     if mode.is_mini_wizard() {
       return match mode.step() {
         3 => 110_000_000,
-        _ => 225_000_000,
+        4 => 150_000_000,
+        _ => 175_000_000,
       };
     }
     match mode.step() {
@@ -122,14 +123,8 @@ mod points {
   pub static GROUNDSWELL_JACKPOT: u64 = 3_000_000;
   /// Each bank clear in Groundswell, times how many there have been
   pub static GROUNDSWELL_SUPER_JACKPOT: u64 = 16_000_000;
-  /// What Halcyon Vents' value builds from, and starts over at after a collect
-  pub static HALCYON_BASE: u64 = 25_000_000;
-  /// Each spin of either spinner, onto Halcyon Vents' value
-  pub static HALCYON_SPIN: u64 = 250_000;
-  /// Each pop, onto Halcyon Vents' value
-  pub static HALCYON_POP: u64 = 1_000_000;
-  /// Each hit of a Root Lash, onto Halcyon Vents' value
-  pub static HALCYON_ROOTS: u64 = 5_000_000;
+  /// Breaking one of Halcyon Vents' fan blades, times how many are broken
+  pub static HALCYON_BLADE: u64 = 10_000_000;
   pub static HEARTWOOD_JACKPOT: u64 = 5_000_000;
   pub static HEARTWOOD_SUPER_JACKPOT: u64 = 25_000_000;
   /// Each captive ball hit toward the multiball

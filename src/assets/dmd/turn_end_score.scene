@@ -99,25 +99,7 @@ Scene(
       layer: (
         name: "Score",
         fill: (
-          transform: [
-            Rotate(
-              degrees: Fixed(90.0),
-              anchor: Fixed(0.0, 0.0),
-            ),
-          ],
-          base: Gradient(
-            stops: [
-              (
-                at: Fixed(0.0),
-                color: Fixed(170, 255, 0, 255),
-              ),
-              (
-                at: Fixed(1.0),
-                color: Fixed(0, 116, 95, 255),
-              ),
-            ],
-            style: Linear,
-          ),
+          base: Solid(Fixed(255, 255, 255, 255)),
         ),
         region: (
           transform: [

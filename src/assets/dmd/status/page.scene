@@ -34,7 +34,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(66.0, 5.0)),
+            Translate(Fixed(67.0, 5.0)),
           ],
           base: Text(
             text: Variable("title"),
@@ -57,13 +57,13 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(112.0, 5.0)),
+            Translate(Fixed(113.5, 5.0)),
           ],
           base: Text(
             text: Variable("page"),
             font: "frontbox/fonts/DMDSmall.ttf",
             size: Fixed(16.0),
-            width: Fixed(28.0),
+            width: Fixed(29.0),
             height: Fixed(8.0),
             align: Right,
             vertical_align: Top,
@@ -80,13 +80,13 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(81.0, 16.0)),
+            Translate(Fixed(81.5, 16.0)),
           ],
           base: Text(
             text: Variable("line_1"),
             font: "frontbox/fonts/DMDSmall.ttf",
             size: Fixed(16.0),
-            width: Fixed(94.0),
+            width: Fixed(93.0),
             height: Fixed(8.0),
             align: Left,
             vertical_align: Top,
@@ -103,13 +103,13 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(81.0, 26.0)),
+            Translate(Fixed(81.5, 26.0)),
           ],
           base: Text(
             text: Variable("line_2"),
             font: "frontbox/fonts/DMDSmall.ttf",
             size: Fixed(16.0),
-            width: Fixed(94.0),
+            width: Fixed(93.0),
             height: Fixed(8.0),
             align: Left,
             vertical_align: Top,

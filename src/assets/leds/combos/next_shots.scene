@@ -17,18 +17,29 @@ Scene(
       layer: (
         fill: (
           base: Solid(Param("color")),
+          // a blink between pink and off, so the pink never mixes with what is under it
           adjust: [
-            Opacity(Keyframes(
+            Brightness(Keyframes(
               keys: [
                 (
                   at: 0.0,
                   value: 1.0,
-                  curve: EaseInOut,
+                  curve: Linear,
                 ),
                 (
-                  at: 0.25,
-                  value: 0.1,
-                  curve: EaseInOut,
+                  at: 0.2,
+                  value: 1.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.22,
+                  value: 0.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.48,
+                  value: 0.0,
+                  curve: Linear,
                 ),
                 (
                   at: 0.5,

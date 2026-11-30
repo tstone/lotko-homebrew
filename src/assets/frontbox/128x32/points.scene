@@ -18,7 +18,7 @@ Scene(
     "score_4": Int(0),
   },
   values: {
-    "current": Color(Fixed(252, 200, 0, 255)),
+    "current": Color(Fixed(170, 255, 0, 255)),
     "waiting": Color(Fixed(111, 152, 169, 255)),
   },
   layers: [
@@ -27,11 +27,11 @@ Scene(
       layer: (
         name: "Player",
         fill: (
-          base: Solid(Fixed(252, 200, 0, 255)),
+          base: Solid(Fixed(170, 255, 0, 255)),
         ),
         region: (
           transform: [
-            Translate(Fixed(37.0, 4.0)),
+            Translate(Fixed(38.0, 4.0)),
           ],
           base: Text(
             text: Fixed("P"),
@@ -50,11 +50,11 @@ Scene(
       layer: (
         name: "Player number",
         fill: (
-          base: Solid(Fixed(252, 200, 0, 255)),
+          base: Solid(Fixed(170, 255, 0, 255)),
         ),
         region: (
           transform: [
-            Translate(Fixed(43.0, 4.0)),
+            Translate(Fixed(44.0, 4.0)),
           ],
           base: Text(
             text: Variable("player"),
@@ -77,7 +77,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(50.0, 4.0)),
+            Translate(Fixed(51.0, 4.0)),
           ],
           base: Text(
             text: Fixed("B"),
@@ -100,7 +100,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(56.0, 4.0)),
+            Translate(Fixed(57.0, 4.0)),
           ],
           base: Text(
             text: Variable("ball"),
@@ -126,11 +126,11 @@ Scene(
             stops: [
               (
                 at: Fixed(0.0),
-                color: Fixed(0, 175, 231, 255),
+                color: Fixed(170, 255, 0, 255),
               ),
               (
                 at: Fixed(1.0),
-                color: Fixed(51, 49, 123, 255),
+                color: Fixed(0, 116, 95, 255),
               ),
             ],
             style: Linear,
@@ -138,16 +138,16 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(80.5, 15.0)),
+            Translate(Fixed(81.5, 15.0)),
           ],
           base: Text(
             text: Number(
               value: Variable("score"),
               format: Grouped,
             ),
-            font: "frontbox/fonts/ImpactBits.ttf",
+            font: "frontbox/fonts/ByteSize.ttf",
             size: Fixed(16.0),
-            width: Fixed(95.0),
+            width: Fixed(93.0),
             height: Fixed(16.0),
             align: Right,
             vertical_align: Middle,
@@ -165,7 +165,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(44.5, 28.0)),
+            Translate(Fixed(46.0, 28.0)),
           ],
           base: Text(
             text: Number(
@@ -176,7 +176,7 @@ Scene(
             ),
             font: "frontbox/fonts/DMDSmall.ttf",
             size: Fixed(16.0),
-            width: Fixed(23.0),
+            width: Fixed(22.0),
             height: Fixed(8.0),
             align: Left,
             vertical_align: Bottom,
@@ -194,7 +194,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(68.5, 28.0)),
+            Translate(Fixed(69.0, 28.0)),
           ],
           base: Text(
             text: Number(
@@ -205,7 +205,7 @@ Scene(
             ),
             font: "frontbox/fonts/DMDSmall.ttf",
             size: Fixed(16.0),
-            width: Fixed(23.0),
+            width: Fixed(22.0),
             height: Fixed(8.0),
             align: Left,
             vertical_align: Bottom,
@@ -223,7 +223,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(92.5, 28.0)),
+            Translate(Fixed(92.0, 28.0)),
           ],
           base: Text(
             text: Number(
@@ -234,7 +234,7 @@ Scene(
             ),
             font: "frontbox/fonts/DMDSmall.ttf",
             size: Fixed(16.0),
-            width: Fixed(23.0),
+            width: Fixed(22.0),
             height: Fixed(8.0),
             align: Left,
             vertical_align: Bottom,
@@ -252,7 +252,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(116.5, 28.0)),
+            Translate(Fixed(115.0, 28.0)),
           ],
           base: Text(
             text: Number(
@@ -263,7 +263,7 @@ Scene(
             ),
             font: "frontbox/fonts/DMDSmall.ttf",
             size: Fixed(16.0),
-            width: Fixed(23.0),
+            width: Fixed(22.0),
             height: Fixed(8.0),
             align: Left,
             vertical_align: Bottom,

@@ -4,7 +4,7 @@ Scene(
     "color": Color(227, 60, 135, 255),
   },
   timing: (
-    duration: 0.6,
+    duration: 0.84,
     cycle: Once,
   ),
   layers: [
@@ -17,8 +17,9 @@ Scene(
       layer: (
         fill: (
           base: Solid(Param("color")),
+          // flashes, each dimmer than the last, and off between, so the pink never mixes with what is under it
           adjust: [
-            Opacity(Keyframes(
+            Brightness(Keyframes(
               keys: [
                 (
                   at: 0.0,
@@ -26,9 +27,74 @@ Scene(
                   curve: Linear,
                 ),
                 (
+                  at: 0.1,
+                  value: 1.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.12,
+                  value: 0.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.22,
+                  value: 0.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.24,
+                  value: 0.55,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.34,
+                  value: 0.55,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.36,
+                  value: 0.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.46,
+                  value: 0.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.48,
+                  value: 0.3,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.58,
+                  value: 0.3,
+                  curve: Linear,
+                ),
+                (
                   at: 0.6,
                   value: 0.0,
-                  curve: EaseIn,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.7,
+                  value: 0.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.72,
+                  value: 0.12,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.82,
+                  value: 0.12,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.84,
+                  value: 0.0,
+                  curve: Linear,
                 ),
               ],
               cycle: Once,

@@ -258,10 +258,40 @@ mod tests {
       with(shown("dmd/status/roots_card.scene", 1, &[]), variables)
     };
     let shots = [
-      Shot { shown: vec![points(42_310_890, 1), strip(), root_card(0.3)], at: 0.15 },
-      Shot { shown: vec![points(42_310_890, 1), strip(), root_card(0.3)], at: 1.0 },
-      Shot { shown: vec![points(42_310_890, 1), strip(), root_card(0.65)], at: 1.0 },
-      Shot { shown: vec![points(42_310_890, 1), strip(), root_card(1.0)], at: 1.0 },
+      Shot {
+        shown: vec![
+          points(42_310_890, 1),
+          shown(
+            "dmd/turn_end_score.scene",
+            3,
+            &[
+              ("label", Value::Text("PLAYER 1".into())),
+              ("score", Value::Int(42_310_890)),
+            ],
+          ),
+        ],
+        at: 2.0,
+      },
+      Shot {
+        shown: vec![shown("dmd/bonus.scene", 3, &[])],
+        at: 0.0,
+      },
+      Shot {
+        shown: vec![points(42_310_890, 1), strip(), root_card(0.3)],
+        at: 0.15,
+      },
+      Shot {
+        shown: vec![points(42_310_890, 1), strip(), root_card(0.3)],
+        at: 1.0,
+      },
+      Shot {
+        shown: vec![points(42_310_890, 1), strip(), root_card(0.65)],
+        at: 1.0,
+      },
+      Shot {
+        shown: vec![points(42_310_890, 1), strip(), root_card(1.0)],
+        at: 1.0,
+      },
       Shot {
         shown: vec![points(42_310_890, 1), strip()],
         at: 0.0,

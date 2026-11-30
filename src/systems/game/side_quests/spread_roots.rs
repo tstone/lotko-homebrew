@@ -35,15 +35,15 @@ const LASH_COOLDOWN_SWITCHES: u32 = 50;
 /// LEDs on a drop target's strip, which show its orbit's spreads toward Groundswell
 const STRIP_LEDS: usize = 4;
 
-/// Orbit hits grow roots (DESIGN.md, Spread roots), filling the orbit hex's outer ring a segment a hit, or two with the
-/// Meridian perk. A full ring spreads the roots, which arms Root Lash on the action button. Pressing it while a mode is
+/// Orbit hits grow roots (DESIGN.md, Spread roots), a segment a hit, or two with the Meridian perk, flashing the orbit's
+/// hex center. [`SEGMENTS`] grown spreads the roots, which arms Root Lash on the action button. Pressing it while a mode is
 /// running counts as [`LASH_HITS`] shots in that mode ([`RootLashed`]). The roots then stop growing until
-/// [`LASH_COOLDOWN_SWITCHES`] playfield switch hits. A spread while a lash is armed only scores. The rings start over
-/// each ball.
+/// [`LASH_COOLDOWN_SWITCHES`] playfield switch hits. A spread while a lash is armed only scores. The segments start
+/// over each ball. The DMD shows how far each orbit has grown, so the playfield only reacts to hits.
 ///
 /// An armed lash is in Groundswell's deep moss on the action button, and pulses lime while there's a mode to strike in.
 ///
-/// The drop targets feed the orbits, one each, in [`ORBITS`] order: knocking one down grows its orbit's ring a segment,
+/// The drop targets feed the orbits, one each, in [`ORBITS`] order: knocking one down grows its orbit a segment,
 /// and clearing the bank ends a Root Lash's cooldown. Each target's strip shows its orbit's spreads toward Groundswell
 /// while it's standing. The Sentinels and Groundswell have the drops to themselves while they run.
 ///
@@ -64,7 +64,6 @@ pub struct SpreadRootsSystem {
   /// Times the roots have spread this game, on any orbit
   spreads: u32,
   lash: Lash,
-  ring_scenes: [ScenePlayer; 3],
   /// Each drop target's strip, showing its orbit's spreads toward Groundswell, in [`ORBITS`] order
   strip_scenes: [ScenePlayer; 3],
   /// On the action button while a lash is armed and a mode is running
@@ -80,7 +79,6 @@ impl SpreadRootsSystem {
       groundswell_lit: 0,
       spreads: 0,
       lash: Lash::Ready,
-      ring_scenes: ORBITS.map(|orbit| ScenePlayer::new(Self::ring_scene(orbit, 0))),
       strip_scenes: [0, 1, 2].map(|index| ScenePlayer::new(Self::strip_scene(index, 0, 0))),
       lash_glow: None,
     }
@@ -113,15 +111,6 @@ impl SpreadRootsSystem {
     )
   }
 
-  fn ring_scene(orbit: MainShot, grown: u8) -> PlayableScene {
-    fill_scene(
-      orbit.hex_ring(),
-      SEGMENTS as usize,
-      grown as usize,
-      Mode::Groundswell.color(),
-    )
-  }
-
   fn grow(&mut self, shot: MainShot, ctx: &SystemContext) {
     let Some(index) = ORBITS.iter().position(|orbit| *orbit == shot) else {
       return;
@@ -139,12 +128,12 @@ impl SpreadRootsSystem {
 
     if grown < SEGMENTS {
       ctx.play_sfx(sounds::HIT_ORGANIC_LOW1);
+      ctx.play_scene(&flash_scene(shot.hex_center(), Mode::Groundswell.color()));
       self.grown[index] = grown;
     } else {
       self.spread(index, ctx);
       self.grown[index] = 0;
     }
-    self.ring_scenes[index].replace_scene(Self::ring_scene(shot, self.grown[index]), ctx);
   }
 
   fn spread(&mut self, index: usize, ctx: &SystemContext) {
@@ -152,7 +141,8 @@ impl SpreadRootsSystem {
     log::info!("SpreadRoots: {shot:?} spread");
     ctx.add_points(points::ROOTS_SPREAD);
     ctx.play_sfx(sounds::IMPACT_DIRT);
-    ctx.play_scene(&flash_scene(shot.hex_ring(), Mode::Groundswell.color()));
+    let hex = LightQ::any(vec![shot.hex_center(), shot.hex_ring()]);
+    ctx.play_scene(&flash_scene(&hex, Mode::Groundswell.color()));
     self.spreads += 1;
     leaderboards::submit(&leaderboards::DEEP_ROOTS, self.spreads, ctx);
 
@@ -306,15 +296,6 @@ impl SpreadRootsSystem {
       ctx.undeclare_lights(&led, 0);
     }
   }
-
-  /// Stopped, to start again on the next tick it's active
-  fn reset_rings(&mut self, ctx: &SystemContext) {
-    self.grown = [0; 3];
-    for (scene, orbit) in self.ring_scenes.iter_mut().zip(ORBITS) {
-      scene.stop(ctx);
-      scene.replace_scene(Self::ring_scene(orbit, 0), ctx);
-    }
-  }
 }
 
 impl System for SpreadRootsSystem {
@@ -346,16 +327,13 @@ impl System for SpreadRootsSystem {
   }
 
   fn on_tick(&mut self, _delta: Duration, ctx: &SystemContext) {
-    for scene in self.ring_scenes.iter_mut() {
-      scene.start(ctx);
-    }
     self.render_strips(ctx);
   }
 
-  /// The ball is over, and the rings and the network start over in the next
+  /// The ball is over, and the segments and the network start over in the next
   fn on_deactivate(&mut self, ctx: &SystemContext) {
     self.spread_this_ball = [false; 3];
-    self.reset_rings(ctx);
+    self.grown = [0; 3];
     if let Some(mut glow) = self.lash_glow.take() {
       glow.stop(ctx);
     }
@@ -368,7 +346,7 @@ impl System for SpreadRootsSystem {
 /// What the roots are up to ([`SpreadRootsSystem::status`])
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct RootsStatus {
-  /// Segments grown on each orbit's ring, left, center and right, of `segments`
+  /// Segments grown on each orbit, left, center and right, of `segments`
   pub grown: [u8; 3],
   pub segments: u8,
   /// Spreads on each orbit toward lighting Groundswell, of `groundswell_needs` on every one

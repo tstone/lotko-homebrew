@@ -27,7 +27,7 @@ Scene(
           ],
           base: Text(
             text: Variable("amount"),
-            font: "frontbox/fonts/TenFatGuys.ttf",
+            font: "frontbox/fonts/ByteSize.ttf",
             size: Fixed(16.0),
             width: Fixed(124.0),
             height: Fixed(16.0),
@@ -44,7 +44,7 @@ Scene(
       layer: (
         name: "Label",
         fill: (
-          base: Solid(Fixed(252, 200, 0, 255)),
+          base: Solid(Fixed(111, 152, 169, 255)),
         ),
         region: (
           transform: [

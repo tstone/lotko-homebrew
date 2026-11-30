@@ -14,14 +14,17 @@ use crate::systems::{Callout, SayExt, sounds};
 /// How long after a shot the next one continues a route
 const WINDOW: Duration = Duration::from_secs(4);
 
+/// Routes a player makes before the next shots stop pulsing, as by then they know how combos work
+const HINTED_ROUTES: usize = 2;
+
 /// Traffic routes (DESIGN.md, Combos): 2 and 3 shot routes made in a row, each paying once a game. Making all 8 is
 /// Gridlock.
 ///
 /// Each shot must come within [`WINDOW`] of the last, except that time in the left scoop doesn't count. A lift ramp
 /// shot with the ramp up goes to the wireform, which breaks the route. Runs alongside modes and multiballs.
 ///
-/// While the window is open, the hex rings of the shots that would make a route not yet made pulse pink, and a route
-/// made flashes its shots pink.
+/// While the window is open, the hex rings of the shots that would make a route not yet made pulse pink, until the
+/// player has made [`HINTED_ROUTES`] routes. A route made flashes its shots pink, each flash dimmer than the last.
 ///
 /// Belongs in the player template.
 #[derive(Clone)]
@@ -89,7 +92,8 @@ impl ComboSystem {
       scene.stop(ctx);
     }
     let shots = self.routes.next_shots();
-    if shots.is_empty() || (self.window_timer.is_none() && !self.in_scoop) {
+    if shots.is_empty() || !self.routes.hinting() || (self.window_timer.is_none() && !self.in_scoop)
+    {
       return;
     }
     let rings: Vec<&LightQ> = shots.iter().map(|shot| shot.hex_ring()).collect();
@@ -263,6 +267,11 @@ impl Routes {
     next
   }
 
+  /// Whether the next shots are still shown, for a player new to combos
+  fn hinting(&self) -> bool {
+    self.made.len() < HINTED_ROUTES
+  }
+
   fn break_route(&mut self) {
     self.driven.clear();
   }
@@ -328,6 +337,16 @@ mod tests {
     routes.shot(LiftRamp);
     // Interchange is made, and Cloverleaf, Express Line and Return Trip go on from the lift ramp
     assert_eq!(routes.next_shots(), vec![DomeRamp, ArcRamp]);
+  }
+
+  #[test]
+  fn the_next_shots_stop_showing_after_two_routes() {
+    let mut routes = Routes::new();
+    routes.shot(DomeRamp);
+    routes.shot(LiftRamp);
+    assert!(routes.hinting());
+    routes.shot(DomeRamp);
+    assert!(!routes.hinting());
   }
 
   #[test]

@@ -55,10 +55,10 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(80.0, 28.0)),
+            Translate(Fixed(81.5, 28.0)),
           ],
           base: Rect(
-            width: Fixed(96.0),
+            width: Fixed(93.0),
             height: Fixed(8.0),
           ),
         ),
@@ -73,7 +73,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(37.0, 29.0)),
+            Translate(Fixed(38.0, 29.0)),
           ],
           base: Text(
             text: Fixed("R"),
@@ -96,7 +96,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(41.5, 28.5)),
+            Translate(Fixed(42.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -114,7 +114,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(43.5, 28.5)),
+            Translate(Fixed(44.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -132,7 +132,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(45.5, 28.5)),
+            Translate(Fixed(46.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -150,7 +150,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(47.5, 28.5)),
+            Translate(Fixed(48.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -168,7 +168,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(49.5, 28.5)),
+            Translate(Fixed(50.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -186,7 +186,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(51.5, 28.5)),
+            Translate(Fixed(52.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -204,7 +204,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(55.5, 28.5)),
+            Translate(Fixed(56.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -222,7 +222,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(57.5, 28.5)),
+            Translate(Fixed(58.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -240,7 +240,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(59.5, 28.5)),
+            Translate(Fixed(60.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -258,7 +258,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(61.5, 28.5)),
+            Translate(Fixed(62.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -276,7 +276,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(63.5, 28.5)),
+            Translate(Fixed(64.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -294,7 +294,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(65.5, 28.5)),
+            Translate(Fixed(66.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -312,7 +312,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(69.5, 28.5)),
+            Translate(Fixed(70.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -330,7 +330,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(71.5, 28.5)),
+            Translate(Fixed(72.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -348,7 +348,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(73.5, 28.5)),
+            Translate(Fixed(74.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -366,7 +366,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(75.5, 28.5)),
+            Translate(Fixed(76.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -384,7 +384,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(77.5, 28.5)),
+            Translate(Fixed(78.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -402,7 +402,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(79.5, 28.5)),
+            Translate(Fixed(80.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -420,7 +420,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(88.0, 29.0)),
+            Translate(Fixed(89.0, 29.0)),
           ],
           base: Text(
             text: Fixed("S"),
@@ -443,7 +443,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(92.5, 28.5)),
+            Translate(Fixed(93.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -461,7 +461,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(94.5, 28.5)),
+            Translate(Fixed(95.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -479,7 +479,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(96.5, 28.5)),
+            Translate(Fixed(97.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -497,7 +497,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(98.5, 28.5)),
+            Translate(Fixed(99.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -515,7 +515,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(100.5, 28.5)),
+            Translate(Fixed(101.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -533,7 +533,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(102.5, 28.5)),
+            Translate(Fixed(103.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -551,7 +551,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(104.5, 28.5)),
+            Translate(Fixed(105.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -569,7 +569,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(106.5, 28.5)),
+            Translate(Fixed(107.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -587,7 +587,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(110.5, 28.5)),
+            Translate(Fixed(111.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -605,7 +605,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(112.5, 28.5)),
+            Translate(Fixed(113.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -623,7 +623,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(114.5, 28.5)),
+            Translate(Fixed(115.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -641,7 +641,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(116.5, 28.5)),
+            Translate(Fixed(117.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -659,7 +659,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(118.5, 28.5)),
+            Translate(Fixed(119.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -677,7 +677,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(120.5, 28.5)),
+            Translate(Fixed(121.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -695,7 +695,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(122.5, 28.5)),
+            Translate(Fixed(123.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),
@@ -713,7 +713,7 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(124.5, 28.5)),
+            Translate(Fixed(125.5, 28.5)),
           ],
           base: Rect(
             width: Fixed(1.0),

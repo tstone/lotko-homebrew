@@ -15,8 +15,18 @@ Scene(
   timing: (
     duration: 1.0,
     cycle: Once,
+    end: Hold,
   ),
   layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+      ),
+    ),
     Display(
       display: "Dmd",
       layer: (
@@ -103,7 +113,7 @@ Scene(
               ),
               (
                 at: Fixed(1.0),
-                color: Fixed(23, 207, 168, 255),
+                color: Fixed(0, 116, 95, 255),
               ),
             ],
             style: Linear,
@@ -118,7 +128,7 @@ Scene(
               value: Variable("score"),
               format: Grouped,
             ),
-            font: "frontbox/fonts/TenFatGuys.ttf",
+            font: "frontbox/fonts/ByteSize.ttf",
             size: Fixed(16.0),
             width: Fixed(124.0),
             height: Fixed(16.0),

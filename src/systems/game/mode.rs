@@ -132,7 +132,7 @@ impl Mode {
       Self::HelixVaults => HELIX_VAULTS_COLOR,
       Self::SkyrailStation => Rgba::blue(),
       Self::Groundswell => Rgba::bronze(),
-      Self::ApexTerraces => Rgba::gold(),
+      Self::ApexTerraces => Rgba::yellow(),
       Self::HalcyonVents => HALCYON_VENTS_COLOR,
       Self::SolariumAtrium => Rgba::purple(),
     }

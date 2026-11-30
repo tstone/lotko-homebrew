@@ -1,0 +1,117 @@
+Scene(
+  version: 2,
+  variables: {
+    // how full the vats are, which the mode sets as they're drained
+    "vat_level": Float(1.0),
+  },
+  timing: (
+    // a multiple of the vats' period, so their bubbles loop without a jump
+    duration: 8.0,
+    cycle: Forever,
+  ),
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(16.0, 16.0)),
+          ],
+          base: Rect(
+            width: Fixed(32.0),
+            height: Fixed(32.0),
+          ),
+        ),
+      ),
+    ),
+    // set back, between the two in front
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Back vat",
+        fill: (
+          base: External(
+            generator: "vat",
+            settings: {
+              "level": Variable("vat_level"),
+              "width": Fixed(8.0),
+              "height": Fixed(22.0),
+              "variant": Fixed(3.0),
+            },
+            size: Native,
+          ),
+          adjust: [
+            Brightness(Fixed(0.45)),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(16.0, 14.0)),
+          ],
+          base: Rect(
+            width: Fixed(8.0),
+            height: Fixed(22.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Left vat",
+        fill: (
+          base: External(
+            generator: "vat",
+            settings: {
+              "level": Variable("vat_level"),
+              "width": Fixed(12.0),
+              "height": Fixed(30.0),
+              "variant": Fixed(1.0),
+            },
+            size: Native,
+          ),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(7.0, 16.0)),
+          ],
+          base: Rect(
+            width: Fixed(12.0),
+            height: Fixed(30.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Right vat",
+        fill: (
+          base: External(
+            generator: "vat",
+            settings: {
+              "level": Variable("vat_level"),
+              "width": Fixed(12.0),
+              "height": Fixed(30.0),
+              "variant": Fixed(2.0),
+            },
+            size: Native,
+          ),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(25.0, 16.0)),
+          ],
+          base: Rect(
+            width: Fixed(12.0),
+            height: Fixed(30.0),
+          ),
+        ),
+      ),
+    ),
+  ],
+)

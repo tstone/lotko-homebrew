@@ -86,6 +86,23 @@ impl SpreadRootsSystem {
     }
   }
 
+  /// What the roots are up to, for a display to show
+  pub fn status(&self) -> RootsStatus {
+    RootsStatus {
+      grown: self.grown,
+      segments: SEGMENTS,
+      toward_groundswell: self.toward_groundswell,
+      groundswell_needs: self.groundswell_lit + 1,
+      lash: match self.lash {
+        Lash::Ready => LashStatus::Growing,
+        Lash::Armed => LashStatus::Armed,
+        Lash::CoolingDown(switches) => LashStatus::Resting {
+          hits_left: LASH_COOLDOWN_SWITCHES.saturating_sub(switches),
+        },
+      },
+    }
+  }
+
   /// A drop target's strip, filled by how far its orbit is toward the `needed` spreads that light Groundswell
   fn strip_scene(index: usize, spreads: u8, needed: u8) -> PlayableScene {
     fill_scene(
@@ -346,6 +363,29 @@ impl System for SpreadRootsSystem {
       scene.stop(ctx);
     }
   }
+}
+
+/// What the roots are up to ([`SpreadRootsSystem::status`])
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct RootsStatus {
+  /// Segments grown on each orbit's ring, left, center and right, of `segments`
+  pub grown: [u8; 3],
+  pub segments: u8,
+  /// Spreads on each orbit toward lighting Groundswell, of `groundswell_needs` on every one
+  pub toward_groundswell: [u8; 3],
+  pub groundswell_needs: u8,
+  pub lash: LashStatus,
+}
+
+/// Where Root Lash is
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LashStatus {
+  /// The roots are growing, and the next spread arms it
+  Growing,
+  /// On the action button
+  Armed,
+  /// Struck, and the roots grow again after `hits_left` playfield switch hits
+  Resting { hits_left: u32 },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -59,6 +59,7 @@ Scene(
       surface: Area("Playfield"),
       layer: (
         name: "Circle",
+        hidden: true,
         fill: (
           base: Solid(Fixed(0, 0, 0, 0)),
         ),
@@ -91,6 +92,44 @@ Scene(
               ),
             ),
           ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Every,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Chevron",
+        fill: (
+          base: Solid(Fixed(23, 207, 168, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Keyframes(
+              keys: [
+                (
+                  at: 0.0,
+                  value: (27.191, -6.295),
+                  curve: Linear,
+                ),
+                (
+                  at: 1.0,
+                  value: (2.191, 41.705),
+                  curve: Linear,
+                ),
+              ],
+              cycle: Once,
+            )),
+            Rotate(
+              degrees: Fixed(-147.653),
+              anchor: Fixed(0.0, 0.0),
+            ),
+          ],
+          base: Chevron(
+            width: Fixed(16.866),
+            height: Fixed(13.4109335),
+            notch: Fixed(0.5),
+          ),
         ),
       ),
     ),

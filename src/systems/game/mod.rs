@@ -27,6 +27,7 @@ mod skill_shots;
 mod skyrail_station;
 mod solarium_atrium;
 mod spores;
+mod status_pages;
 mod tilt_presenter;
 
 pub use apex_terraces::*;
@@ -58,6 +59,7 @@ pub use skill_shots::*;
 pub use skyrail_station::*;
 pub use solarium_atrium::*;
 pub use spores::*;
+pub use status_pages::*;
 pub use tilt_presenter::*;
 
 /// How long a multiball saves drains once its balls are in play

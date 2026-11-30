@@ -1,5 +1,5 @@
-use crate::hardware::colors;
 use crate::hardware::cabinet;
+use crate::hardware::colors;
 use frontbox_core::prelude::*;
 use frontbox_pinball::tags::*;
 

@@ -1,8 +1,16 @@
 Scene(
   version: 2,
+  modulators: {
+    "Modulator 1": (
+      waveform: (
+        attack: Multiply(Multiply(Compose(Repeat(Sinusoid, 4), ExponentialIn), Reverse(Steps(2))), Reverse(Linear)),
+      ),
+      rate: 1.0,
+    ),
+  },
   timing: (
-    duration: 5.0,
-    cycle: Once,
+    duration: 2.7,
+    cycle: Times(3),
   ),
   layers: [
     Display(
@@ -20,28 +28,13 @@ Scene(
         name: "Spore",
         fill: (
           base: Image(
-      name: "gif/bio-spore-pink.gif",
-      frame: Keyframes(
-        keys: [
-          (
-            at: 0.0,
-            value: 0.0,
-            curve: EaseInOut,
+            name: "gif/bio-spore-pink.gif",
+            frame: Modulated(
+              modulator: "Modulator 1",
+              spread: Float(0.0, 5.0),
+              phase: Fixed(0.0),
+            ),
           ),
-          (
-            at: 2.5,
-            value: 9.0,
-            curve: EaseInOut,
-          ),
-          (
-            at: 5.0,
-            value: 0.0,
-            curve: EaseInOut,
-          ),
-        ],
-        cycle: Once,
-      ),
-    ),
         ),
         region: (
           transform: [
@@ -51,6 +44,39 @@ Scene(
             width: Fixed(30.0),
             height: Fixed(32.0),
           ),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      surface: Area("Playfield"),
+      layer: (
+        name: "Full",
+        fill: (
+          base: Gradient(
+            stops: [
+              (
+                at: Fixed(0.0),
+                color: Fixed(245, 90, 183, 255),
+              ),
+              (
+                at: Fixed(0.5),
+                color: Fixed(0, 0, 0, 255),
+              ),
+              (
+                at: Fixed(1.0),
+                color: Fixed(245, 90, 183, 255),
+              ),
+            ],
+            style: Linear,
+          ),
+          adjust: [
+            Opacity(Modulated(
+              modulator: "Modulator 1",
+              spread: Float(0.0, 1.0),
+              phase: Fixed(0.0),
+            )),
+          ],
         ),
       ),
     ),

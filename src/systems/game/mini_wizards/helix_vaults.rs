@@ -5,9 +5,13 @@ use rand::prelude::IndexedRandom;
 
 use crate::hardware::arc_ramp;
 use crate::hardware::main_shot::{MainShot, MainShotHit};
+use crate::systems::dmd::{set_flavor_art_variable, show_flavor_art};
 use crate::systems::game::mini_wizards::MiniWizardRun;
 use crate::systems::game::{Mode, ModeManager, RootLashed, fill_scene, points};
 use crate::systems::{Callout, SayExt, sounds};
+
+/// The vats, in the DMD's flavor panel
+const VATS_ART: &str = "dmd/flavor/helix_vaults.scene";
 
 /// Orbit hits that drain enough of the vat for a rupture (start value)
 const DRAIN_PER_RUPTURE: u8 = 8;
@@ -152,7 +156,22 @@ impl HelixVaultsMode {
   }
 
   /// The orbits while the vat drains, or the ramp lit for a rupture, and the vat's level
+  /// The vats in the DMD's flavor panel, as full as the subway shows
+  fn show_vats(&self, ctx: &SystemContext) {
+    show_flavor_art(
+      VATS_ART,
+      vec![("vat_level".into(), self.vat_fullness().into())],
+      ctx,
+    );
+  }
+
+  /// How full the vat is, from 0 to 1
+  fn vat_fullness(&self) -> f32 {
+    self.vat_level() as f32 / SUBWAY_LEDS as f32
+  }
+
   fn render(&mut self, ctx: &SystemContext) {
+    set_flavor_art_variable("vat_level", self.vat_fullness(), ctx);
     let color = Mode::HelixVaults.color();
     for shot in ORBITS {
       let leds = shot.hex_center().clone();
@@ -183,6 +202,7 @@ impl System for HelixVaultsMode {
 
   fn on_spawn(&mut self, ctx: &SystemContext) {
     self.wizard.begin(ctx);
+    self.show_vats(ctx);
     self.render(ctx);
   }
 
@@ -190,6 +210,7 @@ impl System for HelixVaultsMode {
   fn on_reactivate(&mut self, ctx: &SystemContext) {
     ctx.activate_light_declarations();
     self.wizard.begin(ctx);
+    self.show_vats(ctx);
   }
 
   fn on_deactivate(&mut self, ctx: &SystemContext) {

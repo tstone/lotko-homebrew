@@ -4,10 +4,14 @@ use rand::prelude::IndexedRandom;
 
 use crate::hardware::arc_ramp;
 use crate::hardware::main_shot::{MainShot, MainShotHit};
+use crate::systems::dmd::{set_flavor_art_variable, show_flavor_art};
 use crate::systems::game::meridian_basins::MODE_COLOR;
 use crate::systems::game::{Mode, ModeManager, ModeRun, RootLashed, SporesSystem, fill_scene};
 use crate::systems::sounds;
 use frontbox_sound::*;
+
+/// The basins, one for each main shot, in the DMD's flavor panel
+const BASINS_ART: &str = "dmd/flavor/meridian_basins.scene";
 
 /// Basins seeded at the start
 const SEEDS: usize = 2;
@@ -144,7 +148,8 @@ impl MeridianBasinsMode {
   /// Relights each bloomed neighbor that isn't relit yet, when `roll` passes
   fn relight_neighbors(&mut self, shot: MainShot, mut roll: impl FnMut(f64) -> bool) {
     for neighbor in shot.neighbors() {
-      if self.bloomed.contains(&neighbor) && !self.relit.contains(&neighbor) && roll(RELIGHT_CHANCE) {
+      if self.bloomed.contains(&neighbor) && !self.relit.contains(&neighbor) && roll(RELIGHT_CHANCE)
+      {
         log::info!("MeridianBasins: {shot:?} spread back to {neighbor:?}");
         self.relit.push(neighbor);
       }
@@ -205,9 +210,38 @@ impl MeridianBasinsMode {
     self.wither_timer = Some(ctx.timers.start(WitherDue, WITHER_AFTER.once()));
   }
 
+  /// The basins in the DMD's flavor panel, grown where they've bloomed
+  fn show_basins(&self, ctx: &SystemContext) {
+    let variables = self
+      .basin_growth()
+      .into_iter()
+      .map(|(name, growth)| (name, growth.into()))
+      .collect();
+    show_flavor_art(BASINS_ART, variables, ctx);
+  }
+
+  /// Each basin's growth in the art, `basin_1` for the first main shot on: full grown once bloomed, and sprouting until
+  fn basin_growth(&self) -> Vec<(String, f32)> {
+    MainShot::ALL
+      .iter()
+      .enumerate()
+      .map(|(index, shot)| {
+        let growth = if self.bloomed.contains(shot) {
+          1.0
+        } else {
+          0.1
+        };
+        (format!("basin_{}", index + 1), growth)
+      })
+      .collect()
+  }
+
   /// A basin that can be hit flashes on its hex center, and a bloomed one goes dark as it's done. The arc ramp shows
   /// the progress.
   fn render(&mut self, ctx: &SystemContext) {
+    for (name, growth) in self.basin_growth() {
+      set_flavor_art_variable(&name, growth, ctx);
+    }
     for shot in MainShot::ALL {
       let leds = shot.hex_center();
       if self.is_lit(shot) || self.relit.contains(&shot) {
@@ -230,12 +264,14 @@ impl System for MeridianBasinsMode {
   fn on_spawn(&mut self, ctx: &SystemContext) {
     log::info!("MeridianBasins: started, seeded {:?}", self.seeds);
     self.run.begin(ctx);
+    self.show_basins(ctx);
     self.render(ctx);
   }
 
   fn on_reactivate(&mut self, ctx: &SystemContext) {
     ctx.activate_light_declarations();
     self.run.begin(ctx);
+    self.show_basins(ctx);
   }
 
   fn on_deactivate(&mut self, ctx: &SystemContext) {

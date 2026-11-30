@@ -24,6 +24,10 @@ serde_json = "1.0.151"
 dyn-clone = "1.0.20"
 itertools = "0.15.0"
 
+[dev-dependencies]
+# TestContext, for drawing DMD screens in a test (systems::dmd::preview)
+frontbox-core = { path = "../frontbox-rs/frontbox-core", features = ["testing"] }
+
 [profile.dev]
 opt-level = 0
 debug = 1

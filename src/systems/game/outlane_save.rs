@@ -68,6 +68,15 @@ impl OutlaneSaveSystem {
       .map(|ring| fill_scene(&ring.q(), RING_LEDS, lit, SAVE_COLOR))
   }
 
+  /// Each side's progress toward a save, left then right, for a display to show
+  pub fn status(&self) -> [OutlaneStatus; 2] {
+    self.sides.clone().map(|outlane| OutlaneStatus {
+      hits: outlane.hits,
+      required: outlane.required(),
+      lit: outlane.lit,
+    })
+  }
+
   /// Light a side that isn't lit, if there is one. Returns whether one was.
   pub fn light(&mut self, ctx: &ServiceContext) -> bool {
     let ctx = &ctx.for_system(self.handle);
@@ -220,6 +229,15 @@ impl System for OutlaneSaveSystem {
       scene.start(ctx);
     }
   }
+}
+
+/// One side's progress toward a save ([`OutlaneSaveSystem::status`])
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct OutlaneStatus {
+  /// Sling hits toward lighting it, of `required`
+  pub hits: u8,
+  pub required: u8,
+  pub lit: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

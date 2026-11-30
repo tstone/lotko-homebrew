@@ -1,0 +1,517 @@
+Scene(
+  version: 2,
+  variables: {
+    "title_color": Value("title"),
+    "root_growth": Float(0.5),
+    "roots_1_1": Value("dim"),
+    "roots_1_2": Value("dim"),
+    "roots_1_3": Value("dim"),
+    "roots_1_4": Value("dim"),
+    "roots_1_5": Value("dim"),
+    "roots_1_6": Value("dim"),
+    "roots_2_1": Value("dim"),
+    "roots_2_2": Value("dim"),
+    "roots_2_3": Value("dim"),
+    "roots_2_4": Value("dim"),
+    "roots_2_5": Value("dim"),
+    "roots_2_6": Value("dim"),
+    "roots_3_1": Value("dim"),
+    "roots_3_2": Value("dim"),
+    "roots_3_3": Value("dim"),
+    "roots_3_4": Value("dim"),
+    "roots_3_5": Value("dim"),
+    "roots_3_6": Value("dim"),
+  },
+  values: {
+    "title": Color(Fixed(100, 180, 0, 255)),
+    "armed": Color(Fixed(255, 255, 255, 255)),
+    "lit": Color(Fixed(100, 180, 0, 255)),
+    "dim": Color(Fixed(77, 77, 77, 255)),
+  },
+  timing: (
+    duration: 1.0,
+    cycle: Once,
+    end: Hold,
+  ),
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(16.0, 16.0)),
+          ],
+          base: Rect(
+            width: Fixed(32.0),
+            height: Fixed(32.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Root",
+        fill: (
+          base: Solid(Fixed(140, 72, 24, 255)),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (
+                  at: 0.0,
+                  value: 0.0,
+                  curve: EaseOut,
+                ),
+                (
+                  at: 0.3,
+                  value: 1.0,
+                  curve: Linear,
+                ),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(1.0, 31.0)),
+          ],
+          base: External(
+            generator: "root",
+            settings: {
+              "target_x": Fixed(29.0),
+              "target_y": Fixed(-28.0),
+              "through_x": Fixed(11.0),
+              "through_y": Fixed(-17.0),
+              "growth": Variable("root_growth"),
+              "thickness": Fixed(6.5),
+              "gnarl": Fixed(0.5),
+              "meander": Fixed(0.2),
+              "seed": Fixed(212.0),
+            },
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Title",
+        fill: (
+          base: Solid(Variable("title_color")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(16.0, 4.0)),
+          ],
+          base: Text(
+            text: Fixed("ROOTS"),
+            font: "frontbox/fonts/5x5PixelFont.ttf",
+            size: Fixed(16.0),
+            width: Fixed(30.0),
+            height: Fixed(6.0),
+            align: Left,
+            vertical_align: Top,
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Left label",
+        fill: (
+          base: Solid(Fixed(111, 152, 169, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(4.0, 13.0)),
+          ],
+          base: Text(
+            text: Fixed("L"),
+            font: "frontbox/fonts/5x5PixelFont.ttf",
+            size: Fixed(16.0),
+            width: Fixed(6.0),
+            height: Fixed(6.0),
+            align: Left,
+            vertical_align: Top,
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Left 1",
+        fill: (
+          base: Solid(Variable("roots_1_1")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(9.5, 12.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Left 2",
+        fill: (
+          base: Solid(Variable("roots_1_2")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(13.5, 12.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Left 3",
+        fill: (
+          base: Solid(Variable("roots_1_3")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(17.5, 12.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Left 4",
+        fill: (
+          base: Solid(Variable("roots_1_4")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(21.5, 12.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Left 5",
+        fill: (
+          base: Solid(Variable("roots_1_5")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(25.5, 12.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Left 6",
+        fill: (
+          base: Solid(Variable("roots_1_6")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(29.5, 12.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Center label",
+        fill: (
+          base: Solid(Fixed(111, 152, 169, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(4.0, 20.0)),
+          ],
+          base: Text(
+            text: Fixed("C"),
+            font: "frontbox/fonts/5x5PixelFont.ttf",
+            size: Fixed(16.0),
+            width: Fixed(6.0),
+            height: Fixed(6.0),
+            align: Left,
+            vertical_align: Top,
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Center 1",
+        fill: (
+          base: Solid(Variable("roots_2_1")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(9.5, 19.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Center 2",
+        fill: (
+          base: Solid(Variable("roots_2_2")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(13.5, 19.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Center 3",
+        fill: (
+          base: Solid(Variable("roots_2_3")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(17.5, 19.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Center 4",
+        fill: (
+          base: Solid(Variable("roots_2_4")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(21.5, 19.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Center 5",
+        fill: (
+          base: Solid(Variable("roots_2_5")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(25.5, 19.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Center 6",
+        fill: (
+          base: Solid(Variable("roots_2_6")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(29.5, 19.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Right label",
+        fill: (
+          base: Solid(Fixed(111, 152, 169, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(4.0, 27.0)),
+          ],
+          base: Text(
+            text: Fixed("R"),
+            font: "frontbox/fonts/5x5PixelFont.ttf",
+            size: Fixed(16.0),
+            width: Fixed(6.0),
+            height: Fixed(6.0),
+            align: Left,
+            vertical_align: Top,
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Right 1",
+        fill: (
+          base: Solid(Variable("roots_3_1")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(9.5, 26.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Right 2",
+        fill: (
+          base: Solid(Variable("roots_3_2")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(13.5, 26.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Right 3",
+        fill: (
+          base: Solid(Variable("roots_3_3")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(17.5, 26.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Right 4",
+        fill: (
+          base: Solid(Variable("roots_3_4")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(21.5, 26.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Right 5",
+        fill: (
+          base: Solid(Variable("roots_3_5")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(25.5, 26.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Right 6",
+        fill: (
+          base: Solid(Variable("roots_3_6")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(29.5, 26.5)),
+          ],
+          base: Rect(
+            width: Fixed(3.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+  ],
+)

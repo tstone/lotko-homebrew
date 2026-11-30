@@ -1,20 +1,68 @@
+mod dmd_quest_status_system;
 mod dmd_screen;
+mod dmd_status_pages_system;
+mod flavor_panel;
+#[cfg(test)]
+pub mod preview;
+mod quest_cards;
 mod turn_end_score_system;
 
+pub use dmd_quest_status_system::*;
 pub use dmd_screen::*;
+pub use dmd_status_pages_system::*;
+pub use flavor_panel::*;
 pub use turn_end_score_system::*;
+
+use frontbox_core::prelude::*;
+use frontbox_scene::prelude::*;
 
 /// The DMD layer for the attract mode and game score screens
 pub const BASE_DMD_LAYER: i8 = 0;
 
+/// The DMD layer for the flavor panel at the left of the score, and the quest strip along its bottom
+pub const FLAVOR_DMD_LAYER: i8 = 1;
+
+/// The DMD layer for the status pages a held flipper shows, over the whole score screen
+pub const STATUS_PAGES_DMD_LAYER: i8 = 2;
+
 /// The DMD layer for the end-of-turn screens, above the game score
-pub const TURN_END_DMD_LAYER: i8 = 1;
+pub const TURN_END_DMD_LAYER: i8 = 3;
 
 /// The DMD layer for announcements during a game (tilt, extra ball), above the end-of-turn screens
-pub const ANNOUNCEMENT_DMD_LAYER: i8 = 2;
+pub const ANNOUNCEMENT_DMD_LAYER: i8 = 4;
 
 /// The DMD layer for the mode select menu, above everything else during play
-pub const MENU_DMD_LAYER: i8 = 3;
+pub const MENU_DMD_LAYER: i8 = 5;
 
 /// The DMD layer for initials entry when a game ends, above whatever the game left up
-pub const INITIALS_ENTRY_DMD_LAYER: i8 = 4;
+pub const INITIALS_ENTRY_DMD_LAYER: i8 = 6;
+
+/// The scene `name` from the app's resources, with its display layers at `z` and `variables` set. `None`, and logged,
+/// when it doesn't open.
+pub fn dmd_scene(
+  resources: &Resources,
+  name: &str,
+  z: i8,
+  variables: Vec<(String, Value)>,
+) -> Option<PlayableScene> {
+  let mut scene = match Scene::open(resources, name) {
+    Ok(scene) => scene,
+    Err(error) => {
+      log::error!("Couldn't open {name}: {error}");
+      return None;
+    }
+  };
+  for layer in scene
+    .layers
+    .iter_mut()
+    .filter_map(SceneLayer::as_display_mut)
+  {
+    layer.z = z;
+  }
+  let scene = variables
+    .into_iter()
+    .fold(PlayableScene::new(scene), |scene, (name, value)| {
+      scene.variable(name, value)
+    });
+  Some(scene)
+}

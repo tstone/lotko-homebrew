@@ -141,11 +141,7 @@ impl Basin {
       phase,
       variant,
       plants: Vec::new(),
-      tones: [
-        color * 0.4,
-        color * 0.58,
-        color.lerp(Vec3::ONE, 0.3) * 0.95,
-      ],
+      tones: [color * 0.4, color * 0.58, color.lerp(Vec3::ONE, 0.3) * 0.95],
     };
     let count = frame.setting("plants").round().max(1.0);
     let spacing = (sides.1 - sides.0 - 1.0) / count;
@@ -269,7 +265,11 @@ impl Basin {
     if row < self.surface {
       return (EMPTY, 0.5);
     }
-    if self.plants.iter().any(|plant| plant.has_root_at(at, self.surface)) {
+    if self
+      .plants
+      .iter()
+      .any(|plant| plant.has_root_at(at, self.surface))
+    {
       return (WATER.lerp(ROOT, 0.7), 0.9);
     }
     if row < self.surface + 1.0 {
@@ -397,7 +397,10 @@ impl Leaf {
     } else {
       Vec2::new(self.along.y, -self.along.x)
     };
-    let (u, v) = (from.dot(self.along) / self.length, from.dot(up) / self.width);
+    let (u, v) = (
+      from.dot(self.along) / self.length,
+      from.dot(up) / self.width,
+    );
     if u * u + v * v >= 1.0 {
       return None;
     }
@@ -504,7 +507,9 @@ mod tests {
 
   /// Whether any pixel in `rows` is drawn
   fn drawn_in(image: &RgbaImage, rows: std::ops::Range<u32>) -> bool {
-    rows.into_iter().any(|y| (0..image.width()).any(|x| image.get_pixel(x, y)[3] > 0))
+    rows
+      .into_iter()
+      .any(|y| (0..image.width()).any(|x| image.get_pixel(x, y)[3] > 0))
   }
 
   // At the default size, the light's bar is rows 0 and 1 and glows over 2 and 3, the crops stand over the rim at row
@@ -555,7 +560,10 @@ mod tests {
     );
     // the middle plant's stem
     let [red, green_in, blue_in, _] = blue.get_pixel(12, 11).0;
-    assert!(blue_in > green_in && blue_in > red, "{red} {green_in} {blue_in}");
+    assert!(
+      blue_in > green_in && blue_in > red,
+      "{red} {green_in} {blue_in}"
+    );
     // the light, the rim beside a pot, the water, and the pipe
     for (x, y) in [(12, 1), (9, 13), (5, 17), (12, 22)] {
       assert_eq!(green.get_pixel(x, y), blue.get_pixel(x, y), "at ({x}, {y})");
@@ -615,7 +623,12 @@ mod tests {
         let frame = prism.draw(128, 32, time, 0, &Variables::new());
         image::imageops::overlay(&mut sheet, &frame, 0, 34 * row as i64);
       }
-      let enlarged = image::imageops::resize(&sheet, sheet.width() * 6, sheet.height() * 6, image::imageops::FilterType::Nearest);
+      let enlarged = image::imageops::resize(
+        &sheet,
+        sheet.width() * 6,
+        sheet.height() * 6,
+        image::imageops::FilterType::Nearest,
+      );
       enlarged.save(format!("{directory}/prism.png")).unwrap();
     }
   }
@@ -640,9 +653,12 @@ mod tests {
     ];
     let times = [0.0, 1.0, 2.0, 3.0];
     let row_height = 40;
-    let mut sheet = RgbaImage::from_pixel(128, row_height * times.len() as u32, Rgba([8, 10, 16, 255]));
+    let mut sheet =
+      RgbaImage::from_pixel(128, row_height * times.len() as u32, Rgba([8, 10, 16, 255]));
     for (row, time) in times.into_iter().enumerate() {
-      for (index, (x, y, width, height, growth, plants, hue, light, brightness)) in basins.into_iter().enumerate() {
+      for (index, (x, y, width, height, growth, plants, hue, light, brightness)) in
+        basins.into_iter().enumerate()
+      {
         let basin = drawn(Set {
           time,
           growth,

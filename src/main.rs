@@ -16,8 +16,8 @@ use systems::*;
 mod hardware;
 mod helix;
 mod leaderboards;
-mod meridian;
 pub mod menu;
+mod meridian;
 mod metrics;
 mod roots;
 mod steward;
@@ -32,6 +32,32 @@ use crate::systems::non_game::*;
 
 /// The game type where everyone plays together, as the menu names it
 const CO_OP_GAME_TYPE: &str = "Co-op";
+
+/// What lotko's scenes draw with, beyond its content folder: frontbox's bundle, and the roots, the Steward, the vats and the
+/// basins
+pub fn add_resources(resources: &mut Resources) {
+  frontbox_display::add_bundle(resources);
+  resources.add::<frontbox_scene::ShapeGenerators>(
+    roots::RootGenerator::NAME,
+    std::sync::Arc::new(roots::RootGenerator),
+  );
+  resources.add::<frontbox_scene::ShapeGenerators>(
+    roots::RootLeavesGenerator::NAME,
+    std::sync::Arc::new(roots::RootLeavesGenerator),
+  );
+  resources.add::<frontbox_scene::ImageGenerators>(
+    steward::StewardGenerator::NAME,
+    std::sync::Arc::new(steward::StewardGenerator),
+  );
+  resources.add::<frontbox_scene::ImageGenerators>(
+    helix::VatGenerator::NAME,
+    std::sync::Arc::new(helix::VatGenerator),
+  );
+  resources.add::<frontbox_scene::ImageGenerators>(
+    meridian::BasinGenerator::NAME,
+    std::sync::Arc::new(meridian::BasinGenerator),
+  );
+}
 
 #[tokio::main]
 async fn main() {
@@ -78,28 +104,7 @@ async fn main() {
     ..Default::default()
   })
   .configure(|app| {
-    frontbox_display::add_bundle(app.resources());
-    app.resources().add::<frontbox_scene::ShapeGenerators>(
-      roots::RootGenerator::NAME,
-      std::sync::Arc::new(roots::RootGenerator),
-    );
-    app.resources().add::<frontbox_scene::ShapeGenerators>(
-      roots::RootLeavesGenerator::NAME,
-      std::sync::Arc::new(roots::RootLeavesGenerator),
-    );
-
-    app.resources().add::<frontbox_scene::ImageGenerators>(
-      steward::StewardGenerator::NAME,
-      std::sync::Arc::new(steward::StewardGenerator),
-    );
-    app.resources().add::<frontbox_scene::ImageGenerators>(
-      helix::VatGenerator::NAME,
-      std::sync::Arc::new(helix::VatGenerator),
-    );
-    app.resources().add::<frontbox_scene::ImageGenerators>(
-      meridian::BasinGenerator::NAME,
-      std::sync::Arc::new(meridian::BasinGenerator),
-    );
+    add_resources(app.resources());
 
     let ball_save_scene = scene!("ball_save.scene");
 
@@ -178,6 +183,11 @@ async fn main() {
       .z(BASE_DMD_LAYER),
     );
     app.system(DmdPointsSystem::new().z(BASE_DMD_LAYER));
+    app.system(DmdFlavorPanel::new());
+    app.system(StatusPagesSystem::new(
+      &LEFT_FLIPPER_SWITCH1,
+      &RIGHT_FLIPPER_SWITCH1,
+    ));
     app.system(DmdWarningSystem::new());
     app.system(DmdInitialsEntrySystem::new().z(INITIALS_ENTRY_DMD_LAYER));
     app.system(DmdActivityMenuSystem::new().z(INITIALS_ENTRY_DMD_LAYER));
@@ -306,6 +316,9 @@ async fn main() {
           ComboSystem::new(),
           ArcStreakSystem::new(),
           OutlaneSaveSystem::new(),
+          // dmd
+          DmdQuestStatusSystem::new(),
+          DmdStatusPagesSystem::new(),
         ],
         SwitchQ::tag::<frontbox_pinball::tags::Playfield>(),
       )

@@ -1,0 +1,53 @@
+Scene(
+  version: 2,
+  variables: {
+    // how much of a foe it looks, which a game raises as the Steward gets angrier
+    "menace": Float(0.6),
+  },
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(16.0, 16.0)),
+          ],
+          base: Rect(
+            width: Fixed(32.0),
+            height: Fixed(32.0),
+          ),
+        ),
+      ),
+    ),
+    // 36 wide, so its shoulders reach past the panel's edges
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Steward",
+        fill: (
+          base: External(
+            generator: "steward",
+            settings: {
+              "idle": Fixed(0.6),
+              "menace": Variable("menace"),
+            },
+            size: Native,
+          ),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(16.0, 16.0)),
+          ],
+          base: Rect(
+            width: Fixed(36.0),
+            height: Fixed(32.0),
+          ),
+        ),
+      ),
+    ),
+  ],
+)

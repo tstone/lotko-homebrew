@@ -1,0 +1,726 @@
+Scene(
+  version: 2,
+  variables: {
+    "roots_icon": Value("growing"),
+    "roots_1_1": Value("dim"),
+    "roots_1_2": Value("dim"),
+    "roots_1_3": Value("dim"),
+    "roots_1_4": Value("dim"),
+    "roots_1_5": Value("dim"),
+    "roots_1_6": Value("dim"),
+    "roots_2_1": Value("dim"),
+    "roots_2_2": Value("dim"),
+    "roots_2_3": Value("dim"),
+    "roots_2_4": Value("dim"),
+    "roots_2_5": Value("dim"),
+    "roots_2_6": Value("dim"),
+    "roots_3_1": Value("dim"),
+    "roots_3_2": Value("dim"),
+    "roots_3_3": Value("dim"),
+    "roots_3_4": Value("dim"),
+    "roots_3_5": Value("dim"),
+    "roots_3_6": Value("dim"),
+    "save_1_1": Value("dim"),
+    "save_1_2": Value("dim"),
+    "save_1_3": Value("dim"),
+    "save_1_4": Value("dim"),
+    "save_1_5": Value("dim"),
+    "save_1_6": Value("dim"),
+    "save_1_7": Value("dim"),
+    "save_1_8": Value("dim"),
+    "save_2_1": Value("dim"),
+    "save_2_2": Value("dim"),
+    "save_2_3": Value("dim"),
+    "save_2_4": Value("dim"),
+    "save_2_5": Value("dim"),
+    "save_2_6": Value("dim"),
+    "save_2_7": Value("dim"),
+    "save_2_8": Value("dim"),
+  },
+  values: {
+    "growing": Color(Fixed(100, 180, 0, 255)),
+    "armed": Color(Fixed(255, 255, 255, 255)),
+    "lit": Color(Fixed(100, 180, 0, 255)),
+    "saved": Color(Fixed(139, 230, 200, 255)),
+    "grown": Color(Fixed(23, 207, 168, 255)),
+    "dim": Color(Fixed(77, 77, 77, 255)),
+  },
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(80.0, 28.0)),
+          ],
+          base: Rect(
+            width: Fixed(96.0),
+            height: Fixed(8.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots icon",
+        fill: (
+          base: Solid(Variable("roots_icon")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(37.0, 29.0)),
+          ],
+          base: Text(
+            text: Fixed("R"),
+            font: "frontbox/fonts/5x5PixelFont.ttf",
+            size: Fixed(16.0),
+            width: Fixed(6.0),
+            height: Fixed(6.0),
+            align: Left,
+            vertical_align: Top,
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots left 1",
+        fill: (
+          base: Solid(Variable("roots_1_1")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(41.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots left 2",
+        fill: (
+          base: Solid(Variable("roots_1_2")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(43.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots left 3",
+        fill: (
+          base: Solid(Variable("roots_1_3")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(45.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots left 4",
+        fill: (
+          base: Solid(Variable("roots_1_4")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(47.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots left 5",
+        fill: (
+          base: Solid(Variable("roots_1_5")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(49.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots left 6",
+        fill: (
+          base: Solid(Variable("roots_1_6")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(51.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots center 1",
+        fill: (
+          base: Solid(Variable("roots_2_1")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(55.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots center 2",
+        fill: (
+          base: Solid(Variable("roots_2_2")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(57.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots center 3",
+        fill: (
+          base: Solid(Variable("roots_2_3")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(59.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots center 4",
+        fill: (
+          base: Solid(Variable("roots_2_4")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(61.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots center 5",
+        fill: (
+          base: Solid(Variable("roots_2_5")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(63.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots center 6",
+        fill: (
+          base: Solid(Variable("roots_2_6")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(65.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots right 1",
+        fill: (
+          base: Solid(Variable("roots_3_1")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(69.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots right 2",
+        fill: (
+          base: Solid(Variable("roots_3_2")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(71.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots right 3",
+        fill: (
+          base: Solid(Variable("roots_3_3")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(73.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots right 4",
+        fill: (
+          base: Solid(Variable("roots_3_4")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(75.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots right 5",
+        fill: (
+          base: Solid(Variable("roots_3_5")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(77.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Roots right 6",
+        fill: (
+          base: Solid(Variable("roots_3_6")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(79.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Saves icon",
+        fill: (
+          base: Solid(Fixed(23, 207, 168, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(88.0, 29.0)),
+          ],
+          base: Text(
+            text: Fixed("S"),
+            font: "frontbox/fonts/5x5PixelFont.ttf",
+            size: Fixed(16.0),
+            width: Fixed(6.0),
+            height: Fixed(6.0),
+            align: Left,
+            vertical_align: Top,
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Save left 1",
+        fill: (
+          base: Solid(Variable("save_1_1")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(92.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Save left 2",
+        fill: (
+          base: Solid(Variable("save_1_2")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(94.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Save left 3",
+        fill: (
+          base: Solid(Variable("save_1_3")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(96.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Save left 4",
+        fill: (
+          base: Solid(Variable("save_1_4")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(98.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Save left 5",
+        fill: (
+          base: Solid(Variable("save_1_5")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(100.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Save left 6",
+        fill: (
+          base: Solid(Variable("save_1_6")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(102.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Save left 7",
+        fill: (
+          base: Solid(Variable("save_1_7")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(104.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Save left 8",
+        fill: (
+          base: Solid(Variable("save_1_8")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(106.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Save right 1",
+        fill: (
+          base: Solid(Variable("save_2_1")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(110.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Save right 2",
+        fill: (
+          base: Solid(Variable("save_2_2")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(112.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Save right 3",
+        fill: (
+          base: Solid(Variable("save_2_3")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(114.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Save right 4",
+        fill: (
+          base: Solid(Variable("save_2_4")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(116.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Save right 5",
+        fill: (
+          base: Solid(Variable("save_2_5")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(118.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Save right 6",
+        fill: (
+          base: Solid(Variable("save_2_6")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(120.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Save right 7",
+        fill: (
+          base: Solid(Variable("save_2_7")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(122.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Save right 8",
+        fill: (
+          base: Solid(Variable("save_2_8")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(124.5, 28.5)),
+          ],
+          base: Rect(
+            width: Fixed(1.0),
+            height: Fixed(5.0),
+          ),
+        ),
+      ),
+    ),
+  ],
+)

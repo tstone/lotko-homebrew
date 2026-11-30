@@ -1,0 +1,121 @@
+Scene(
+  version: 2,
+  variables: {
+    "title": Text("ROOTS"),
+    "line_1": Text("GROUNDSWELL 1 OF 3"),
+    "line_2": Text("LASH ARMED"),
+    "page": Text("1/2"),
+  },
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(64.0, 16.0)),
+          ],
+          base: Rect(
+            width: Fixed(128.0),
+            height: Fixed(32.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Title",
+        fill: (
+          base: Solid(Fixed(252, 200, 0, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(66.0, 5.0)),
+          ],
+          base: Text(
+            text: Variable("title"),
+            font: "frontbox/fonts/DMDSmall.ttf",
+            size: Fixed(16.0),
+            width: Fixed(64.0),
+            height: Fixed(8.0),
+            align: Left,
+            vertical_align: Top,
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Page",
+        fill: (
+          base: Solid(Fixed(111, 152, 169, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(112.0, 5.0)),
+          ],
+          base: Text(
+            text: Variable("page"),
+            font: "frontbox/fonts/DMDSmall.ttf",
+            size: Fixed(16.0),
+            width: Fixed(28.0),
+            height: Fixed(8.0),
+            align: Right,
+            vertical_align: Top,
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Line 1",
+        fill: (
+          base: Solid(Fixed(255, 255, 255, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(81.0, 16.0)),
+          ],
+          base: Text(
+            text: Variable("line_1"),
+            font: "frontbox/fonts/DMDSmall.ttf",
+            size: Fixed(16.0),
+            width: Fixed(94.0),
+            height: Fixed(8.0),
+            align: Left,
+            vertical_align: Top,
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Line 2",
+        fill: (
+          base: Solid(Fixed(255, 255, 255, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(81.0, 26.0)),
+          ],
+          base: Text(
+            text: Variable("line_2"),
+            font: "frontbox/fonts/DMDSmall.ttf",
+            size: Fixed(16.0),
+            width: Fixed(94.0),
+            height: Fixed(8.0),
+            align: Left,
+            vertical_align: Top,
+          ),
+        ),
+      ),
+    ),
+  ],
+)

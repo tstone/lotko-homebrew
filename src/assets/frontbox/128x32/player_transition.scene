@@ -1,0 +1,76 @@
+Scene(
+  version: 2,
+  variables: {
+    "center": Value("player_3"),
+  },
+  values: {
+    "player_1": Vec2(Fixed(38.0, 29.0)),
+    "player_2": Vec2(Fixed(62.0, 29.0)),
+    "player_3": Vec2(Fixed(86.0, 29.0)),
+    "player_4": Vec2(Fixed(110.0, 29.0)),
+  },
+  modulators: {
+    "Fade": (
+      waveform: (
+        attack: Reverse(Linear),
+      ),
+      rate: 1.0,
+    ),
+    "Grow": (
+      waveform: (
+        attack: EaseOut,
+      ),
+      rate: 1.0,
+    ),
+  },
+  timing: (
+    duration: 0.3,
+    cycle: Once,
+  ),
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Burst",
+        fill: (
+          base: Gradient(
+            stops: [
+              (
+                at: Fixed(0.0),
+                color: Fixed(252, 200, 0, 255),
+              ),
+              (
+                at: Fixed(1.0),
+                color: Fixed(0, 0, 0, 255),
+              ),
+            ],
+            style: Radial,
+          ),
+          adjust: [
+            Opacity(Modulated(
+              modulator: "Fade",
+              spread: Float(0.0, 1.0),
+              phase: Fixed(0.0),
+            )),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Variable("center")),
+            Scale(
+              amount: Modulated(
+                modulator: "Grow",
+                spread: Float(0.25, 5.0),
+                phase: Fixed(0.0),
+              ),
+              anchor: Fixed(0.0, 0.0),
+            ),
+          ],
+          base: Circle(
+            radius: Fixed(4.0),
+          ),
+        ),
+      ),
+    ),
+  ],
+)

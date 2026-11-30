@@ -5,9 +5,13 @@ use frontbox_sound::SoundSystemExt;
 
 use crate::hardware::drop_bank::{self, DropBankCleared, DropBankSystem, DropBankTargetHit};
 use crate::hardware::lift_ramp::LiftRampSystem;
+use crate::systems::dmd::{clear_flavor_art, show_flavor_art};
 use crate::systems::game::side_quests::{LockLit, SentinelsDispatched};
 use crate::systems::game::{ModeManager, Perk, STEWARD_COLOR, flash_scene, points};
 use crate::systems::{Callout, SayExt, sounds};
+
+/// The Steward, watching from the DMD's flavor panel while its drones are out
+const STEWARD_ART: &str = "dmd/flavor/steward.scene";
 
 /// The city's drones are the drop targets (DESIGN.md, Sentinels). Surveillance dispatches them
 /// ([`SentinelsDispatched`]) when the cameras go a minute without one being blinded, and they take over above
@@ -151,6 +155,7 @@ impl SentinelsSystem {
       .request_up(ctx.id(), ctx.into());
     self.bolt_scene.start(ctx);
     self.flashers_scene.start(ctx);
+    show_flavor_art(STEWARD_ART, vec![], ctx);
   }
 
   /// Undoes [`Self::start_takeover`]
@@ -161,6 +166,7 @@ impl SentinelsSystem {
       .release(ctx.id(), ctx.into());
     self.bolt_scene.stop(ctx);
     self.flashers_scene.stop(ctx);
+    clear_flavor_art(ctx);
   }
 
   /// Red on the targets still up while the Sentinels are out

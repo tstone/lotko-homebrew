@@ -4,13 +4,58 @@ Scene(
     "label": Text("PLAYER 1"),
     "score": Int(1250000),
   },
+  modulators: {
+    "Modulator 1": (
+      waveform: (
+        attack: Linear,
+      ),
+      rate: 1.0,
+    ),
+  },
+  timing: (
+    duration: 1.0,
+    cycle: Once,
+  ),
   layers: [
     Display(
       display: "Dmd",
       layer: (
-        name: "Background",
+        name: "root",
         fill: (
-          base: Solid(Fixed(0, 0, 0, 255)),
+          base: Solid(Fixed(92, 44, 13, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(-1.797, 31.712)),
+          ],
+          base: External(
+            generator: "root",
+            settings: {
+              "gnarl": Fixed(0.54),
+              "growth": Keyframes(
+                keys: [
+                  (
+                    at: 0.0,
+                    value: 0.0,
+                    curve: Linear,
+                  ),
+                  (
+                    at: 1.0,
+                    value: 1.0,
+                    curve: Linear,
+                  ),
+                ],
+                cycle: Once,
+              ),
+              "meander": Fixed(0.21),
+              "seed": Fixed(439.0),
+              "target_x": Fixed(119.0),
+              "target_y": Fixed(-22.0),
+              "thickness": Fixed(4.6),
+              "through_x": Fixed(35.0),
+              "through_y": Fixed(-11.0),
+            },
+          ),
         ),
       ),
     ),
@@ -19,7 +64,7 @@ Scene(
       layer: (
         name: "Label",
         fill: (
-          base: Solid(Fixed(252, 200, 0, 255)),
+          base: Solid(Fixed(170, 255, 0, 255)),
         ),
         region: (
           transform: [
@@ -44,7 +89,25 @@ Scene(
       layer: (
         name: "Score",
         fill: (
-          base: Solid(Fixed(255, 255, 255, 255)),
+          transform: [
+            Rotate(
+              degrees: Fixed(90.0),
+              anchor: Fixed(0.0, 0.0),
+            ),
+          ],
+          base: Gradient(
+            stops: [
+              (
+                at: Fixed(0.0),
+                color: Fixed(170, 255, 0, 255),
+              ),
+              (
+                at: Fixed(1.0),
+                color: Fixed(23, 207, 168, 255),
+              ),
+            ],
+            style: Linear,
+          ),
         ),
         region: (
           transform: [

@@ -1,8 +1,8 @@
 use frontbox_core::prelude::*;
-use frontbox_pinball::{ScoopBallEntered, ScoopEjected, ScoopEntry, ScoreExt, TurnPhase};
+use frontbox_pinball::{ScoopBallEntered, ScoopEjected, ScoopEntry, ScoreExt, ShotHit, TurnPhase};
 use frontbox_sound::SoundSystemExt;
 
-use crate::hardware::arc_ramp::ArcRampHit;
+use crate::hardware::arc_ramp::ArcRamp;
 use crate::hardware::lower_scoop::Lower;
 use crate::leaderboards;
 use crate::systems::game::points;
@@ -77,7 +77,7 @@ impl System for ArcStreakSystem {
   fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
     if event.is::<ScoopEjected<Lower>>() {
       self.window_timer = Some(ctx.timers.start(ReflexWindowClosed, REFLEX_WINDOW.once()));
-    } else if event.is::<ArcRampHit>() {
+    } else if event.is::<ShotHit<ArcRamp>>() {
       self.on_ramp_hit(ctx);
     } else if event.is::<ReflexWindowClosed>() {
       self.window_timer = None;

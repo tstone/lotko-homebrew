@@ -1,9 +1,9 @@
 use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
-use frontbox_pinball::{ScoreExt, TurnPhase};
+use frontbox_pinball::{ScoreExt, ShotHit, TurnPhase};
 use frontbox_sound::SoundSystemExt;
 
-use crate::hardware::captive_ball::{self, CaptiveBallHit};
+use crate::hardware::captive_ball::{self, CaptiveBall};
 use crate::systems::game::{ModeManager, Multiball, Perk, heartbeat_scene, points};
 use crate::systems::sounds;
 
@@ -97,7 +97,7 @@ impl System for HeartwoodCharge {
   }
 
   fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
-    if event.is::<CaptiveBallHit>() {
+    if event.is::<ShotHit<CaptiveBall>>() {
       self.on_hit(ctx);
     }
   }

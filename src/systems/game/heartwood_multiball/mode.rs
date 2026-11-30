@@ -3,8 +3,8 @@ use frontbox_lighting::prelude::*;
 use frontbox_pinball::*;
 use frontbox_sound::SoundSystemExt;
 
-use crate::hardware::arc_ramp::ArcRampSubwayHit;
-use crate::hardware::captive_ball::CaptiveBallHit;
+use crate::hardware::arc_ramp::ArcSubway;
+use crate::hardware::captive_ball::CaptiveBall;
 use crate::hardware::city_map;
 use crate::hardware::main_shot::{MainShot, MainShotHit};
 use crate::leaderboards;
@@ -240,9 +240,9 @@ impl System for HeartwoodMultiballMode {
   fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
     if let Some(hit) = event.downcast_ref::<MainShotHit>() {
       self.on_shot_hit(hit.shot, ctx)
-    } else if event.is::<ArcRampSubwayHit>() {
+    } else if event.is::<ShotHit<ArcSubway>>() {
       self.on_subway_ramp(ctx);
-    } else if event.is::<CaptiveBallHit>() && self.super_jackpot_active {
+    } else if event.is::<ShotHit<CaptiveBall>>() && self.super_jackpot_active {
       self.super_jackpot_hit(ctx);
     } else if event.is::<SuperJackpotOver>() && self.super_jackpot_active {
       self.timer_id = None;

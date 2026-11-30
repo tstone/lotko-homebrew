@@ -14,7 +14,7 @@ Where these files disagree with `DESIGN.md`, these files win, as it was written 
 | [multiballs.md](multiballs.md) | Groundswell and Heartwood |
 | [moments.md](moments.md) | Attract, game and ball start, saves, drains, tilts, game over and the speaker rings |
 | [mystery.md](mystery.md) | The secrets the climb reveals, and the clues along the way |
-| [playfield.md](playfield.md) | Changes needed on the next version of the playfield |
+| [../WHITEWOOD.md](../WHITEWOOD.md) | What the next whitewood needs |
 
 Not yet placed in a section: Charge (spores and the spore burst), skill shots at the plunge, and extra balls.
 

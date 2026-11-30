@@ -1,6 +1,7 @@
 use std::sync::LazyLock;
 
 use frontbox_core::prelude::*;
+use frontbox_pinball::ShotSystem;
 use frontbox_pinball::tags::*;
 use frontbox_sound::SoundSystemExt;
 
@@ -62,30 +63,26 @@ pub static HEX_CIRCLE_LEDS: LazyLock<LightQ> = LazyLock::new(|| {
 
 pub const CENTER_SPINNER_CLANG: &'static str = "center_spinner_clang";
 
-#[derive(Clone)]
-pub struct CenterOrbitSystem;
+/// Names the center orbit, for `ShotSystem<CenterOrbit>` and its events
+pub struct CenterOrbit;
 
-impl CenterOrbitSystem {
-  pub fn new() -> Self {
-    Self
-  }
+pub fn system() -> ShotSystem<CenterOrbit> {
+  ShotSystem::new(SWITCH.name)
 }
 
-impl System for CenterOrbitSystem {
+/// Plays the spinner's sound and emits `CenterSpinnerHit` on each spin
+pub struct CenterSpinnerSystem;
+
+impl System for CenterSpinnerSystem {
   fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
-    if let Some(event) = event.downcast_ref::<SwitchClosed>() {
-      if event.switch.name == SWITCH.name {
-        ctx.emit(CenterOrbitHit);
-      } else if event.switch.name == SPINNER_OPTO.name {
-        ctx.play_sfx(CENTER_SPINNER_CLANG);
-        ctx.emit(CenterSpinnerHit);
-      }
+    if let Some(event) = event.downcast_ref::<SwitchClosed>()
+      && event.switch.name == SPINNER_OPTO.name
+    {
+      ctx.play_sfx(CENTER_SPINNER_CLANG);
+      ctx.emit(CenterSpinnerHit);
     }
   }
 }
-
-#[derive(serde::Serialize, Event)]
-pub struct CenterOrbitHit;
 
 #[derive(serde::Serialize, Event)]
 pub struct CenterSpinnerHit;

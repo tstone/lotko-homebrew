@@ -1,11 +1,11 @@
 use std::sync::LazyLock;
 
 use frontbox_core::prelude::*;
+use frontbox_pinball::ShotSystem;
 use frontbox_pinball::tags::*;
 
-use crate::hardware::arc_ramp::State::*;
 use crate::hardware::colors;
-use crate::hardware::more_tags::ArcRamp;
+use crate::hardware::more_tags;
 use crate::hardware::planes;
 
 hardware_defs! {
@@ -23,13 +23,13 @@ hardware_defs! {
 
   pub SUBWAY_LEDS: LedDefinition = LedDefinition::multi("arc_subway").correction(&colors::FLEXIBLE_STRIPS)
     .locations(LedLayout::strip(11, Vec3::new(1.545, 15.809, -2.25), 76.0f32.to_radians(), 0.55).relative_to(&planes::PLAYFIELD))
-    .tag(ArcRamp)
+    .tag(more_tags::ArcRamp)
     .tag(Playfield);
 
   /// Wired from the left end, by the subway, to the right end, as the port runs from the left flasher to the center one
   pub ARC_LEDS: LedDefinition = LedDefinition::multi("arc").correction(&colors::FLEXIBLE_STRIPS)
     .locations(LedLayout::arc(18, Vec3::new(4.072, 0.059, 0.0), 3.5, 180.0f32.to_radians(), 180.0f32.to_radians(), LedLayoutDirection::Clockwise).relative_to(&planes::ARC_RAMP))
-    .tag(ArcRamp)
+    .tag(more_tags::ArcRamp)
     .tag(Playfield);
 
   pub HEX_LEDS: LedDefinition = LedDefinition::multi("arc_ramp_lane").correction(&colors::PCB_LEDS)
@@ -61,57 +61,18 @@ pub static HEX_CIRCLE_LEDS: LazyLock<LightQ> = LazyLock::new(|| {
   ])
 });
 
-#[derive(Clone)]
-pub struct ArcRampSystem {
-  state: State,
+/// Names the arc ramp, for `ShotSystem<ArcRamp>` and its events
+pub struct ArcRamp;
+
+/// The ball can roll up the ramp and straight back down, crossing the opto twice. By the time the dedupe time is up,
+/// it has either gone into the subway or dropped into the wireform.
+pub fn system() -> ShotSystem<ArcRamp> {
+  ShotSystem::new(RAMP_OPTO.name).dedupe_time(Duration::from_millis(1500))
 }
 
-impl ArcRampSystem {
-  pub fn new() -> Self {
-    Self { state: Listening }
-  }
+/// Names the arc ramp's subway, for `ShotSystem<ArcSubway>` and its events
+pub struct ArcSubway;
 
-  fn on_ramp_hit(&mut self, ctx: &SystemContext) {
-    log::info!("Arc ramp hit");
-    ctx.emit(ArcRampHit);
-
-    // Because of the geometry and switch location on the arc ramp, the ball can easily roll up the ramp
-    // then roll back down immediately, triggering two hits. Avoid this by putting the system into a
-    // "cooldown" state after each hit. The ball will either go into the subway or fall into the wire form
-    // and by the time it exits the cooldown is complete. This avoids double triggering the hit event.
-    self.state = Cooldown;
-    ctx
-      .timers
-      .start(Resume, Timer::Once(Duration::from_millis(1500)));
-  }
+pub fn subway_system() -> ShotSystem<ArcSubway> {
+  ShotSystem::new(SUBWAY_OPTO.name)
 }
-
-impl System for ArcRampSystem {
-  fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
-    if let Some(event) = event.downcast_ref::<SwitchClosed>() {
-      if event.switch.name == RAMP_OPTO.name && self.state == Listening {
-        self.on_ramp_hit(ctx);
-      } else if event.switch.name == SUBWAY_OPTO.name {
-        log::info!("Arc ramp subway entered");
-        ctx.emit(ArcRampSubwayHit);
-      }
-    } else if event.is::<Resume>() {
-      self.state = Listening;
-    }
-  }
-}
-
-#[derive(serde::Serialize, Event, Clone, PartialEq, Eq)]
-enum State {
-  Listening,
-  Cooldown,
-}
-
-#[derive(serde::Serialize, Event)]
-pub struct ArcRampHit;
-
-#[derive(serde::Serialize, Event)]
-pub struct ArcRampSubwayHit;
-
-#[derive(serde::Serialize, Event)]
-struct Resume;

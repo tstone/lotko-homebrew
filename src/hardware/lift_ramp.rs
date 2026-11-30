@@ -6,7 +6,7 @@ use frontbox_core::prelude::DeactivationMode::VirtualSwitchOff;
 use frontbox_core::prelude::DriverTriggerMode::VirtualSwitchTrue;
 use frontbox_core::prelude::*;
 use frontbox_pinball::tags::*;
-use frontbox_pinball::{BallSearching, TurnPhase};
+use frontbox_pinball::{BallSearching, ShotSystem, TurnPhase};
 
 use crate::hardware::colors;
 use crate::hardware::more_tags::*;
@@ -83,8 +83,8 @@ pub static HEX_CIRCLE_LEDS: LazyLock<LightQ> = LazyLock::new(|| {
 /// How long a ball search keeps the ramp up, for a ball stuck under it to roll out
 const SEARCH_LIFT_TIME: Duration = Duration::from_secs(3);
 
-/// Lifts the ramp while anything asks for it during an active turn, and reports ramp hits during one. During a ball
-/// search it lifts the ramp if it's down, and lowers it again a few seconds later unless it's wanted up by then.
+/// Lifts the ramp while anything asks for it during an active turn. During a ball search it lifts the ramp if it's
+/// down, and lowers it again a few seconds later unless it's wanted up by then. Ramp hits are [`system`]'s.
 #[derive(Clone)]
 pub struct LiftRampSystem {
   /// Who wants the ramp up, by `ctx.id()`. It stays up while anyone does.
@@ -186,12 +186,6 @@ impl System for LiftRampSystem {
       }
     } else if event.is::<SearchLowerDue>() && !self.is_wanted_up(ctx) {
       self.lift_down(ctx.into());
-    } else if let Some(event) = event.downcast_ref::<SwitchClosed>()
-      && event.switch.name == RAMP_OPTO.name
-      && ctx.states.is(TurnPhase::Active)
-    {
-      log::info!("Lift ramp hit");
-      ctx.emit(LiftRampHit);
     }
   }
 
@@ -207,10 +201,15 @@ struct CloseRamp;
 struct SearchLowerDue;
 
 #[derive(serde::Serialize, Event)]
-pub struct LiftRampHit;
-
-#[derive(serde::Serialize, Event)]
 pub struct LiftRampUp;
 
 #[derive(serde::Serialize, Event)]
 pub struct LiftRampDown;
+
+/// Names the lift ramp, for `ShotSystem<LiftRamp>` and its events. With the ramp up, the ball goes under the opto into
+/// the rear scoop instead, which `MainShotSystem` counts as this shot.
+pub struct LiftRamp;
+
+pub fn system() -> ShotSystem<LiftRamp> {
+  ShotSystem::new(RAMP_OPTO.name)
+}

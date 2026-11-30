@@ -1,14 +1,14 @@
 use frontbox_core::prelude::*;
-use frontbox_pinball::{ScoopBallEntered, TurnPhase};
+use frontbox_pinball::{ScoopBallEntered, ShotHit, TurnPhase};
 
-use crate::hardware::arc_ramp::{self, ArcRampHit};
-use crate::hardware::center_orbit::{self, CenterOrbitHit};
-use crate::hardware::dome_ramp::{self, DomeRampHit};
-use crate::hardware::left_orbit::{self, LeftOrbitHit};
-use crate::hardware::lift_ramp::{self, LiftRampHit, LiftRampSystem};
+use crate::hardware::arc_ramp::{self, ArcRamp};
+use crate::hardware::center_orbit::{self, CenterOrbit};
+use crate::hardware::dome_ramp::{self, DomeRamp};
+use crate::hardware::left_orbit::{self, LeftOrbit};
+use crate::hardware::lift_ramp::{self, LiftRamp, LiftRampSystem};
 use crate::hardware::planes;
 use crate::hardware::rear_scoop::Rear;
-use crate::hardware::right_orbit::{self, RightOrbitHit};
+use crate::hardware::right_orbit::{self, RightOrbit};
 
 /// The six shots with a hex insert, in playfield order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize)]
@@ -102,32 +102,32 @@ impl MainShot {
 ///
 /// With the lift ramp up, the ball passes under the ramp's opto into the rear scoop, so a ball entering that scoop is
 /// the lift ramp shot.
-pub struct ShotSystem;
+pub struct MainShotSystem;
 
-impl ShotSystem {
+impl MainShotSystem {
   pub fn new() -> Self {
     Self
   }
 }
 
-impl System for ShotSystem {
+impl System for MainShotSystem {
   fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
-    let shot = if event.is::<LeftOrbitHit>() {
+    let shot = if event.is::<ShotHit<LeftOrbit>>() {
       MainShot::LeftOrbit
-    } else if event.is::<DomeRampHit>() {
+    } else if event.is::<ShotHit<DomeRamp>>() {
       MainShot::DomeRamp
-    } else if event.is::<ArcRampHit>() {
+    } else if event.is::<ShotHit<ArcRamp>>() {
       MainShot::ArcRamp
-    } else if event.is::<CenterOrbitHit>() {
+    } else if event.is::<ShotHit<CenterOrbit>>() {
       MainShot::CenterOrbit
-    } else if event.is::<LiftRampHit>() {
+    } else if event.is::<ShotHit<LiftRamp>>() {
       MainShot::LiftRamp
     } else if event.is::<ScoopBallEntered<Rear>>()
       && ctx.states.is(TurnPhase::Active)
       && ctx.systems.expect::<LiftRampSystem>().is_lifted()
     {
       MainShot::LiftRamp
-    } else if event.is::<RightOrbitHit>() {
+    } else if event.is::<ShotHit<RightOrbit>>() {
       MainShot::RightOrbit
     } else {
       return;

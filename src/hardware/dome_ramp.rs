@@ -1,6 +1,7 @@
 use std::sync::LazyLock;
 
 use frontbox_core::prelude::*;
+use frontbox_pinball::ShotSystem;
 use frontbox_pinball::tags::*;
 
 use crate::hardware::colors;
@@ -46,23 +47,9 @@ pub static HEX_CIRCLE_LEDS: LazyLock<LightQ> = LazyLock::new(|| {
   ])
 });
 
-pub struct DomeRampSystem;
+/// Names the dome ramp, for `ShotSystem<DomeRamp>` and its events
+pub struct DomeRamp;
 
-impl DomeRampSystem {
-  pub fn new() -> Self {
-    Self
-  }
+pub fn system() -> ShotSystem<DomeRamp> {
+  ShotSystem::new(SWITCH.name)
 }
-
-impl System for DomeRampSystem {
-  fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
-    if let Some(event) = event.downcast_ref::<SwitchClosed>()
-      && event.switch.name == SWITCH.name
-    {
-      ctx.emit(DomeRampHit);
-    }
-  }
-}
-
-#[derive(serde::Serialize, Event)]
-pub struct DomeRampHit;

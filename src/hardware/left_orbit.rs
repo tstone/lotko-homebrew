@@ -1,11 +1,11 @@
 use std::sync::LazyLock;
 
 use frontbox_core::prelude::*;
+use frontbox_pinball::ShotSystem;
 use frontbox_pinball::tags::*;
 
-use crate::hardware::center_orbit::CenterOrbitHit;
+use crate::hardware::center_orbit;
 use crate::hardware::colors;
-use crate::hardware::left_orbit::State::*;
 use crate::hardware::more_tags::*;
 use crate::hardware::planes;
 
@@ -51,70 +51,13 @@ pub static HEX_CIRCLE_LEDS: LazyLock<LightQ> = LazyLock::new(|| {
   ])
 });
 
-#[derive(Clone)]
-pub struct LeftOrbitSystem {
-  state: State,
-}
+/// Names the left orbit, for `ShotSystem<LeftOrbit>` and its events
+pub struct LeftOrbit;
 
-impl LeftOrbitSystem {
-  pub fn new() -> Self {
-    Self { state: AwaitingHit }
-  }
-
-  fn reset(&mut self, ctx: &SystemContext) {
-    match self.state {
-      IgnoringCenterOrbit(timer_id) => {
-        ctx.timers.cancel(timer_id);
-        self.state = AwaitingHit;
-      }
-      LongDebouncing(timer_id) => {
-        ctx.timers.cancel(timer_id);
-        self.state = AwaitingHit;
-      }
-      AwaitingHit => {}
-    }
-  }
-
-  fn transition_to_ignore_center_orbit(&mut self, ctx: &SystemContext) {
-    let timer_id = ctx.timers.start(Reset, Duration::from_millis(800).once());
-    self.state = IgnoringCenterOrbit(timer_id);
-  }
-
-  fn transition_to_long_debounce(&mut self, ctx: &SystemContext) {
-    let timer_id = ctx.timers.start(Reset, Duration::from_millis(250).once());
-    self.state = LongDebouncing(timer_id);
-  }
-}
-
-impl System for LeftOrbitSystem {
-  fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
-    if event.is::<CenterOrbitHit>() {
-      self.transition_to_ignore_center_orbit(ctx);
-    } else if event.is::<Reset>() {
-      self.reset(ctx);
-    } else if let Some(event) = event.downcast_ref::<SwitchClosed>()
-      && event.switch.name == SWITCH.name
-      && self.state == AwaitingHit
-    {
-      ctx.emit(LeftOrbitHit);
-      self.transition_to_long_debounce(ctx);
-    }
-  }
-
-  fn on_reactivate(&mut self, ctx: &SystemContext) {
-    self.reset(ctx);
-  }
-}
-
-#[derive(serde::Serialize, Event)]
-pub struct LeftOrbitHit;
-
-#[derive(serde::Serialize, Event)]
-struct Reset;
-
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-enum State {
-  AwaitingHit,
-  IgnoringCenterOrbit(u64),
-  LongDebouncing(u64),
+/// The center orbit feeds the left orbit from behind, so a ball crossing the left orbit's switch just after the center
+/// orbit's is that ball coming through, not a left orbit shot
+pub fn system() -> ShotSystem<LeftOrbit> {
+  ShotSystem::new(SWITCH.name)
+    .dedupe_time(Duration::from_millis(250))
+    .back_entrance_switch(center_orbit::SWITCH.name, Duration::from_millis(800))
 }

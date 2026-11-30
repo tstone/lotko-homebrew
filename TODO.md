@@ -26,8 +26,6 @@ The game is built with the default for each. Numbers are kept, as code comments 
 
 - [ ] Hex positions, with `HexTest`: the tip direction and the ring's winding were worked out from the code and artwork, not measured. Spread roots fill the rings from `hex_ring()`'s first LED.
 - [ ] The sling post rings fill from their first LED, assumed to be the bottom of each post.
-- [ ] The pass lane save catches what it's meant to.
-- [ ] Magenta and the weakened purple (120, 0, 255) are easy to tell apart on the hex centers.
 - [ ] The left orbit switch's 20ms debounce: a fast ball may pass over it in less time and not count.
 
 # Hardware

@@ -1,12 +1,12 @@
 use std::sync::LazyLock;
 
 use frontbox_core::prelude::*;
+use frontbox_pinball::ShotSystem;
 use frontbox_pinball::tags::*;
 
 use crate::hardware::colors;
 use crate::hardware::more_tags::*;
 use crate::hardware::planes;
-use crate::hardware::right_orbit::State::*;
 
 const NAME: &'static str = "r_orbit";
 
@@ -47,58 +47,9 @@ pub static HEX_CIRCLE_LEDS: LazyLock<LightQ> = LazyLock::new(|| {
   ])
 });
 
-#[derive(Clone)]
-pub struct RightOrbitSystem {
-  state: State,
-}
+/// Names the right orbit, for `ShotSystem<RightOrbit>` and its events
+pub struct RightOrbit;
 
-impl RightOrbitSystem {
-  pub fn new() -> Self {
-    Self { state: AwaitingHit }
-  }
-
-  fn reset(&mut self, ctx: &SystemContext) {
-    match self.state {
-      LongDebouncing(timer_id) => {
-        ctx.timers.cancel(timer_id);
-        self.state = AwaitingHit;
-      }
-      AwaitingHit => {}
-    }
-  }
-
-  fn transition_to_long_debounce(&mut self, ctx: &SystemContext) {
-    let timer_id = ctx.timers.start(Reset, Duration::from_millis(250).once());
-    self.state = LongDebouncing(timer_id);
-  }
-}
-
-impl System for RightOrbitSystem {
-  fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
-    if event.is::<Reset>() {
-      self.reset(ctx);
-    } else if let Some(event) = event.downcast_ref::<SwitchClosed>()
-      && event.switch.name == SWITCH.name
-      && self.state == AwaitingHit
-    {
-      ctx.emit(RightOrbitHit);
-      self.transition_to_long_debounce(ctx);
-    }
-  }
-
-  fn on_reactivate(&mut self, ctx: &SystemContext) {
-    self.reset(ctx);
-  }
-}
-
-#[derive(serde::Serialize, Event)]
-pub struct RightOrbitHit;
-
-#[derive(serde::Serialize, Event)]
-struct Reset;
-
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-enum State {
-  AwaitingHit,
-  LongDebouncing(u64),
+pub fn system() -> ShotSystem<RightOrbit> {
+  ShotSystem::new(SWITCH.name).dedupe_time(Duration::from_millis(250))
 }

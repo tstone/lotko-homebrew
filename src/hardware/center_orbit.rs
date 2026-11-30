@@ -4,6 +4,7 @@ use frontbox_core::prelude::*;
 use frontbox_pinball::tags::*;
 use frontbox_sound::SoundSystemExt;
 
+use crate::hardware::colors;
 use crate::hardware::more_tags::*;
 use crate::hardware::planes;
 
@@ -28,7 +29,7 @@ hardware_defs! {
     .tag(Playfield)
     .location(Vec3::new(12.69, 5.652, 0.0).relative_to(&planes::PLAYFIELD));
 
-  pub HEX_LEDS: LedDefinition = LedDefinition::multi(NAME)
+  pub HEX_LEDS: LedDefinition = LedDefinition::multi(NAME).correction(&colors::HEXES)
     .locations(LedLayout::ring(6, Vec3::new(11.772, 10.203, 0.0), 0.5, 40.0f32.to_radians(), LedLayoutDirection::Clockwise).relative_to(&planes::PLAYFIELD))
     .locations([Vec3::new(11.772, 10.203, 0.0).relative_to(&planes::PLAYFIELD)])
     .tag(Playfield)

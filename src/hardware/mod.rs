@@ -9,6 +9,7 @@ pub mod backbox;
 pub mod captive_ball;
 pub mod center_orbit;
 pub mod city_map;
+pub mod colors;
 pub mod dome_ramp;
 pub mod drop_bank;
 pub mod flashers;

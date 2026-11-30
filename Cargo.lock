@@ -1087,6 +1087,7 @@ dependencies = [
 name = "frontbox-dmd"
 version = "0.1.0"
 dependencies = [
+ "frontbox-core",
  "frontbox-display",
  "image",
  "rusb",

@@ -1,3 +1,4 @@
+use crate::hardware::colors;
 use crate::hardware::cabinet;
 use frontbox_core::prelude::*;
 use frontbox_pinball::tags::*;
@@ -82,22 +83,22 @@ pub mod slingshots {
     // -- Post LEDs --
 
     /// Left Sling, left-most post
-    pub POST_LEDS1: LedDefinition = LedDefinition::multi("l_sling_left_post").count(8)
+    pub POST_LEDS1: LedDefinition = LedDefinition::multi("l_sling_left_post").count(8).correction(&colors::COBRAPIN)
       .tag(GeneralIllumination)
       .tag(Playfield);
 
     /// Left Sling, lower post
-    pub POST_LEDS2: LedDefinition = LedDefinition::multi("l_sling_lower_post").count(8)
+    pub POST_LEDS2: LedDefinition = LedDefinition::multi("l_sling_lower_post").count(8).correction(&colors::COBRAPIN)
       .tag(GeneralIllumination)
       .tag(Playfield);
 
     /// Right Sling, right-most post
-    pub POST_LEDS3: LedDefinition = LedDefinition::multi("r_sling_right_post").count(8)
+    pub POST_LEDS3: LedDefinition = LedDefinition::multi("r_sling_right_post").count(8).correction(&colors::COBRAPIN)
       .tag(GeneralIllumination)
       .tag(Playfield);
 
     /// Right Sling, lower post
-    pub POST_LEDS4: LedDefinition = LedDefinition::multi("r_sling_lower_post").count(8)
+    pub POST_LEDS4: LedDefinition = LedDefinition::multi("r_sling_lower_post").count(8).correction(&colors::COBRAPIN)
       .tag(GeneralIllumination)
       .tag(Playfield);
   }

@@ -3,6 +3,7 @@ use frontbox_pinball::tags::*;
 use frontbox_sound::SoundSystemExt;
 use std::sync::LazyLock;
 
+use crate::hardware::colors;
 use crate::hardware::more_tags::*;
 use crate::hardware::planes;
 use crate::systems::sounds;
@@ -16,7 +17,7 @@ hardware_defs! {
     .location(Vec3::new(13.869, 18.161, 0.0).relative_to(&planes::PLAYFIELD));
 
   // Circular ring under the verticals pinner
-  pub LEDS: LedDefinition = LedDefinition::multi("vspinner")
+  pub LEDS: LedDefinition = LedDefinition::multi("vspinner").correction(&colors::VSPINNER_RING)
     .locations(LedLayout::ring(12, Vec3::new(13.869, 18.161, -0.5), 0.75, 33.0f32.to_radians(), LedLayoutDirection::CounterClockwise).relative_to(&planes::PLAYFIELD))
     .tag(Spinner)
     .tag(Playfield);

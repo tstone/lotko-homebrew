@@ -3,6 +3,7 @@ use std::sync::LazyLock;
 use frontbox_core::prelude::*;
 use frontbox_pinball::tags::*;
 
+use crate::hardware::colors;
 use crate::hardware::more_tags::Hex;
 use crate::hardware::planes;
 
@@ -15,7 +16,7 @@ hardware_defs! {
     .tag(Playfield)
     .location(Vec3::new(2.386, 17.349, 1.75).relative_to(&planes::PLAYFIELD));
 
-  pub HEX_LEDS: LedDefinition = LedDefinition::multi(NAME)
+  pub HEX_LEDS: LedDefinition = LedDefinition::multi(NAME).correction(&colors::HEXES)
     .locations(LedLayout::ring(6, Vec3::new(5.813, 23.201, 0.0), 0.5, 10.0f32.to_radians(), LedLayoutDirection::Clockwise).relative_to(&planes::PLAYFIELD))
     .locations([Vec3::new(5.813, 23.201, 0.0).relative_to(&planes::PLAYFIELD)])
     .tag(Playfield)

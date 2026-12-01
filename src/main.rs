@@ -282,7 +282,7 @@ async fn main() {
     app.system(GameGreeting::new());
     app.system(TiltPresenter::new());
     app.system(
-      MachineCoordinator::new(STANDARD_GAME_TYPE)
+      GameSelectSystem::new(STANDARD_GAME_TYPE)
         .menu_opens_when_held(&action_button::SWITCH, Duration::from_millis(1250))
         .menu_opens_when_held(&LEFT_FLIPPER_SWITCH1, Duration::from_millis(2500))
         .menu_switches(

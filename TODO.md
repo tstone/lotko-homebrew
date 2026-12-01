@@ -1,3 +1,8 @@
+- Move `ModeManager`'s slots onto frontbox's slots (`ctx.slots`): a `Mode` slot and a `Multiball` slot, each its own `Slot` type.
+  - A district claims `Mode`. The Sentinels `take_over::<Mode>()`, and release it when defeated, which hands it back to the district (`SlotChange::ReturnedToPrevious` replaces `suspended`, `returning` and `take_returning`).
+  - Each mode's system is active while it holds its slot (`ctx.slots.holds::<Mode>()`), in place of the manager making it active.
+  - The rules for what can run together (`sentinels_can_take_over`, multiball stacking) stay in `ModeManager`, which checks them before a claim.
+  - Music: `ModeManager` picks the track from what's in both slots (`music_for(mode, multiball)`, the Sentinels over all). With the slots in core, it follows `SlotChanged<Mode>` and `SlotChanged<Multiball>` to crossfade, or the music moves to a system of its own that does.
 - Hydrocore mode hexes should flash faster as time runs out
 - Nice to have: After completing a mode it can be attempted again, but harder
 - Roots grant score multipliers
@@ -41,7 +46,7 @@ The game is built with the default for each. Numbers are kept, as code comments 
 
 # Sound
 
-- [ ] Scenes for the activity menu and the start button: `menu_opened_scene` and `activity_chosen_scene` on `MachineCoordinator`, and `start_refused_scene` on `CreditsSystem`. None is set, so those moments are silent.
+- [ ] Scenes for the activity menu and the start button: `menu_opened_scene` and `activity_chosen_scene` on `GameSelectSystem`, and `start_refused_scene` on `CreditsSystem`. None is set, so those moments are silent.
 - [ ] Music: the tracks are placeholders. Apex Terraces has none. `colyn-cyclone` (Derailment's) is free.
 - [ ] Music and background sounds need loop points.
 - [ ] Steward integrity: dropout, wobble, stutter and bitcrush on the Steward's voice as the city falls, or pre-rendered variants.

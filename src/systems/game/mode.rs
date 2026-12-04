@@ -1,7 +1,6 @@
-use std::path::PathBuf;
-
 use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
+use frontbox_sound::MusicPriority;
 
 use crate::hardware::city_map;
 use crate::systems::game::{
@@ -10,8 +9,6 @@ use crate::systems::game::{
   SkyrailStationMode, SolariumAtriumMode,
 };
 use crate::systems::{Callout, sounds};
-
-const MUSIC_FOLDER: &str = "/userdata/home/armsom/music";
 
 /// The Helix Vaults' growth medium, a neon yellow-green
 const HELIX_VAULTS_COLOR: Rgba<u8> = Rgba([170, 255, 0, 255]);
@@ -146,21 +143,29 @@ impl Mode {
   }
 
   /// The mode's own track, for those that have one so far
-  pub fn music(&self) -> Option<PathBuf> {
-    let file = match self {
-      Self::HydroCore => "inzo-wonder.mp3",
-      Self::CargoQuay => "charlie-gearon-modular-idm-01.mp3",
-      Self::HalcyonVents => "STRLGHT-rave.mp3",
-      Self::SkyrailStation => "deadmau5-arguru2k19.mp3",
-      Self::SolariumAtrium => "fehrplay-arcadia.mp3",
-      Self::MeridianBasins => "glitch-mob-cant-kill-us.mp3",
-      Self::NimbusPromenade => "wice-5omething.mp3",
-      Self::CalderaGenerator => "65daysofstatic-crash-tactics.mp3",
-      Self::Groundswell => "inzo-im-dreaming.mp3",
-      Self::HelixVaults => "substan-syntax.mp3",
-      _ => return None,
-    };
-    Some(music_file(file))
+  pub fn music(&self) -> Option<&'static str> {
+    match self {
+      Self::HydroCore => Some("music/inzo-wonder.mp3"),
+      Self::CargoQuay => Some("music/charlie-gearon-modular-idm-01.mp3"),
+      Self::HalcyonVents => Some("music/STRLGHT-rave.mp3"),
+      Self::SkyrailStation => Some("music/deadmau5-arguru2k19.mp3"),
+      Self::SolariumAtrium => Some("music/fehrplay-arcadia.mp3"),
+      Self::MeridianBasins => Some("music/glitch-mob-cant-kill-us.mp3"),
+      Self::NimbusPromenade => Some("music/wice-5omething.mp3"),
+      Self::CalderaGenerator => Some("music/65daysofstatic-crash-tactics.mp3"),
+      Self::Groundswell => Some("music/inzo-im-dreaming.mp3"),
+      Self::HelixVaults => Some("music/substan-syntax.mp3"),
+      _ => None,
+    }
+  }
+
+  /// A mini-wizard's music plays over a multiball's, and a district's under it
+  pub fn music_priority(&self) -> MusicPriority {
+    if self.is_mini_wizard() {
+      MusicPriority::WIZARD
+    } else {
+      MusicPriority::MODE
+    }
   }
 
   /// The sound that plays with the mode's intro, for those that have one so far
@@ -254,16 +259,16 @@ impl Multiball {
     }
   }
 
-  pub fn music(&self) -> Option<PathBuf> {
+  pub fn music(&self) -> Option<&'static str> {
     match self {
-      Self::Heartwood => Some(music_file("rezmau5-infraliminal.mp3")),
+      Self::Heartwood => Some("music/rezmau5-infraliminal.mp3"),
     }
   }
 
-  /// Whether the multiball's track replaces a running mode's. When it doesn't, it plays only when no mode is running.
-  pub fn music_plays_over_modes(&self) -> bool {
+  /// Heartwood's music plays only when no mode is running, leaving a district's on
+  pub fn music_priority(&self) -> MusicPriority {
     match self {
-      Self::Heartwood => false,
+      Self::Heartwood => MusicPriority(MusicPriority::MODE.0 - 10),
     }
   }
 
@@ -317,10 +322,6 @@ impl Perk {
       Self::FasterHeartCharge => Mode::SolariumAtrium,
     }
   }
-}
-
-pub fn music_file(file: &str) -> PathBuf {
-  PathBuf::from(MUSIC_FOLDER).join(file)
 }
 
 #[cfg(test)]

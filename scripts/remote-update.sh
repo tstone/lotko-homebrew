@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Runs update.sh on the machine from this computer. It sends the copy here, so a change to it works before it's pushed.
+#
+#   scripts/remote-update.sh --this-branch     test the branch frontbox-rs is on here
+#   scripts/remote-update.sh [update.sh's arguments]
+#
+# The machine fetches from GitHub, so it warns when what's here isn't pushed. Set PINBALL_HOST for a machine other than
+# pinball1.
+
+set -euo pipefail
+
+HOST=${PINBALL_HOST:-pinball1}
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+LOTKO=$(cd "$HERE/.." && pwd)
+FRONTBOX=$(cd "$LOTKO/../frontbox-rs" && pwd)
+
+warn() { printf '\033[33m%s\033[0m\n' "$*"; }
+
+# Warns when `dir`'s branch here isn't what GitHub has, which is what the machine gets
+check_pushed() {
+  local dir=$1 branch=$2 name
+  name=$(basename "$dir")
+  git -C "$dir" fetch --quiet origin "$branch" 2>/dev/null || true
+  local upstream
+  if ! upstream=$(git -C "$dir" rev-parse --quiet --verify "origin/$branch"); then
+    echo "$name's $branch isn't on GitHub yet. Push it first." >&2
+    exit 1
+  fi
+  local ahead
+  ahead=$(git -C "$dir" rev-list --count "$upstream..HEAD")
+  [ "$ahead" -gt 0 ] && warn "$name: $ahead commit(s) on $branch here aren't pushed, so the machine won't have them."
+  [ -n "$(git -C "$dir" status --porcelain --untracked-files=no)" ] &&
+    warn "$name: uncommitted changes here won't be on the machine."
+  return 0
+}
+
+args=()
+for arg in "$@"; do
+  if [ "$arg" = --this-branch ]; then
+    branch=$(git -C "$FRONTBOX" rev-parse --abbrev-ref HEAD)
+    check_pushed "$FRONTBOX" "$branch"
+    args+=("$branch")
+  else
+    args+=("$arg")
+  fi
+done
+
+# the machine always builds lotko's main
+check_pushed "$LOTKO" main
+[ "$(git -C "$LOTKO" rev-parse --abbrev-ref HEAD)" = main ] ||
+  warn "lotko-homebrew is on $(git -C "$LOTKO" rev-parse --abbrev-ref HEAD) here; the machine builds main."
+
+ssh -o ConnectTimeout=10 "$HOST" "LOTKO_DIR=\$HOME/lotko-homebrew bash -s -- $(printf '%q ' "${args[@]}")" <"$HERE/update.sh"

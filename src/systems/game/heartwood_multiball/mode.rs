@@ -1,7 +1,7 @@
 use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
 use frontbox_pinball::*;
-use frontbox_sound::SoundSystemExt;
+use frontbox_sound::{MusicSystemExt, SoundSystemExt};
 
 use crate::hardware::arc_ramp::ArcSubway;
 use crate::hardware::captive_ball::CaptiveBall;
@@ -227,6 +227,10 @@ impl System for HeartwoodMultiballMode {
     self.eject_id = ctx.eject_balls(1, Launch::Auto);
     ctx.say(Callout::OakHeartwood);
     ctx.request_ball_save_until_released();
+    let multiball = Multiball::Heartwood;
+    if let Some(track) = multiball.music() {
+      ctx.request_music(track, multiball.music_priority());
+    }
   }
 
   fn on_tick(&mut self, _delta: Duration, ctx: &SystemContext) {

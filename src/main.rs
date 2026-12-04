@@ -4,7 +4,7 @@ use frontbox_display::{DisplayDefinition, DisplaySystem, WarningSystem};
 use frontbox_dmd::{PanelType, Pin2Dmd};
 use frontbox_lighting::prelude::*;
 use frontbox_pinball::*;
-use frontbox_sound::SoundSystem;
+use frontbox_sound::{MusicSystem, SoundSystem};
 use std::io::Write;
 
 mod configs;
@@ -120,10 +120,8 @@ async fn main() {
     // core
     app.system(SceneSystem::new());
     app.system(LayeredLightManager::new());
-    let mut sound = SoundSystem::new("Sound Blaster");
-    sound.set_callout_volume(9.0);
-
-    app.system(sound);
+    app.system(SoundSystem::new("Sound Blaster"));
+    app.system(MusicSystem::new());
     app.system(credits());
     app.system(
       CoinDoorSystem::new(coin_door::OPEN_SWITCH.name).menu_buttons(MenuButtonSwitches {

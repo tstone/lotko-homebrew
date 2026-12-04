@@ -1,12 +1,11 @@
 use std::collections::HashMap;
-use std::path::PathBuf;
 
 use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
 use frontbox_pinball::{TurnEnding, TurnStarting};
-use frontbox_sound::{SoundSystem, SoundSystemExt};
+use frontbox_sound::{MusicPriority, MusicSystemExt, SoundSystemExt};
 
-use crate::systems::game::{Mode, ModeState, Multiball, Perk, Progression, music_file};
+use crate::systems::game::{Mode, ModeState, Multiball, Perk, Progression};
 use crate::systems::{Callout, SayExt, sounds};
 use crate::{configs, metrics};
 
@@ -16,11 +15,12 @@ const OFFERED_PULSE: Duration = Duration::from_millis(900);
 /// What Hydro's perk adds to each mode timer
 const LONGER_TIMERS: Duration = Duration::from_secs(5);
 
-/// The Sentinels' track, over everything while they're out
-const SENTINELS_MUSIC: &str = "65daysofstatic-blackspots.mp3";
+/// The turn's track, under any a mode, a multiball or the Sentinels ask for
+const DEFAULT_MUSIC: &str = "music/colyn-rushing.mp3";
 
 /// What's running for the current player: a mode and a multiball, in a slot each, and how far they've got up the
-/// route. Owns the music, the city map and the rules for what can run together.
+/// route. Owns the city map and the rules for what can run together, and plays the turn's music. A mode, multiball or
+/// the Sentinels ask for their own over it (`MusicSystem`).
 ///
 /// A mode that loses its slot isn't over. Its system goes inactive and keeps its progress, and resuming it makes it
 /// active again. See [`ModeRun`](crate::systems::game::ModeRun).
@@ -39,10 +39,6 @@ pub struct ModeManager {
   /// A district given back by the Sentinels that hasn't resumed yet, so it resumes in play rather than in the scoop
   returning: Option<Mode>,
   progression: Progression,
-  current_music: Option<PathBuf>,
-  /// Music only plays during a turn. Modes changing outside of one (e.g. a slot clearing as the turn ends) update
-  /// state without starting music.
-  turn_active: bool,
   /// The rows of the mode select menu while it's open
   menu_rows: Vec<Mode>,
   highlighted: Option<Mode>,
@@ -62,8 +58,6 @@ impl ModeManager {
       suspended: None,
       returning: None,
       progression: Progression::new(),
-      current_music: None,
-      turn_active: false,
       menu_rows: Vec::new(),
       highlighted: None,
       scoop_lit: false,
@@ -341,7 +335,6 @@ impl ModeManager {
   }
 
   fn slots_changed(&mut self, ctx: &SystemContext) {
-    self.crossfade_music(ctx);
     ctx.emit(ModeSlotsChanged);
   }
 
@@ -353,34 +346,6 @@ impl ModeManager {
     } else {
       Callout::ContinuingCityMaintenance
     });
-  }
-
-  fn stop_music(&mut self, ctx: &SystemContext) {
-    ctx
-      .systems
-      .expect::<SoundSystem>()
-      .stop_music(Duration::from_millis(500));
-    self.current_music = None;
-  }
-
-  fn crossfade_music(&mut self, ctx: &SystemContext) {
-    if !self.turn_active {
-      return;
-    }
-
-    let path = if self.sentinels {
-      music_file(SENTINELS_MUSIC)
-    } else {
-      music_for(self.mode, self.multiball)
-    };
-    if self.current_music.as_ref() != Some(&path) {
-      log::info!("ModeManager: playing {}", path.display());
-      self.current_music = Some(path.clone());
-      ctx
-        .systems
-        .expect::<SoundSystem>()
-        .play_music(&path, Duration::from_millis(750));
-    }
   }
 
   /// Every district's insert: off, a pulse, solid in its color, or green once it's completed. An available district only
@@ -454,13 +419,13 @@ impl System for ModeManager {
   fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
     if event.is::<RoutineStarted<TurnStarting>>() {
       log::info!("ModeManager: turn starting (playing music)");
-      self.turn_active = true;
-      self.crossfade_music(ctx);
+      // under whatever a mode, a multiball or the Sentinels ask for
+      ctx.request_music(DEFAULT_MUSIC, MusicPriority::BASE);
       self.render_map(ctx);
       self.announce_ball(ctx);
     } else if event.is::<RoutineStarted<TurnEnding>>() {
-      self.turn_active = false;
-      self.stop_music(ctx);
+      // a mode's own music goes quiet with it, as it goes inactive
+      ctx.release_music();
       // the Sentinels end with the ball, and a district they suspended is left to resume from the menu
       self.sentinels = false;
       self.suspended = None;
@@ -477,10 +442,6 @@ impl System for ModeManager {
   fn on_reactivate(&mut self, ctx: &SystemContext) {
     self.render_map(ctx);
   }
-
-  fn on_despawn(&mut self, ctx: &SystemContext) {
-    self.stop_music(ctx);
-  }
 }
 
 /// Why a map insert is pulsing
@@ -490,20 +451,6 @@ enum MapPulse {
   Offered,
   /// The mode is running
   Running,
-}
-
-/// The track to play: a mini-wizard's, the multiball's, the district's, and the default for anything without one.
-/// A multiball whose track doesn't play over modes leaves the district's playing.
-fn music_for(mode: Option<Mode>, multiball: Option<Multiball>) -> PathBuf {
-  let mini_wizard = mode.filter(Mode::is_mini_wizard);
-  let track = match (mini_wizard, multiball, mode) {
-    (Some(mini_wizard), _, _) => mini_wizard.music(),
-    (_, Some(multiball), None) => multiball.music(),
-    (_, Some(multiball), Some(_)) if multiball.music_plays_over_modes() => multiball.music(),
-    (_, _, Some(mode)) => mode.music(),
-    _ => None,
-  };
-  track.unwrap_or_else(|| music_file("colyn-rushing.mp3"))
 }
 
 #[derive(serde::Serialize, Event)]
@@ -535,32 +482,15 @@ mod tests {
   use super::*;
 
   #[test]
-  fn heartwood_keeps_the_district_music_playing() {
-    assert_eq!(
-      music_for(Some(Mode::HydroCore), Some(Multiball::Heartwood)),
-      Mode::HydroCore.music().unwrap()
-    );
-    assert_eq!(
-      music_for(None, Some(Multiball::Heartwood)),
-      Multiball::Heartwood.music().unwrap()
-    );
+  fn heartwood_keeps_the_district_music_playing_over_the_default() {
+    let heartwood = Multiball::Heartwood.music_priority();
+    assert!(heartwood < Mode::HydroCore.music_priority());
+    assert!(heartwood > MusicPriority::BASE);
   }
 
   #[test]
   fn a_mini_wizard_keeps_its_slot_in_the_music_over_a_multiball() {
-    assert_eq!(
-      music_for(Some(Mode::CalderaGenerator), Some(Multiball::Heartwood)),
-      Mode::CalderaGenerator.music().unwrap()
-    );
-  }
-
-  #[test]
-  fn a_district_plays_its_own_track_and_nothing_plays_the_default() {
-    assert_eq!(
-      music_for(Some(Mode::HydroCore), None),
-      Mode::HydroCore.music().unwrap()
-    );
-    assert_eq!(music_for(None, None), music_file("colyn-rushing.mp3"));
+    assert!(Mode::CalderaGenerator.music_priority() > Multiball::Heartwood.music_priority());
   }
 
   #[test]

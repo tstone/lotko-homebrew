@@ -5,6 +5,8 @@
 /metrics.redb
 # high scores and other leaderboards, saved as players earn them
 /leaderboards.toml
+# music tracks, kept out of git: a folder of copies, or on the machine a link to /userdata/home/armsom/music
+/src/assets/music
 # Ableton live file
 *.asd
 # Ableton raw recordings (held open by Live while the set is loaded)

@@ -44,7 +44,8 @@ pub static MENU: LazyLock<MenuSection> = LazyLock::new(|| {
       configs::TILT_WARNINGS.display(),
       configs::TILT_WARNINGS_PER_TURN.display(),
       configs::INITIALS_ENTRY_TIMEOUT.display(),
-    ]));
+    ]))
+    .section(MenuSection::new("Sound").configs(configs::volumes()));
   let utilities = MenuSection::new("Utilities")
     .action("Switch Test", |ctx| {
       ctx

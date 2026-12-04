@@ -1,7 +1,7 @@
 use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
 use frontbox_pinball::{ScoreExt, TurnPhase};
-use frontbox_sound::SoundSystemExt;
+use frontbox_sound::{MusicPriority, MusicSystemExt, SoundSystemExt};
 
 use crate::hardware::drop_bank::{self, DropBankCleared, DropBankSystem, DropBankTargetHit};
 use crate::hardware::lift_ramp::LiftRampSystem;
@@ -12,6 +12,9 @@ use crate::systems::{Callout, SayExt, sounds};
 
 /// The Steward, watching from the DMD's flavor panel while its drones are out
 const STEWARD_ART: &str = "dmd/flavor/steward.scene";
+
+/// The Sentinels' track, over everything while they're out
+const SENTINELS_MUSIC: &str = "music/65daysofstatic-blackspots.mp3";
 
 /// The city's drones are the drop targets (DESIGN.md, Sentinels). Surveillance dispatches them
 /// ([`SentinelsDispatched`]) when the cameras go a minute without one being blinded, and they take over above
@@ -147,12 +150,14 @@ impl SentinelsSystem {
     self.render(ctx);
   }
 
-  /// Lifts the ramp to feed the upper flipper, and starts the bolt and flashers
+  /// Lifts the ramp to feed the upper flipper, and starts the bolt, the flashers and the Sentinels' music
   fn start_takeover(&mut self, ctx: &SystemContext) {
     ctx
       .systems
       .expect::<LiftRampSystem>()
       .request_up(ctx.id(), ctx.into());
+    // over everything, though the district they suspend has gone quiet anyway
+    ctx.request_music(SENTINELS_MUSIC, MusicPriority::WIZARD);
     self.bolt_scene.start(ctx);
     self.flashers_scene.start(ctx);
     show_flavor_art(STEWARD_ART, vec![], ctx);
@@ -164,6 +169,7 @@ impl SentinelsSystem {
       .systems
       .expect::<LiftRampSystem>()
       .release(ctx.id(), ctx.into());
+    ctx.release_music();
     self.bolt_scene.stop(ctx);
     self.flashers_scene.stop(ctx);
     clear_flavor_art(ctx);

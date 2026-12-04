@@ -1,7 +1,7 @@
 use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
 use frontbox_pinball::{BallSaveExt, ScoopEjected, ScoopSystem, ScoreExt};
-use frontbox_sound::{CalloutCompleted, SoundSystemExt};
+use frontbox_sound::{CalloutCompleted, MusicSystemExt, SoundSystemExt};
 
 use crate::hardware::lower_scoop::Lower;
 use crate::systems::game::{Mode, ModeManager, points};
@@ -51,6 +51,10 @@ impl ModeRun {
   /// The start phase: the ball waits in the scoop through the intro and the Steward's announcement. A district the
   /// Sentinels give back skips it, picking up in play where it left off.
   pub fn begin(&mut self, ctx: &SystemContext) {
+    // held by the mode's system, so it goes quiet while the mode's inactive and is dropped once it's completed
+    if let Some(track) = self.mode.music() {
+      ctx.request_music(track, self.mode.music_priority());
+    }
     if ctx
       .systems
       .expect::<ModeManager>()

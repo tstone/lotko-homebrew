@@ -18,7 +18,7 @@ hardware_defs! {
     .tag(Cabinet)
     .location(Vec3::new(4.0, 6.5, 0.0).relative_to(&planes::CABINET_RIGHT));
 
-  pub TILT_BOB_SWITCH: SwitchDefinition = SwitchDefinition::new("tilt");
+  pub TILT_BOB_SWITCH: SwitchDefinition = SwitchDefinition::new("tilt").infrequently_hit();
 }
 
 /// How close together both flipper buttons must be pressed to count as a double flip
@@ -78,20 +78,25 @@ pub mod coin_door {
     /// The switch that detects if the door is opened or closed
     pub OPEN_SWITCH: SwitchDefinition = SwitchDefinition::new("coin_door_open")
       .initially_closed()
+      .infrequently_hit()
       .tag(Cabinet)
       .location(Vec3::new(5.419, 11.767, 0.0).relative_to(&planes::CABINET_FRONT));
 
     // The menu buttons, in a row across the door: back, down, up, select
     pub MENU_GREEN_SWITCH: SwitchDefinition = SwitchDefinition::new("menu_green")
+      .infrequently_hit()
       .tag(Cabinet)
       .location(Vec3::new(8.0, 10.0, 0.0).relative_to(&planes::CABINET_FRONT));
     pub MENU_RED_L_SWITCH: SwitchDefinition = SwitchDefinition::new("menu_red_l")
+      .infrequently_hit()
       .tag(Cabinet)
       .location(Vec3::new(10.0, 10.0, 0.0).relative_to(&planes::CABINET_FRONT));
     pub MENU_RED_R_SWITCH: SwitchDefinition = SwitchDefinition::new("menu_red_r")
+      .infrequently_hit()
       .tag(Cabinet)
       .location(Vec3::new(12.0, 10.0, 0.0).relative_to(&planes::CABINET_FRONT));
     pub MENU_BLACK_SWITCH: SwitchDefinition = SwitchDefinition::new("menu_black")
+      .infrequently_hit()
       .tag(Cabinet)
       .location(Vec3::new(14.0, 10.0, 0.0).relative_to(&planes::CABINET_FRONT));
   }

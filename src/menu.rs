@@ -2,7 +2,7 @@ use std::sync::LazyLock;
 
 use crate::hardware::*;
 use frontbox_core::prelude::*;
-use frontbox_pinball::{SwitchTestSystem, configs};
+use frontbox_pinball::{MetricsReportSystem, SwitchTestSystem, configs};
 
 pub static MENU: LazyLock<MenuSection> = LazyLock::new(|| {
   let menu = MenuSection::root()
@@ -45,23 +45,29 @@ pub static MENU: LazyLock<MenuSection> = LazyLock::new(|| {
       configs::TILT_WARNINGS_PER_TURN.display(),
       configs::INITIALS_ENTRY_TIMEOUT.display(),
     ]));
+  let utilities = MenuSection::new("Utilities")
+    .action("Switch Test", |ctx| {
+      ctx
+        .systems
+        .with::<SwitchTestSystem, _>(|test| test.start(ctx.into()));
+    })
+    .configs(vec![configs::DEAD_SWITCH_GAMES.display()]);
   // for testing, so only where it does anything
-  let menu = if cfg!(debug_assertions) {
-    menu
-      .section(MenuSection::new("Modes").configs(vec![crate::configs::ALL_MODES_OPEN.display()]))
-      .section(MenuSection::new("Scenes").configs(vec![frontbox_console::EDITOR_PREVIEW.display()]))
+  let utilities = if cfg!(debug_assertions) {
+    utilities.configs(vec![
+      crate::configs::ALL_MODES_OPEN.display(),
+      frontbox_console::EDITOR_PREVIEW.display(),
+    ])
   } else {
-    menu
+    utilities
   };
   menu
-    .section(
-      MenuSection::new("Tests").action("Switch Test", |ctx| {
-        ctx
-          .systems
-          .with::<SwitchTestSystem, _>(|test| test.start(ctx.into()));
-      }),
-    )
-    .section(MenuSection::new("Stats"))
+    .section(utilities)
+    .action("Metrics", |ctx| {
+      ctx
+        .systems
+        .with::<MetricsReportSystem, _>(|report| report.start(ctx.into()));
+    })
     .about()
     .terminate()
     .shutdown()

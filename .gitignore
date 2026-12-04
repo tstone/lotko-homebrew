@@ -2,6 +2,7 @@
 # operator config saved from the menu/console
 /operator_config.toml
 /metrics.db/
+/metrics.redb
 # high scores and other leaderboards, saved as players earn them
 /leaderboards.toml
 # Ableton live file

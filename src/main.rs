@@ -94,9 +94,9 @@ async fn main() {
       "/userdata/home/armsom/operator_config.toml".into()
     }),
     metrics_path: Some(if virtual_mode {
-      concat!(env!("CARGO_MANIFEST_DIR"), "/metrics.db").into()
+      concat!(env!("CARGO_MANIFEST_DIR"), "/metrics.redb").into()
     } else {
-      "/userdata/home/armsom/metrics.db".into()
+      "/userdata/home/armsom/metrics.redb".into()
     }),
     // checked into git, so read from the checkout that was built, on the machine too
     content_path: Some(concat!(env!("CARGO_MANIFEST_DIR"), "/src/assets").into()),
@@ -163,6 +163,8 @@ async fn main() {
     app.system(DmdOperatorMenuScreenSystem::new());
     app.system(SwitchTestSystem::new());
     app.system(SwitchTestScreenSystem::new());
+    app.system(MetricsReportSystem::new());
+    app.system(DmdMetricsReportScreenSystem::new());
     app.system(
       AttractSystem::new(vec![
         AttractScreen::Scene("attract/intro.scene"),
@@ -290,7 +292,7 @@ async fn main() {
         .menu_switches(
           LEFT_FLIPPER_SWITCH1.q(),
           RIGHT_FLIPPER_SWITCH1.q(),
-          start_button::SWITCH.q(),
+          start_button::SWITCH.q().or(action_button::SWITCH.q()),
         ),
     );
     if let Some(editor_preview) = editor_preview {

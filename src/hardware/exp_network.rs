@@ -4,7 +4,7 @@ use crate::hardware::*;
 
 pub fn exp_network() -> ExpNetwork {
   ExpNetwork::new(vec![
-    ExpBoard::neuron()
+    ExpBoard::neuron("FP-CPU-2000-6")
       .wire_led_port(1, LedPort::ws2812().leds(vec![&backbox::LEFT_SPEAKER_LEDS]))
       .wire_led_port(
         2,

@@ -2,7 +2,7 @@ use std::sync::LazyLock;
 
 use crate::hardware::*;
 use frontbox_core::prelude::*;
-use frontbox_pinball::configs;
+use frontbox_pinball::{SwitchTestSystem, configs};
 
 pub static MENU: LazyLock<MenuSection> = LazyLock::new(|| {
   let menu = MenuSection::root()
@@ -54,6 +54,13 @@ pub static MENU: LazyLock<MenuSection> = LazyLock::new(|| {
     menu
   };
   menu
+    .section(
+      MenuSection::new("Tests").action("Switch Test", |ctx| {
+        ctx
+          .systems
+          .with::<SwitchTestSystem, _>(|test| test.start(ctx.into()));
+      }),
+    )
     .section(MenuSection::new("Stats"))
     .about()
     .terminate()

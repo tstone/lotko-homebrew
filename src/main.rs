@@ -1,6 +1,5 @@
 use frontbox_console::WebTracer;
 use frontbox_core::prelude::*;
-use frontbox_display::menu::{DmdMenuSystem, MenuSwitches, OperatorMenuSystem};
 use frontbox_display::{DisplayDefinition, DisplaySystem, WarningSystem};
 use frontbox_dmd::{PanelType, Pin2Dmd};
 use frontbox_lighting::prelude::*;
@@ -126,7 +125,14 @@ async fn main() {
 
     app.system(sound);
     app.system(credits());
-    app.system(CoinDoorSystem::new(coin_door::OPEN_SWITCH.name));
+    app.system(
+      CoinDoorSystem::new(coin_door::OPEN_SWITCH.name).menu_buttons(MenuButtonSwitches {
+        back: coin_door::MENU_GREEN_SWITCH.name,
+        select: coin_door::MENU_BLACK_SWITCH.name,
+        inc: coin_door::MENU_RED_R_SWITCH.name,
+        dec: coin_door::MENU_RED_L_SWITCH.name,
+      }),
+    );
     app.system(SoundLoaderSystem::new());
     app.system(Multi::new(
       "switch combos",
@@ -153,17 +159,10 @@ async fn main() {
     // for writing scenes, so not in a build that's played
     let editor_preview = cfg!(debug_assertions).then(|| console.editor_preview());
     app.tracer(console);
-    app.system(OperatorMenuSystem::new(
-      MenuSwitches {
-        back_btn: coin_door::MENU_GREEN_SWITCH.name,
-        select_btn: coin_door::MENU_BLACK_SWITCH.name,
-        inc_btn: coin_door::MENU_RED_R_SWITCH.name,
-        dec_btn: coin_door::MENU_RED_L_SWITCH.name,
-        coin_door: coin_door::OPEN_SWITCH.name,
-      },
-      &MENU,
-    ));
-    app.system(DmdMenuSystem::new());
+    app.system(OperatorMenuSystem::new(&MENU));
+    app.system(DmdOperatorMenuScreenSystem::new());
+    app.system(SwitchTestSystem::new());
+    app.system(SwitchTestScreenSystem::new());
     app.system(
       AttractSystem::new(vec![
         AttractScreen::Scene("attract/intro.scene"),
@@ -183,15 +182,15 @@ async fn main() {
       .flippers(&LEFT_FLIPPER_SWITCH1, &RIGHT_FLIPPER_SWITCH1)
       .z(BASE_DMD_LAYER),
     );
-    app.system(PointsSystem::new().z(BASE_DMD_LAYER));
+    app.system(PointsScreenSystem::new().z(BASE_DMD_LAYER));
     app.system(DmdFlavorPanel::new());
     app.system(StatusPagesSystem::new(
       &LEFT_FLIPPER_SWITCH1,
       &RIGHT_FLIPPER_SWITCH1,
     ));
     app.system(WarningSystem::new());
-    app.system(InitialsEntrySystem::new().z(INITIALS_ENTRY_DMD_LAYER));
-    app.system(ActivityMenuSystem::new().z(INITIALS_ENTRY_DMD_LAYER));
+    app.system(InitialsEntryScreenSystem::new().z(INITIALS_ENTRY_DMD_LAYER));
+    app.system(ProgramMenuScreenSystem::new().z(INITIALS_ENTRY_DMD_LAYER));
 
     // hardware ops
     app.system(drop_bank::DropBankSystem::new());

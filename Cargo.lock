@@ -1077,6 +1077,7 @@ dependencies = [
  "frontbox-core",
  "frontbox-gfx",
  "frontbox-scene",
+ "frontbox-sound",
  "image",
  "log",
  "serde",
@@ -1114,6 +1115,7 @@ name = "frontbox-lighting"
 version = "0.1.0"
 dependencies = [
  "dyn-clone",
+ "fast-protocol",
  "frontbox-core",
  "frontbox-gfx",
  "frontbox-scene",
@@ -1174,6 +1176,7 @@ dependencies = [
  "cpal",
  "dyn-clone",
  "frontbox-core",
+ "frontbox-gfx",
  "frontbox-scene",
  "kira",
  "log",

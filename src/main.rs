@@ -192,6 +192,28 @@ async fn main() {
     app.system(InitialsEntryScreenSystem::new().z(INITIALS_ENTRY_DMD_LAYER));
     app.system(ProgramMenuScreenSystem::new().z(INITIALS_ENTRY_DMD_LAYER));
 
+    // before the scoops, which report a ball left in them at boot to it
+    app.system(
+      StandardBallManager::builder(
+        [
+          trough::SWITCH1.name,
+          trough::SWITCH2.name,
+          trough::SWITCH3.name,
+          trough::SWITCH4.name,
+          trough::SWITCH5.name,
+          // trough::SWITCH6.name, -- off by one ala opto
+        ],
+        trough::COIL.name,
+      )
+      .plunge_lane(plunge_lane::SWITCH.name)
+      .re_enter_timeout(Duration::from_millis(1200))
+      .ball_present_scene(scene!("plunge_lane.scene"))
+      .autoplunger(plunge_lane::COIL.name)
+      .launch_button(action_button::SWITCH.q())
+      .launch_ready_scene(scene!("launch_ready.scene"))
+      .build(),
+    );
+
     // hardware ops
     app.system(drop_bank::DropBankSystem::new());
     app.system(lower_scoop::system());
@@ -214,27 +236,6 @@ async fn main() {
     app.system(right_pass_lane::RightPassLaneSystem::new());
     app.system(slingshots::SlingshotSystem::new());
 
-    app.system(
-      StandardBallManager::builder(
-        [
-          trough::SWITCH1.name,
-          trough::SWITCH2.name,
-          trough::SWITCH3.name,
-          trough::SWITCH4.name,
-          trough::SWITCH5.name,
-          // trough::SWITCH6.name, -- off by one ala opto
-        ],
-        trough::COIL.name,
-      )
-      .plunge_lane(plunge_lane::SWITCH.name)
-      .re_enter_timeout(Duration::from_millis(1200))
-      .ball_present_scene(scene!("plunge_lane.scene"))
-      .autoplunger(plunge_lane::COIL.name)
-      .launch_button(action_button::SWITCH.q())
-      .launch_ready_scene(scene!("launch_ready.scene"))
-      .build(),
-    );
-
     // game
     app.system(PlayfieldDrivers::new(DriverQ::tag::<
       frontbox_pinball::tags::Playfield,
@@ -242,6 +243,8 @@ async fn main() {
     app.routine::<TurnEnding>(routine![EndOfBallSystem, BonusSystem, TurnEndScoreSystem]);
     app.routine::<BallDraining>(routine![BallSaveSystem, OutlaneSaveSystem]);
     app.routine::<GameEnding>(routine![EndOfBallSystem, LeaderboardsSystem]);
+    // the coin door's interlock cuts the high voltage while it's open
+    app.routine::<frontbox_core::provided::VoltageDropping>(routine![CoinDoorSystem]);
 
     // ball search
     app.system(

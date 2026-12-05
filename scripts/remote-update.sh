@@ -2,6 +2,7 @@
 # Runs update.sh on the machine from this computer. It sends the copy here, so a change to it works before it's pushed.
 #
 #   scripts/remote-update.sh --this-branch     test the branch frontbox-rs is on here
+#   scripts/remote-update.sh --bring-changes   copy changes made on the machine (as the console's editors make) here
 #   scripts/remote-update.sh [update.sh's arguments]
 #
 # The machine fetches from GitHub, so it warns when what's here isn't pushed. Set PINBALL_HOST for a machine other than
@@ -36,12 +37,44 @@ check_pushed() {
   fi
 }
 
+# Copies the changes made by hand to each repo on the machine, such as a scene saved from the console there, into the
+# repo here as changes to look over and commit. The machine keeps them until an update throws them away (--discard).
+# Lotko's Cargo.lock is left out, as it changes with whichever frontbox is built against.
+bring_changes() {
+  local name dir patch
+  for name in lotko-homebrew frontbox-rs; do
+    dir=$LOTKO
+    [ "$name" = frontbox-rs ] && dir=$FRONTBOX
+    # a file rather than a variable, as $(…) drops the patch's last newline
+    patch=$(mktemp)
+    ssh -o ConnectTimeout=10 "$HOST" "git -C \$HOME/$name diff --binary HEAD -- . ':(exclude)Cargo.lock'" >"$patch"
+    if [ ! -s "$patch" ]; then
+      echo "  $name: nothing changed on the machine"
+    elif git -C "$dir" apply --whitespace=nowarn "$patch" 2>/dev/null; then
+      echo "  $name: brought here:"
+      git -C "$dir" apply --stat "$patch" | sed 's/^/  /'
+    elif git -C "$dir" apply --3way --whitespace=nowarn "$patch"; then
+      # it only gets here where the files have changed here too, which --3way merges and stages
+      warn "  $name: brought here, merged with changes here (staged). Look for conflict markers before committing."
+    else
+      rm -f "$patch"
+      echo "  $name: the machine's changes couldn't be brought over the ones here." >&2
+      exit 1
+    fi
+    rm -f "$patch"
+  done
+  echo "The machine still has them. Once they're committed here, update with --discard."
+}
+
 # All in a function that runs on the last line, so bash has read the whole file first: bash reads a script as it goes,
 # and this one waits on a build for a long while, in which time the file can change under it.
 main() {
   local args=() arg branch
   for arg in "$@"; do
-    if [ "$arg" = --this-branch ]; then
+    if [ "$arg" = --bring-changes ]; then
+      bring_changes
+      return
+    elif [ "$arg" = --this-branch ]; then
       branch=$(git -C "$FRONTBOX" rev-parse --abbrev-ref HEAD)
       check_pushed "$FRONTBOX" "$branch"
       args+=("$branch")

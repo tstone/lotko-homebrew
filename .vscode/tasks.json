@@ -14,6 +14,24 @@
             "presentation": { "panel": "dedicated", "clear": true }
         },
         {
+            "label": "pinball1: test this branch, discarding the machine's changes",
+            "detail": "As \"test this branch\", throwing away anything changed by hand on the machine first, such as a scene saved from the console there",
+            "type": "process",
+            "command": "C:/Program Files/Git/bin/bash.exe",
+            "args": ["${workspaceFolder}/scripts/remote-update.sh", "--this-branch", "--run", "--discard"],
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "pinball1: bring the machine's changes here",
+            "detail": "Copy what's been changed by hand on the machine, such as a scene saved from the console there, into the repos here to commit. The machine keeps them.",
+            "type": "process",
+            "command": "C:/Program Files/Git/bin/bash.exe",
+            "args": ["${workspaceFolder}/scripts/remote-update.sh", "--bring-changes"],
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
             "label": "pinball1: release this branch",
             "detail": "Switch the machine's frontbox to the branch checked out here, stop the game, make a release build, and start the game's service",
             "type": "process",

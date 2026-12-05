@@ -24,7 +24,7 @@
         },
         {
             "label": "pinball1: bring the machine's changes here",
-            "detail": "Copy what's been changed by hand on the machine, such as a scene saved from the console there, into the repos here to commit. The machine keeps them.",
+            "detail": "Move what's been changed by hand on the machine, such as a scene saved from the console there, into the repos here to commit, and take it off the machine so it can update",
             "type": "process",
             "command": "C:/Program Files/Git/bin/bash.exe",
             "args": ["${workspaceFolder}/scripts/remote-update.sh", "--bring-changes"],

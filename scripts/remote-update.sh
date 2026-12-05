@@ -2,7 +2,7 @@
 # Runs update.sh on the machine from this computer. It sends the copy here, so a change to it works before it's pushed.
 #
 #   scripts/remote-update.sh --this-branch     test the branch frontbox-rs is on here
-#   scripts/remote-update.sh --bring-changes   copy changes made on the machine (as the console's editors make) here
+#   scripts/remote-update.sh --bring-changes   move changes made on the machine (as the console's editors make) here
 #   scripts/remote-update.sh [update.sh's arguments]
 #
 # The machine fetches from GitHub, so it warns when what's here isn't pushed. Set PINBALL_HOST for a machine other than
@@ -37,17 +37,20 @@ check_pushed() {
   fi
 }
 
-# Copies the changes made by hand to each repo on the machine, such as a scene saved from the console there, into the
-# repo here as changes to look over and commit. The machine keeps them until an update throws them away (--discard).
-# Lotko's Cargo.lock is left out, as it changes with whichever frontbox is built against.
+# Moves the changes made by hand to each repo on the machine, such as a scene saved from the console there, into the
+# repo here as changes to look over and commit. Each repo's are only taken off the machine once they're here, so ones
+# that can't be brought over stay where they were. Lotko's Cargo.lock is left as it is, as it changes with whichever
+# frontbox is built against.
 bring_changes() {
   local name dir patch
+  # what's brought over, and then taken off the machine: what's tracked, other than lotko's Cargo.lock
+  local changed=". ':(exclude)Cargo.lock'"
   for name in lotko-homebrew frontbox-rs; do
     dir=$LOTKO
     [ "$name" = frontbox-rs ] && dir=$FRONTBOX
     # a file rather than a variable, as $(…) drops the patch's last newline
     patch=$(mktemp)
-    ssh -o ConnectTimeout=10 "$HOST" "git -C \$HOME/$name diff --binary HEAD -- . ':(exclude)Cargo.lock'" >"$patch"
+    ssh -o ConnectTimeout=10 "$HOST" "git -C \$HOME/$name diff --binary HEAD -- $changed" >"$patch"
     if [ ! -s "$patch" ]; then
       echo "  $name: nothing changed on the machine"
     elif git -C "$dir" apply --whitespace=nowarn "$patch" 2>/dev/null; then
@@ -58,12 +61,16 @@ bring_changes() {
       warn "  $name: brought here, merged with changes here (staged). Look for conflict markers before committing."
     else
       rm -f "$patch"
-      echo "  $name: the machine's changes couldn't be brought over the ones here." >&2
+      echo "  $name: the machine's changes couldn't be brought over the ones here, so they're left on the machine." >&2
       exit 1
+    fi
+    if [ -s "$patch" ]; then
+      # the files it changed go back to what's committed there, now they're here
+      ssh -o ConnectTimeout=10 "$HOST" "git -C \$HOME/$name checkout HEAD -- $changed"
+      echo "  $name: taken off the machine"
     fi
     rm -f "$patch"
   done
-  echo "The machine still has them. Once they're committed here, update with --discard."
 }
 
 # All in a function that runs on the last line, so bash has read the whole file first: bash reads a script as it goes,

@@ -56,12 +56,15 @@ describe() {
   if [ "$(git -C "$dir" rev-parse --abbrev-ref HEAD)" = "$branch" ] &&
     git -C "$dir" rev-parse --verify --quiet "origin/$branch" >/dev/null; then
     behind=$(git -C "$dir" rev-list --count "HEAD..origin/$branch")
-    [ "$behind" -gt 0 ] && printf '  %-15s %d new on origin/%s\n' "" "$behind" "$branch"
+    if [ "$behind" -gt 0 ]; then
+      printf '  %-15s %d new on origin/%s\n' "" "$behind" "$branch"
+    fi
   fi
   local changed
   changed=$(local_changes "$dir")
-  [ -n "$changed" ] && printf '  %-15s changed on the machine:\n%s\n' "" "$(sed 's/^/                    /' <<<"$changed")"
-  return 0
+  if [ -n "$changed" ]; then
+    printf '  %-15s changed on the machine:\n%s\n' "" "$(sed 's/^/                    /' <<<"$changed")"
+  fi
 }
 
 # Resets the repo in `dir` to `branch` on GitHub, switching to it first if needed. Prints the commits it picked up.
@@ -105,7 +108,9 @@ update_repo() {
     git -C "$dir" log --format='    %h %s' --max-count=15 "$before..$after"
     local count
     count=$(git -C "$dir" rev-list --count "$before..$after")
-    [ "$count" -gt 15 ] && echo "    …and $((count - 15)) more"
+    if [ "$count" -gt 15 ]; then
+      echo "    …and $((count - 15)) more"
+    fi
   else
     # another branch, or this one rewritten
     echo "  $name now on $branch:"
@@ -123,7 +128,9 @@ run_game() {
   # as the service has them, for the sound
   export RUST_LOG=${RUST_LOG:-info}
   export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
-  [ -S /tmp/pulse-socket ] && export PULSE_SERVER=unix:/tmp/pulse-socket
+  if [ -S /tmp/pulse-socket ]; then
+    export PULSE_SERVER=unix:/tmp/pulse-socket
+  fi
   # With job control, the game is in a process group of its own, which a hangup or Ctrl+C at the terminal doesn't
   # reach. Without it, bash would also start it with Ctrl+C ignored.
   set -m
@@ -159,7 +166,9 @@ main() {
         ;;
       -*) fail "Unknown option $1. See --help." ;;
       *)
-        [ -n "$branch" ] && fail "Only one frontbox branch, please (got '$branch' and '$1')."
+        if [ -n "$branch" ]; then
+          fail "Only one frontbox branch, please (got '$branch' and '$1')."
+        fi
         branch=$1
         ;;
     esac
@@ -173,7 +182,9 @@ main() {
   bold "Fetching"
   git -C "$LOTKO_DIR" fetch --quiet --prune origin
   git -C "$FRONTBOX_DIR" fetch --quiet --prune origin
-  [ -z "$branch" ] && branch=$(git -C "$FRONTBOX_DIR" rev-parse --abbrev-ref HEAD)
+  if [ -z "$branch" ]; then
+    branch=$(git -C "$FRONTBOX_DIR" rev-parse --abbrev-ref HEAD)
+  fi
 
   if [ "$status" = 1 ]; then
     bold "On the machine"
@@ -214,11 +225,15 @@ main() {
   bold "Building"
   # not on the PATH of a shell started by ssh
   # shellcheck disable=SC1091
-  [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+  if [ -f "$HOME/.cargo/env" ]; then
+    . "$HOME/.cargo/env"
+  fi
   local started=$SECONDS
   # a debug build to run here, as `cargo run` makes, and a release one for the service
   local profile=(--release)
-  [ "$run" = 1 ] && profile=()
+  if [ "$run" = 1 ]; then
+    profile=()
+  fi
   if ! (cd "$LOTKO_DIR" && cargo build "${profile[@]}"); then
     if [ "$stop" = 1 ]; then
       fail "The build failed. The game is stopped; start the old one with: sudo systemctl start $SERVICE"

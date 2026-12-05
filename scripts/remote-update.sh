@@ -28,10 +28,12 @@ check_pushed() {
   fi
   local ahead
   ahead=$(git -C "$dir" rev-list --count "$upstream..HEAD")
-  [ "$ahead" -gt 0 ] && warn "$name: $ahead commit(s) on $branch here aren't pushed, so the machine won't have them."
-  [ -n "$(git -C "$dir" status --porcelain --untracked-files=no)" ] &&
+  if [ "$ahead" -gt 0 ]; then
+    warn "$name: $ahead commit(s) on $branch here aren't pushed, so the machine won't have them."
+  fi
+  if [ -n "$(git -C "$dir" status --porcelain --untracked-files=no)" ]; then
     warn "$name: uncommitted changes here won't be on the machine."
-  return 0
+  fi
 }
 
 # All in a function that runs on the last line, so bash has read the whole file first: bash reads a script as it goes,

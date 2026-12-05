@@ -1,4 +1,49 @@
 Scene(
   version: 2,
-  layers: [],
+  timing: (
+    duration: 0.46875,
+    cycle: Forever,
+    tempo: 128.0,
+  ),
+  layers: [
+    Lights(
+      lights: Every,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Full",
+        fill: (
+          base: Gradient(
+            stops: [
+              (
+                at: Fixed(0.1),
+                color: Fixed(227, 60, 135, 255),
+              ),
+              (
+                at: Fixed(1.0),
+                color: Fixed(0, 175, 231, 255),
+              ),
+            ],
+            style: Radial,
+          ),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (
+                  at: 0.0,
+                  value: 1.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.23438,
+                  value: 0.0,
+                  curve: Linear,
+                ),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+      ),
+    ),
+  ],
 )

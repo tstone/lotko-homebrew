@@ -34,20 +34,32 @@ check_pushed() {
   return 0
 }
 
-args=()
-for arg in "$@"; do
-  if [ "$arg" = --this-branch ]; then
-    branch=$(git -C "$FRONTBOX" rev-parse --abbrev-ref HEAD)
-    check_pushed "$FRONTBOX" "$branch"
-    args+=("$branch")
-  else
-    args+=("$arg")
-  fi
-done
+# All in a function that runs on the last line, so bash has read the whole file first: bash reads a script as it goes,
+# and this one waits on a build for a long while, in which time the file can change under it.
+main() {
+  local args=() arg branch
+  for arg in "$@"; do
+    if [ "$arg" = --this-branch ]; then
+      branch=$(git -C "$FRONTBOX" rev-parse --abbrev-ref HEAD)
+      check_pushed "$FRONTBOX" "$branch"
+      args+=("$branch")
+    else
+      args+=("$arg")
+    fi
+  done
 
-# the machine always builds lotko's main
-check_pushed "$LOTKO" main
-[ "$(git -C "$LOTKO" rev-parse --abbrev-ref HEAD)" = main ] ||
-  warn "lotko-homebrew is on $(git -C "$LOTKO" rev-parse --abbrev-ref HEAD) here; the machine builds main."
+  # the machine always builds lotko's main
+  check_pushed "$LOTKO" main
+  [ "$(git -C "$LOTKO" rev-parse --abbrev-ref HEAD)" = main ] ||
+    warn "lotko-homebrew is on $(git -C "$LOTKO" rev-parse --abbrev-ref HEAD) here; the machine builds main."
 
-ssh -o ConnectTimeout=10 "$HOST" "LOTKO_DIR=\$HOME/lotko-homebrew bash -s -- $(printf '%q ' "${args[@]}")" <"$HERE/update.sh"
+  # The script goes as an argument rather than on stdin, so the session can have a terminal (-tt). Closing this one
+  # then hangs that up, which ends a build part way rather than leaving it to finish and start the game.
+  local script
+  script=$(cat "$HERE/update.sh")
+  ssh -tt -o ConnectTimeout=10 "$HOST" \
+    "LOTKO_DIR=\$HOME/lotko-homebrew bash -c $(printf '%q' "$script") update.sh $(printf '%q ' "${args[@]}")"
+}
+
+main "$@"
+exit

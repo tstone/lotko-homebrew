@@ -1,0 +1,89 @@
+{
+    "version": "2.0.0",
+    // The machine, pinball1, with scripts/update.sh (see there for what each option does). They run the copy of the
+    // script here, through Git Bash, so a change to it works before it's pushed. "This branch" is the one the
+    // frontbox-rs beside this repo has checked out.
+    "tasks": [
+        {
+            "label": "pinball1: test this branch",
+            "detail": "Switch the machine's frontbox to the branch checked out here and run the game as `cargo run` would. Ctrl+C or closing this stops it.",
+            "type": "process",
+            "command": "C:/Program Files/Git/bin/bash.exe",
+            "args": ["${workspaceFolder}/scripts/remote-update.sh", "--this-branch", "--run"],
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "pinball1: release this branch",
+            "detail": "Switch the machine's frontbox to the branch checked out here, stop the game, make a release build, and start the game's service",
+            "type": "process",
+            "command": "C:/Program Files/Git/bin/bash.exe",
+            "args": ["${workspaceFolder}/scripts/remote-update.sh", "--this-branch", "--stop", "--start"],
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "pinball1: update",
+            "detail": "Pull the latest on the branches the machine is on, make a release build, and start the game's service",
+            "type": "process",
+            "command": "C:/Program Files/Git/bin/bash.exe",
+            "args": ["${workspaceFolder}/scripts/remote-update.sh", "--start"],
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "pinball1: switch frontbox branch…",
+            "detail": "Switch the machine's frontbox to a branch you name, make a release build, and start the game's service",
+            "type": "process",
+            "command": "C:/Program Files/Git/bin/bash.exe",
+            "args": ["${workspaceFolder}/scripts/remote-update.sh", "${input:frontboxBranch}", "--start"],
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "pinball1: status",
+            "detail": "What the machine has checked out, and what's new on GitHub",
+            "type": "process",
+            "command": "C:/Program Files/Git/bin/bash.exe",
+            "args": ["${workspaceFolder}/scripts/remote-update.sh", "--status"],
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "pinball1: start game",
+            "detail": "Start the game's service on the machine, from its last release build",
+            "type": "process",
+            "command": "ssh",
+            "args": ["pinball1", "sudo systemctl start lotko && echo 'The game is started.'"],
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "pinball1: stop game",
+            "detail": "Stop the game's service on the machine",
+            "type": "process",
+            "command": "ssh",
+            "args": ["pinball1", "sudo systemctl stop lotko && echo 'The game is stopped.'"],
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "pinball1: game log",
+            "detail": "Follow the game service's log on the machine",
+            "type": "process",
+            "command": "ssh",
+            // a terminal there, so closing this ends journalctl too
+            "args": ["-tt", "pinball1", "journalctl", "-u", "lotko", "-f", "-n", "50"],
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated" }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "frontboxBranch",
+            "type": "promptString",
+            "description": "The frontbox-rs branch for the machine to build (main to go back)",
+            "default": "main"
+        }
+    ]
+}

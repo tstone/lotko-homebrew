@@ -7,7 +7,8 @@ pub static PLAYFIELD: LazyLock<ReferencePlane> = LazyLock::new(|| {
     .origin(Vec3::new(0.875, 3.25, 13.5))
     .extent(Vec2::new(20.25, 45.0))
     .rotation(Quat::from_rotation_x(-3.5f32.to_radians()))
-    .image("src/assets/playfield.png")
+    // from the repo rather than the working directory, which is target/release when the machine's service runs it
+    .image(concat!(env!("CARGO_MANIFEST_DIR"), "/src/assets/playfield.png"))
     .build()
 });
 

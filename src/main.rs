@@ -191,6 +191,7 @@ async fn main() {
     app.system(WarningSystem::new());
     app.system(InitialsEntryScreenSystem::new().z(INITIALS_ENTRY_DMD_LAYER));
     app.system(ProgramMenuScreenSystem::new().z(INITIALS_ENTRY_DMD_LAYER));
+    app.system(JukeboxScreenSystem::new().z(INITIALS_ENTRY_DMD_LAYER));
 
     // before the scoops, which report a ball left in them at boot to it
     app.system(
@@ -285,12 +286,26 @@ async fn main() {
     app.system(TiltPresenter::new());
     app.system(
       GameSelectSystem::new(STANDARD_GAME_TYPE)
+        .menu_program(JukeboxSystem::menu_program())
         .menu_opens_when_held(&action_button::SWITCH, Duration::from_millis(1250))
         .menu_opens_when_held(&LEFT_FLIPPER_SWITCH1, Duration::from_millis(2500))
         .menu_switches(
           LEFT_FLIPPER_SWITCH1.q(),
           RIGHT_FLIPPER_SWITCH1.q(),
           start_button::SWITCH.q().or(action_button::SWITCH.q()),
+        ),
+    );
+    app.system(
+      JukeboxSystem::new()
+        .browse_switches(LEFT_FLIPPER_SWITCH1.q(), RIGHT_FLIPPER_SWITCH1.q())
+        .play_switch(start_button::SWITCH.q().or(action_button::SWITCH.q()))
+        // as the menu opens, and more
+        .ends_when_held(&action_button::SWITCH, Duration::from_millis(1250))
+        .ends_when_held(&start_button::SWITCH, Duration::from_millis(1250))
+        .ends_when_held(&LEFT_FLIPPER_SWITCH1, Duration::from_millis(2500))
+        .ends_when_held(
+          vec![&LEFT_FLIPPER_SWITCH1, &RIGHT_FLIPPER_SWITCH1],
+          Duration::from_secs(1),
         ),
     );
     if let Some(editor_preview) = editor_preview {

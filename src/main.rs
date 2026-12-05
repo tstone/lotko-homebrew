@@ -121,7 +121,16 @@ async fn main() {
     app.system(SceneSystem::new());
     app.system(LayeredLightManager::new());
     app.system(SoundSystem::new("Sound Blaster"));
-    app.system(MusicSystem::new());
+    let mut music = MusicSystem::new();
+    // who a track is by, over the quest strip
+    if let Some(scene) = completing_dmd_scene(
+      app.resources(),
+      "dmd/now_playing.scene",
+      NOW_PLAYING_DMD_LAYER,
+    ) {
+      music = music.track_started_scene(scene);
+    }
+    app.system(music);
     app.system(credits());
     app.system(
       CoinDoorSystem::new(coin_door::OPEN_SWITCH.name).menu_buttons(MenuButtonSwitches {

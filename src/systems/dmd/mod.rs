@@ -22,20 +22,23 @@ pub const BASE_DMD_LAYER: i8 = 0;
 /// The DMD layer for the flavor panel at the left of the score, and the quest strip along its bottom
 pub const FLAVOR_DMD_LAYER: i8 = 1;
 
+/// The DMD layer for the track playing, shown over the quest strip when the music changes
+pub const NOW_PLAYING_DMD_LAYER: i8 = 2;
+
 /// The DMD layer for the status pages a held flipper shows, over the whole score screen
-pub const STATUS_PAGES_DMD_LAYER: i8 = 2;
+pub const STATUS_PAGES_DMD_LAYER: i8 = 3;
 
 /// The DMD layer for the end-of-turn screens, above the game score
-pub const TURN_END_DMD_LAYER: i8 = 3;
+pub const TURN_END_DMD_LAYER: i8 = 4;
 
 /// The DMD layer for announcements during a game (tilt, extra ball), above the end-of-turn screens
-pub const ANNOUNCEMENT_DMD_LAYER: i8 = 4;
+pub const ANNOUNCEMENT_DMD_LAYER: i8 = 5;
 
 /// The DMD layer for the mode select menu, above everything else during play
-pub const MENU_DMD_LAYER: i8 = 5;
+pub const MENU_DMD_LAYER: i8 = 6;
 
 /// The DMD layer for initials entry when a game ends, above whatever the game left up
-pub const INITIALS_ENTRY_DMD_LAYER: i8 = 6;
+pub const INITIALS_ENTRY_DMD_LAYER: i8 = 7;
 
 /// The scene `name` from the app's resources, with its display layers at `z` and `variables` set. `None`, and logged,
 /// when it doesn't open.
@@ -65,4 +68,17 @@ pub fn dmd_scene(
       scene.variable(name, value)
     });
   Some(scene)
+}
+
+/// [`dmd_scene`] for a scene that plays through and completes. `None`, and logged, when it doesn't open or doesn't
+/// complete.
+pub fn completing_dmd_scene(
+  resources: &Resources,
+  name: &str,
+  z: i8,
+) -> Option<PlayableScene<Completes>> {
+  let scene = dmd_scene(resources, name, z, vec![])?;
+  PlayableScene::completing(scene.scene().clone())
+    .inspect_err(|error| log::error!("{name} can't be played: {error}"))
+    .ok()
 }

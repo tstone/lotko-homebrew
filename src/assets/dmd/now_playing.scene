@@ -1,0 +1,96 @@
+Scene(
+  version: 2,
+  variables: {
+    "title": Text("Wonder"),
+    "artist": Text("INZO"),
+    "credit": Text("INZO - Wonder"),
+  },
+  // the credit sweeps across the quest strip (x 35 to 128) at 50px a second, from just off its right edge until a
+  // credit up to 160px wide is off its left
+  timing: (
+    duration: 5.0,
+    cycle: Once,
+  ),
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (at: 0.0, value: 0.0),
+                (at: 0.15, value: 1.0, curve: EaseOut),
+                (at: 4.7, value: 1.0),
+                (at: 5.0, value: 0.0, curve: EaseIn),
+              ],
+            )),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(81.5, 28.0)),
+          ],
+          base: Rect(
+            width: Fixed(93.0),
+            height: Fixed(8.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Credit",
+        fill: (
+          base: Solid(Fixed(157, 205, 220, 255)),
+        ),
+        region: (
+          transform: [
+            // a box 400 wide, so the credit is never cut short, with the credit at its left end: that end moves from
+            // the strip's right edge (128) to -122
+            Translate(Keyframes(
+              keys: [
+                (at: 0.0, value: (328.0, 28.5)),
+                (at: 5.0, value: (78.0, 28.5), curve: Linear),
+              ],
+            )),
+          ],
+          base: Text(
+            text: Variable("credit"),
+            font: "frontbox/fonts/DMDSmall.ttf",
+            size: Fixed(16.0),
+            width: Fixed(400.0),
+            height: Fixed(7.0),
+            align: Left,
+            vertical_align: Middle,
+            kerning: Fixed(0.0),
+            leading: Fixed(0.0),
+            overflow: Ellipsis,
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Strip",
+        fill: (
+          base: Solid(Fixed(255, 255, 255, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(81.5, 28.0)),
+          ],
+          base: Rect(
+            width: Fixed(93.0),
+            height: Fixed(8.0),
+          ),
+        ),
+        mask: true,
+      ),
+    ),
+  ],
+)

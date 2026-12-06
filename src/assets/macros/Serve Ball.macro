@@ -2,12 +2,19 @@
   steps: [
     (
       after_ms: 0,
+      action: WaitForDriver(
+        driver: "trough_coil",
+        timeout_ms: 5000,
+      ),
+    ),
+    (
+      after_ms: 0,
       action: Open(
         switch: "trough_6",
       ),
     ),
     (
-      after_ms: 50,
+      after_ms: 400,
       action: Close(
         switch: "plunge_lane_sw",
       ),

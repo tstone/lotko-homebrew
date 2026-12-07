@@ -5,7 +5,7 @@ use frontbox_sound::{MusicPriority, MusicSystemExt, SoundSystemExt};
 
 use crate::hardware::drop_bank::{self, DropBankCleared, DropBankSystem, DropBankTargetHit};
 use crate::hardware::lift_ramp::LiftRampSystem;
-use crate::systems::dmd::{clear_flavor_art, show_flavor_art};
+use crate::systems::dmd::{clear_flavor_art, play_announcement, show_flavor_art};
 use crate::systems::game::side_quests::{LockLit, SentinelsDispatched};
 use crate::systems::game::{ModeManager, Perk, STEWARD_COLOR, flash_scene, points};
 use crate::systems::{Callout, SayExt, sounds};
@@ -15,6 +15,8 @@ const STEWARD_ART: &str = "dmd/flavor/steward.scene";
 
 /// The Sentinels' track, over everything while they're out
 const SENTINELS_MUSIC: &str = "music/65daysofstatic-blackspots.mp3";
+/// The drones waking in their bay, played as they're sent
+const SENTINELS_PLATE: &str = "dmd/intro/sentinels.scene";
 
 /// The city's drones are the drop targets (DESIGN.md, Sentinels). Surveillance dispatches them
 /// ([`SentinelsDispatched`]) when the cameras go a minute without one being blinded, and they take over above
@@ -73,6 +75,7 @@ impl SentinelsSystem {
     log::info!("Sentinels: {} drones dispatched", self.remaining);
     ctx.say(Callout::SentinelsDeployed);
     ctx.play_sfx(sounds::SCAN_HEAVY_STUTTER);
+    play_announcement(SENTINELS_PLATE, ctx);
     // every drone starts with the whole bank up
     if targets()
       .iter()

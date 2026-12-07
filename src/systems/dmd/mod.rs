@@ -82,3 +82,11 @@ pub fn completing_dmd_scene(
     .inspect_err(|error| log::error!("{name} can't be played: {error}"))
     .ok()
 }
+
+/// Plays a DMD scene through once over everything during play, such as a plate as a multiball or a takeover starts
+/// (see design/art/). Nothing plays if it doesn't open.
+pub fn play_announcement(name: &str, ctx: &SystemContext) {
+  if let Some(scene) = completing_dmd_scene(&ctx.resources, name, ANNOUNCEMENT_DMD_LAYER) {
+    ctx.play_scene(&scene);
+  }
+}

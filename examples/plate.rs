@@ -27,7 +27,13 @@
 //!   themselves), and writes the page and the intro taking over from it to art-src/{place}/start/menu.png. With no
 //!   place given, it does every place.
 //!
+//! - `frames` draws any scene, by its name in the content folder, at a few moments as the panel would show it, to
+//!   art-src/frames.png, for a plate played by a scene that isn't an intro (an attract screen, a takeover).
+//!
 //! Each prints the path of the image it wrote last.
+//!
+//! Set `PLATE_ZOOM` (e.g. 1.6) to keep only the middle of the image across, which makes the plate taller for a scene
+//! that travels over it, as the Neon Blue attract screen pans up its horizon.
 //!
 //! Set `PLATE_COLORS` to reduce a plate to that many colors, which snaps edges blended partway through a pixel to one
 //! side. It flattens the color into areas, as VGA art had, but doesn't make soft shapes sharp, so it's off by default.
@@ -119,7 +125,8 @@ fn main() {
     }
     ["menu"] => PLACES.iter().try_for_each(|place| menu(place)),
     ["menu", place] => menu(place),
-    _ => Err("usage: plate compare <place> <shot> | make <place> <shot> <index> | animate <place> <shot> <index> [start] | menu [place]".into()),
+    ["frames", scene] => frames(scene),
+    _ => Err("usage: plate compare <place> <shot> | make <place> <shot> <index> | animate <place> <shot> <index> [start] | menu [place] | frames <scene>".into()),
   };
   if let Err(error) = result {
     eprintln!("{error}");
@@ -285,6 +292,24 @@ fn animate(place: &str, shot: &str, index: u32, start: f32) -> Result<(), String
   Ok(())
 }
 
+/// The scene at a few moments, one above the next, as the panel shows it
+fn frames(scene_name: &str) -> Result<(), String> {
+  let resources = resources();
+  let scene = Scene::open(&resources, scene_name).map_err(|error| format!("{scene_name}: {error}"))?;
+  let length = scene.timing.as_ref().map_or(CLIP_SECONDS, |timing| timing.duration);
+  let times: Vec<f32> = [0.1, 0.25, 0.4, 0.6, 0.9].into_iter().map(|part| part * length).collect();
+  let shown: Vec<RgbaImage> = times
+    .iter()
+    .map(|time| panel(&on_black(&scene.draw(WIDTH, HEIGHT, *time, 0, &Variables::new(), None))))
+    .collect();
+  let out = Path::new(LOTKO).join("art-src/frames.png");
+  save(&stacked(&shown), &out)?;
+  let times: Vec<String> = times.iter().map(|time| format!("{time:.1}s")).collect();
+  println!("{scene_name} at {}, top to bottom.", times.join(", "));
+  println!("{}", out.display());
+  Ok(())
+}
+
 /// Sets the place's mode select page to its intro's first frame, and writes the page, then the intro taking over from it
 fn menu(place: &str) -> Result<(), String> {
   let file_stem = place.replace('-', "_");
@@ -310,6 +335,10 @@ fn fit_menu(file_stem: &str) -> Result<(), String> {
   };
   let intro_path = assets().join(format!("dmd/intro/{file_stem}.scene"));
   let page_path = assets().join(format!("dmd/mode_select/{file_stem}.scene"));
+  // a plate for something that isn't chosen from the menu, such as a multiball, has no page
+  if !page_path.is_file() {
+    return Ok(());
+  }
   let mut intro = read(&intro_path)?;
   let mut page = read(&page_path)?;
   let mut fill = plate_of(&mut intro)
@@ -653,6 +682,14 @@ fn reduce(path: &Path) -> Result<Reduced, String> {
   let source = image::open(path)
     .map_err(|error| format!("{}: {error}", path.display()))?
     .to_rgba8();
+  // zoomed in, the middle of the image across, so the plate is taller and a camera has more to travel over
+  let zoom: f32 = std::env::var("PLATE_ZOOM")
+    .ok()
+    .and_then(|value| value.parse().ok())
+    .unwrap_or(1.0f32)
+    .max(1.0);
+  let kept = (source.width() as f32 / zoom).round() as u32;
+  let source = imageops::crop_imm(&source, (source.width() - kept) / 2, 0, kept, source.height()).to_image();
   let height = (source.height() as f32 * WIDTH as f32 / source.width() as f32).round() as u32;
   let mut plate = imageops::resize(&source, WIDTH, height, FilterType::Lanczos3);
   let generated = Measures::of(&plate);

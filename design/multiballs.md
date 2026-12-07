@@ -47,6 +47,7 @@ an hour.
 | Start | The whole playfield on a heartbeat, in time with the track | `oak/heartwood`, a heartbeat stinger |
 | Jackpot | A heartbeat wave from the shot | A double thump |
 
-The heartbeat needs the lights to follow the music's tempo. Display: the glowing heart.
+The heartbeat needs the lights to follow the music's tempo. Display: as it starts, the DMD plays its plate
+(`dmd/intro/heartwood.scene`): the heart beating in the hollow of an ancient oak.
 
 Charging it at the captive ball: a sub heartbeat and a wood knock.

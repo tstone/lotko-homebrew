@@ -21,7 +21,7 @@ Presentation:
 
 - Their own music, an alarm when they're sent, and a sting when they're defeated. A drone whine under them.
 - A spark when a drone goes down.
-- Display: a screen when they're sent, and how many drones are left.
+- Display: how many drones are left. As they're sent, the DMD plays their plate (`dmd/intro/sentinels.scene`): the drones docked in their bay, red eyes in a row. A clip of the eyes switching on would make it a moving plate.
 - Check that the red half of the GI reads well.
 
 ## Open questions

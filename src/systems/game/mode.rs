@@ -409,6 +409,13 @@ mod tests {
       }
       frontbox_scene::Scene::open(&resources, mode.menu_scene()).unwrap();
     }
+    // the plates played over play, as Heartwood multiball and the Sentinels start
+    for scene in ["dmd/intro/heartwood.scene", "dmd/intro/sentinels.scene"] {
+      assert!(
+        crate::systems::dmd::completing_dmd_scene(&resources, scene, 0).is_some(),
+        "{scene}"
+      );
+    }
   }
 
   #[test]

@@ -9,7 +9,11 @@ use crate::hardware::city_map;
 use crate::hardware::main_shot::{MainShot, MainShotHit};
 use crate::leaderboards;
 use crate::systems::game::{self, MULTIBALL_BALL_SAVE, ModeManager, Multiball};
+use crate::systems::dmd::play_announcement;
 use crate::systems::{Callout, SayExt, sounds};
+
+/// The heart beating in the hollow oak, played as the multiball starts
+const HEARTWOOD_PLATE: &str = "dmd/intro/heartwood.scene";
 
 /// Hits it takes to light the super jackpot, each time
 const JACKPOTS_PER_SUPER: u8 = 5;
@@ -226,6 +230,7 @@ impl System for HeartwoodMultiballMode {
     // on top of the one in play
     self.eject_id = ctx.eject_balls(1, Launch::Auto);
     ctx.say(Callout::OakHeartwood);
+    play_announcement(HEARTWOOD_PLATE, ctx);
     ctx.request_ball_save_until_released();
     let multiball = Multiball::Heartwood;
     if let Some(track) = multiball.music() {

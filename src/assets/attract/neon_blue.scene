@@ -13,13 +13,119 @@ Scene(
     cycle: Once,
   ),
   layers: [
+    // the camera rises from low over the grid to the horizon, which then dims a little under the name
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Horizon",
+        fill: (
+          transform: [
+            Translate(Keyframes(
+              keys: [
+                (at: 0.0, value: (0.0, -0.296875)),
+                (at: 2.5, value: (0.0, 0.08), curve: EaseInOut),
+              ],
+              cycle: Once,
+            )),
+          ],
+          base: Image(
+            name: "dmd/neon-blue-bg.png",
+            size: Native,
+          ),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (at: 0.0, value: 0.0),
+                (at: 0.4, value: 1.0, curve: EaseOut),
+              ],
+              cycle: Once,
+            )),
+            Brightness(Keyframes(
+              keys: [
+                (at: 0.0, value: 1.0),
+                (at: 2.5, value: 1.0),
+                (at: 3.0, value: 0.8, curve: EaseInOut),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+      ),
+    ),
+    // the name as a neon tube, pale cyan in a blue outline, sweeping in from the right as the camera settles
     Display(
       display: "Dmd",
       layer: (
         name: "Neon Blue",
         fill: (
-          base: Image(
-            name: "dmd/neon-blue.png",
+          base: Solid(Fixed(170, 236, 255, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Keyframes(
+              keys: [
+                (at: 0.0, value: (192.0, 16.0)),
+                (at: 2.4, value: (192.0, 16.0)),
+                (at: 2.85, value: (64.0, 16.0), curve: EaseOut),
+              ],
+              cycle: Once,
+            )),
+          ],
+          base: Text(
+            text: Fixed("NEON BLUE"),
+            font: "frontbox/fonts/SirClive.ttf",
+            size: Fixed(16.0),
+            width: Fixed(124.0),
+            height: Fixed(32.0),
+            align: Center,
+            vertical_align: Middle,
+            kerning: Fixed(0.0),
+            leading: Fixed(0.0),
+          ),
+          adjust: [
+            Stroke(
+              width: Fixed(1.0),
+              align: Outside,
+              fill: (
+                base: Solid(Fixed(0, 96, 230, 255)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+    // the pinwheel's six blades alternate pink and blue: all six in pink, then every other one again in blue over them
+    // (3 copies around the same center land on blades 1, 3 and 5)
+    Lights(
+      lights: Tag("Playfield"),
+      surface: Area("Playfield"),
+      layer: (
+        name: "Pinwheel Pink",
+        fill: (
+          base: Solid(Fixed(255, 40, 170, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(0.068, 10.068)),
+            Revolve(
+              center: Fixed(0.0, -21.149107),
+              angle: Fixed(360.0),
+              count: Fixed(6.0),
+            ),
+            Translate(Fixed(9.807, 21.417)),
+            Rotate(
+              degrees: Modulated(
+                modulator: "Modulator 1",
+                spread: Float(-180.0, 180.0),
+                phase: Fixed(0.0),
+              ),
+              anchor: Fixed(0.0, 0.0),
+            ),
+          ],
+          base: Star(
+            radius: Fixed(28.0),
+            legs: Fixed(2.0),
+            leg_width: Fixed(0.31),
           ),
         ),
       ),
@@ -28,7 +134,7 @@ Scene(
       lights: Tag("Playfield"),
       surface: Area("Playfield"),
       layer: (
-        name: "Pinwheel",
+        name: "Pinwheel Blue",
         fill: (
           base: Solid(Fixed(0, 139, 232, 255)),
         ),
@@ -38,7 +144,7 @@ Scene(
             Revolve(
               center: Fixed(0.0, -21.149107),
               angle: Fixed(360.0),
-              count: Fixed(6.0),
+              count: Fixed(3.0),
             ),
             Translate(Fixed(9.807, 21.417)),
             Rotate(

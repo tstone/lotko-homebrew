@@ -53,9 +53,10 @@ The start and completion backgrounds, by [../art/environments.md](../art/environ
 - **Time and light:** blue hour. A deep blue sky, the plaza's lanterns lit, and the upper city glowing up the
   hill.
 - **Colors:** deep blue, with the lanterns' magenta as the accent.
-- **Camera:** from the plaza's edge at a person's height, looking across to the walkways that climb to the upper city.
-  A 128×64 tilt from the upper city's lights down to the walkways. The plaza's paving is the calm band.
-- **Subject:** the walkway arches and their shutters.
+- **Camera:** at the foot of one walkway arch, looking up, by the standard camera. The shutter across the arch fills
+  the frame, with lanterns strung overhead and a glimpse of the upper city above the arch. A tilt from the lanterns
+  down to the shutter's foot and the paving, which is the calm band.
+- **Subject:** the walkway arch and its shutter, seen large.
 - **In the scene:** an open plaza of pale stone, white pavilions with curved roofs, strings of lanterns, crowd
   barriers, climate scrubber towers, white shutters across the walkway arches, the upper city above.
 - **Start:** the shutters down across every walkway, with a line of red lights along each (the Steward's lockdown).

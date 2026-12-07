@@ -15,9 +15,19 @@ reserved colors.
 
 1. Read [environments.md](environments.md) and the place's **Scene** section in [../city/](../city/README.md).
 2. Write the prompt from the template in environments.md, using the place's camera, light, objects and state.
-3. Generate the clean version first. Use it as the image and style reference for the overrun version, so the two
-   share a camera.
-4. Reduce it to the panel by the steps in environments.md, then check it on the glass.
+3. Generate it, and download the grid's four images.
+4. Run the VS Code task **midjourney: import downloads** and pick the place and shot. It moves the images from
+   Downloads to `art-src/{place}/{shot}/` and opens a sheet of the four as the panel shows them, with each one's
+   numbers printed against the intro's.
+5. Run **midjourney: make plate** and pick the image. It writes the plate, `src/assets/dmd/intro/{place}_start.png`,
+   which the place's intro scene plays, and opens frames of the scene playing it.
+6. Check it on the glass. Each place's intro plays in the scoop as its mode starts, once its plate is made.
+
+Generate the clean version first. Use it as the image and style reference for the overrun version, so the two share
+a camera.
+
+The scripts behind the tasks are `scripts/midjourney-import.sh` and `scripts/plate.sh`, which runs
+`examples/plate.rs`.
 
 ## The panel, in numbers
 

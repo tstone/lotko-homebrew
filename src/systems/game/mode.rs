@@ -176,6 +176,30 @@ impl Mode {
     }
   }
 
+  /// The DMD scene that introduces the mode while the ball waits in the scoop, and the plate it plays: the place's
+  /// start background, made by `examples/plate.rs` (see design/art/). The scene plays through and completes, and the
+  /// ball waits for it too. A mode whose plate isn't made yet skips it.
+  pub fn intro(&self) -> Option<Intro> {
+    let (scene, plate) = match self {
+      Self::MeridianBasins => ("meridian_basins.scene", "meridian_basins_start.png"),
+      Self::CargoQuay => ("cargo_quay.scene", "cargo_quay_start.png"),
+      Self::HydroCore => ("hydro_core.scene", "hydro_core_start.png"),
+      Self::NimbusPromenade => ("nimbus_promenade.scene", "nimbus_promenade_start.png"),
+      Self::SkyrailStation => ("skyrail_station.scene", "skyrail_station_start.png"),
+      Self::ApexTerraces => ("apex_terraces.scene", "apex_terraces_start.png"),
+      Self::SolariumAtrium => ("solarium_atrium.scene", "solarium_atrium_start.png"),
+      Self::HelixVaults => ("helix_vaults.scene", "helix_vaults_start.png"),
+      Self::CalderaGenerator => ("caldera_generator.scene", "caldera_generator_start.png"),
+      Self::HalcyonVents => ("halcyon_vents.scene", "halcyon_vents_start.png"),
+      // not a place on the map
+      Self::Groundswell => return None,
+    };
+    Some(Intro {
+      scene: format!("dmd/intro/{scene}"),
+      plate: format!("dmd/intro/{plate}"),
+    })
+  }
+
   /// What's said as the mode starts, in order. The ball waits in the scoop for the last of them. A mini-wizard is the
   /// forest's, so the Oaks have their say.
   pub fn start_lines(&self) -> &'static [Callout] {
@@ -232,6 +256,12 @@ impl Mode {
       Self::HalcyonVents => ctx.systems.spawn(HalcyonVentsMode::new()),
     }
   }
+}
+
+/// A mode's DMD intro: the scene, and the plate it plays, by their resource names
+pub struct Intro {
+  pub scene: String,
+  pub plate: String,
 }
 
 /// How far a player has got with a mode
@@ -333,6 +363,40 @@ mod tests {
     for mode in Mode::DISTRICTS {
       assert!(!mode.start_lines().is_empty());
       assert!(!mode.completion_lines().is_empty());
+    }
+  }
+
+  /// Every place has its intro scene. Once its plate is made, the ball waits in the scoop for the scene to complete,
+  /// so one that doesn't open or never completes would keep it there.
+  #[test]
+  fn intro_scenes_open_and_complete() {
+    let resources = Resources::new(concat!(env!("CARGO_MANIFEST_DIR"), "/src/assets"));
+    let modes = [
+      Mode::HydroCore,
+      Mode::SkyrailStation,
+      Mode::SolariumAtrium,
+      Mode::MeridianBasins,
+      Mode::CargoQuay,
+      Mode::NimbusPromenade,
+      Mode::ApexTerraces,
+      Mode::HelixVaults,
+      Mode::CalderaGenerator,
+      Mode::Groundswell,
+      Mode::HalcyonVents,
+    ];
+    for mode in modes {
+      let Some(intro) = mode.intro() else {
+        continue;
+      };
+      let assets = resources.root().unwrap();
+      assert!(assets.join(&intro.scene).is_file(), "{}", intro.scene);
+      if assets.join(&intro.plate).is_file() {
+        assert!(
+          crate::systems::dmd::completing_dmd_scene(&resources, &intro.scene, 0).is_some(),
+          "{}",
+          intro.scene
+        );
+      }
     }
   }
 

@@ -1,0 +1,74 @@
+Scene(
+  version: 2,
+  timing: (
+    duration: 4.0,
+    cycle: Once,
+  ),
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Plate",
+        fill: (
+          transform: [
+            Translate(Keyframes(
+              keys: [
+                (
+                  at: 0.0,
+                  value: (0.0, 0.5),
+                  curve: Linear,
+                ),
+                (
+                  at: 3.0,
+                  value: (0.0, -0.5),
+                  curve: EaseOut,
+                ),
+              ],
+              cycle: Once,
+            )),
+          ],
+          base: Image(
+            name: "dmd/intro/halcyon_vents_start.png",
+            size: Native,
+          ),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (
+                  at: 0.0,
+                  value: 0.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.4,
+                  value: 1.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 3.7,
+                  value: 1.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 4.0,
+                  value: 0.0,
+                  curve: Linear,
+                ),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+      ),
+    ),
+  ],
+)

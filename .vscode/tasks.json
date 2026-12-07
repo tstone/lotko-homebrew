@@ -97,10 +97,19 @@
         },
         {
             "label": "midjourney: import downloads",
-            "detail": "Move Midjourney images from Downloads into art-src/{place}/{shot}/ (scripts/midjourney-import.sh)",
+            "detail": "Move Midjourney images from Downloads into art-src/{place}/{shot}/ and compare them (scripts/midjourney-import.sh)",
             "type": "process",
             "command": "C:/Program Files/Git/bin/bash.exe",
             "args": ["${workspaceFolder}/scripts/midjourney-import.sh", "${input:artPlace}", "${input:artShot}"],
+            "problemMatcher": [],
+            "presentation": { "panel": "shared", "clear": true }
+        },
+        {
+            "label": "midjourney: make plate",
+            "detail": "Make one image of the newest grid in art-src/{place}/{shot}/ the place's plate, and preview its intro (scripts/plate.sh)",
+            "type": "process",
+            "command": "C:/Program Files/Git/bin/bash.exe",
+            "args": ["${workspaceFolder}/scripts/plate.sh", "make", "${input:artPlace}", "${input:artShot}", "${input:artImage}"],
             "problemMatcher": [],
             "presentation": { "panel": "shared", "clear": true }
         }
@@ -117,6 +126,12 @@
             "type": "pickString",
             "description": "Which of the place's backgrounds",
             "options": ["start", "completion"]
+        },
+        {
+            "id": "artImage",
+            "type": "pickString",
+            "description": "Which image of the grid, by the number at the end of its file name",
+            "options": ["0", "1", "2", "3"]
         },
         {
             "id": "frontboxBranch",

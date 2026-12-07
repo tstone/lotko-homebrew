@@ -60,9 +60,10 @@ The start and completion backgrounds, by [../art/environments.md](../art/environ
 - **Time and light:** before dawn. The sky starting to pale from deep blue, white light on the turbine housings,
   and vapor rising from the stacks.
 - **Colors:** pale pre-dawn blue, with sky blue as the accent.
-- **Camera:** wide, from a ridge, looking across the plant. A pan across the turbines and stacks, on a plate about
-  256×40. The sky is the calm band.
-- **Subject:** the great round turbine intakes.
+- **Camera:** in front of one great turbine intake, looking up, by the standard camera. The intake's blades and white
+  housing fill the frame, with a stack's vapor plume rising behind. A tilt from the plume down to the intake. The pale
+  sky around the plume is the calm band.
+- **Subject:** the nearest turbine intake, seen large.
 - **In the scene:** huge round turbine intakes in white housings, tall stacks breathing vapor, banks of scrubbers,
   ducts, the mountain's ridge.
 - **Start:** the turbines turning, the vapor clean and even. Leaves caught in one intake's grille.

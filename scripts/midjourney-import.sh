@@ -9,6 +9,8 @@
 # import them, then start on the next. Set MIDJOURNEY_DOWNLOADS for a folder other than ~/Downloads.
 #
 # art-src/ is kept out of git: the images are large, and the plates made from them are what the game uses.
+#
+# Once they're moved, scripts/plate.sh compares them, so the next step is to pick one and make it the plate.
 
 set -euo pipefail
 
@@ -44,4 +46,6 @@ if [[ $moved -eq 0 ]]; then
   echo "No Midjourney downloads in $DOWNLOADS."
 else
   echo "Moved $moved to art-src/$place/$shot/."
+  echo
+  "$HERE/plate.sh" compare "$place" "$shot"
 fi

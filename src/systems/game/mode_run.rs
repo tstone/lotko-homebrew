@@ -1,9 +1,11 @@
 use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
 use frontbox_pinball::{BallSaveExt, ScoopEjected, ScoopSystem, ScoreExt};
+use frontbox_scene::Images;
 use frontbox_sound::{CalloutCompleted, MusicSystemExt, SoundSystemExt};
 
 use crate::hardware::lower_scoop::Lower;
+use crate::systems::dmd::{ANNOUNCEMENT_DMD_LAYER, completing_dmd_scene};
 use crate::systems::game::{Mode, ModeManager, points};
 use crate::systems::{SayExt, sounds};
 
@@ -30,6 +32,8 @@ pub struct ModeRun {
   stage: u8,
   /// The intro, while it's playing with the ball held in the scoop
   intro: Option<ScenePlayer>,
+  /// The mode's DMD intro, for one that has it, playing alongside `intro`
+  dmd_intro: Option<ScenePlayer<Completes>>,
   /// The start line the intro is still waiting on, by key
   intro_line: Option<&'static str>,
   /// The ball was let go and hasn't left the scoop yet
@@ -43,6 +47,7 @@ impl ModeRun {
       required,
       stage: 0,
       intro: None,
+      dmd_intro: None,
       intro_line: None,
       awaiting_eject: false,
     }
@@ -81,17 +86,31 @@ impl ModeRun {
     if let Some(mut previous) = self.intro.replace(intro) {
       previous.stop(ctx);
     }
+    let dmd_intro = self
+      .mode
+      .intro()
+      .filter(|intro| ctx.resources.find::<Images>(&intro.plate).is_ok())
+      .and_then(|intro| completing_dmd_scene(&ctx.resources, &intro.scene, ANNOUNCEMENT_DMD_LAYER))
+      .map(|scene| ScenePlayer::started(scene, ctx));
+    if let Some(mut previous) = std::mem::replace(&mut self.dmd_intro, dmd_intro) {
+      previous.stop(ctx);
+    }
   }
 
-  /// Plays the intro until both it and the start lines are done, then lets the ball go. Returns whether the mode is
-  /// still starting.
+  /// Plays the intro until it, the DMD intro and the start lines are all done, then lets the ball go. Returns whether
+  /// the mode is still starting.
   pub fn apply(&mut self, ctx: &SystemContext) -> bool {
     let Some(intro) = self.intro.as_mut() else {
       return false;
     };
-    if intro.is_complete(ctx) && self.intro_line.is_none() {
+    let dmd_complete = self
+      .dmd_intro
+      .as_ref()
+      .is_none_or(|dmd_intro| dmd_intro.is_complete(ctx));
+    if intro.is_complete(ctx) && dmd_complete && self.intro_line.is_none() {
       intro.stop(ctx);
       self.intro = None;
+      self.stop_dmd_intro(ctx);
       self.awaiting_eject = true;
       self.release_ball(ctx);
       return false;
@@ -114,6 +133,12 @@ impl ModeRun {
     }
   }
 
+  fn stop_dmd_intro(&mut self, ctx: &SystemContext) {
+    if let Some(mut dmd_intro) = self.dmd_intro.take() {
+      dmd_intro.stop(ctx);
+    }
+  }
+
   fn line_completed(&mut self, key: &'static str) {
     if self.intro_line == Some(key) {
       self.intro_line = None;
@@ -126,6 +151,7 @@ impl ModeRun {
       intro.stop(ctx);
       self.release_ball(ctx);
     }
+    self.stop_dmd_intro(ctx);
     self.intro_line = None;
     self.awaiting_eject = false;
   }

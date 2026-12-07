@@ -31,7 +31,7 @@ pub const STATUS_PAGES_DMD_LAYER: i8 = 3;
 /// The DMD layer for the end-of-turn screens, above the game score
 pub const TURN_END_DMD_LAYER: i8 = 4;
 
-/// The DMD layer for announcements during a game (tilt, extra ball), above the end-of-turn screens
+/// The DMD layer for announcements during a game (tilt, extra ball, a mode's intro), above the end-of-turn screens
 pub const ANNOUNCEMENT_DMD_LAYER: i8 = 5;
 
 /// The DMD layer for the mode select menu, above everything else during play

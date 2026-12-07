@@ -61,9 +61,10 @@ The start and completion backgrounds, by [../art/environments.md](../art/environ
 - **Time and light:** dawn. The first light on the glass domes, a lavender and pink sky, and the city below still
   in night shadow.
 - **Colors:** lavender and dawn pink, with the light on the glass as the brightest part.
-- **Camera:** from below, looking up at the cluster of domes and the great central dome. A 128×64 tilt from the
-  gardens at their base up to the top of the central dome against the sky. The sky is the calm band.
-- **Subject:** the central dome.
+- **Camera:** at the foot of the central dome, looking up its glass, by the standard camera. The dome's white ribs and
+  glass fill the frame, catching the dawn, with the specimen tree's silhouette inside. A tilt from the top of the dome
+  against the sky down to its base. The sky is the calm band.
+- **Subject:** the central dome, seen large from its foot.
 - **In the scene:** glass domes on white ribs, the great central dome, white research buildings and terraces, and
   through the glass the silhouettes of the botanical collection: old trees under glass.
 - **Start:** the domes catching the first light, perfect. Inside the central dome, the silhouette of a specimen tree,

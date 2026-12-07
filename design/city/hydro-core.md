@@ -53,9 +53,10 @@ The start and completion backgrounds, by [../art/environments.md](../art/environ
 - **Time and light:** night, though no sky shows: the core is half buried. Cyan light from the gauge bands on the
   pipes and from strips in the walls, in deep blue dark.
 - **Colors:** deep blue, with the pipes' cyan as the accent.
-- **Camera:** from a catwalk, looking down into the core at the five great pipes running across it, as a cutaway. A
-  128×64 tilt from the conduits climbing out of frame down to the pipes. Dark water at the bottom is the calm band.
-- **Subject:** the five pipes.
+- **Camera:** on the catwalk among the pipes, looking along them, by the standard camera. The two nearest pipes fill
+  the frame with their glowing gauge bands, and the other three go back into the blue dark. A tilt from the conduits
+  climbing overhead down to the dark water, which is the calm band.
+- **Subject:** the nearest pipes and their gauge bands, seen large.
 - **In the scene:** five huge white and aluminum pipes with glowing cyan gauge bands, conduits climbing up and away,
   the catwalk, pumps, large valve wheels, water below.
 - **Start:** sealed and under pressure, every gauge lit. A wet stain where a root has found a seal.

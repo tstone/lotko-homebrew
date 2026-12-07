@@ -75,10 +75,10 @@ The start and completion backgrounds, by [../art/environments.md](../art/environ
 - **Time and light:** dusk, light rain. The grey-blue end of the day through a glass roof, and rows of pale
   yellow-white grow lights over the basins.
 - **Colors:** grey-blue and teal, with the grow lights' olive-yellow as the accent.
-- **Camera:** inside the greenhouse hall at a person's height, looking down long rows of basins to a vanishing point.
-  A 128×64 tilt from the rain on the glass roof down to the rows. The still water in the nearest basin is the calm
-  band.
-- **Subject:** the rows of identical crops in their basins.
+- **Camera:** low over the nearest basin, by the standard camera. The crops in the nearest basins fill the frame,
+  large and lit, with the rows behind them going into the dark and the grow lamps above. A tilt from the lamps down
+  to the water in the basin, which is the calm band.
+- **Subject:** the crops in the nearest basins, seen large.
 - **In the scene:** long shallow white basins of still water, crops all the same height, lines of grow lamps overhead,
   an aluminum gantry with a tending arm, a white camera with a red light at the end of a row, the river's fog beyond
   the glass.

@@ -49,9 +49,11 @@ The start and completion backgrounds, by [../art/environments.md](../art/environ
 - **Time and light:** the small hours. Cold moonlight, clear thin air with stars, and warm gold light from the
   homes' windows.
 - **Colors:** cold blue moonlight, with the windows' gold as the accent.
-- **Camera:** from across the gorge, looking up at the homes cantilevered from the cliff. A 128×64 tilt from the
-  city's lights far below up to the terraces. The sky at the top is the calm band.
-- **Subject:** the terraces on the cliff.
+- **Camera:** in a terrace's garden, looking up at the home above it, by the standard camera. The white underside of
+  the cantilevered home fills the top of the frame with its gold windows, and the trimmed hedges the bottom, with
+  the drop to the city's lights beyond the edge. A tilt from the home down to the hedges. The sky beside the home is
+  the calm band.
+- **Subject:** the cantilevered home and its garden, seen large.
 - **In the scene:** white homes jutting from the rock with glass walls, a manicured garden on each terrace (hedges
   trimmed into blocks), wind scrubbers along the cliff edge, the mountain's rock, the city far below.
 - **Start:** pristine, the windows lit gold, the hedges perfect. One hedge swelling out of shape.

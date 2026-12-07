@@ -47,9 +47,10 @@ The start and completion backgrounds, by [../art/environments.md](../art/environ
   end, only the caldera's ember glow and the roots' yellow-green.
 - **Colors:** smoky dark red-brown, with ember coral as the accent. Shadows keep a tint of ember or forest green
   rather than going black.
-- **Camera:** from the crater's rim, looking down into the plant set in the caldera, with the city spread below the
-  mountain beyond. A 128×64 tilt down. The smoke over the crater is the calm band.
-- **Subject:** the plant in the crater.
+- **Camera:** beside a borehole rig on the crater floor, looking up, by the standard camera. The rig and a dome of the
+  plant fill the frame, lit from below by the caldera's ember glow, with steam rising behind. A tilt from the steam
+  down to the glowing borehole. The smoke above is the calm band.
+- **Subject:** the borehole rig and dome, seen large.
 - **In the scene:** the plant's white domes and towers inside the crater, borehole rigs, steam, the crater's walls,
   the city's lights below the mountain.
 - **Start:** the plant lit and steaming, the city glowing below. One sector of the city's lights already dark.

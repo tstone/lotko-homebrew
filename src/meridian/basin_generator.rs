@@ -620,7 +620,7 @@ mod tests {
       let times = [1.0, 1.6, 1.65, 1.7, 1.75, 1.9];
       let mut sheet = RgbaImage::from_pixel(128, 34 * times.len() as u32, Rgba([40, 40, 40, 255]));
       for (row, time) in times.into_iter().enumerate() {
-        let frame = prism.draw(128, 32, time, 0, &Variables::new());
+        let frame = prism.draw(128, 32, time, 0, &Variables::new(), None);
         image::imageops::overlay(&mut sheet, &frame, 0, 34 * row as i64);
       }
       let enlarged = image::imageops::resize(

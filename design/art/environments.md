@@ -101,8 +101,12 @@ The game start line, *"Good morning, residents"*, then lands on a city that won'
 - **One family, one accent.** Each scene has a dominant hue family that fills most of the frame (its time of day and
   place) and one accent: the mode's color, from DESIGN.md's tier table. The intro is teal and cyan with a little
   yellow-green.
-- **Saturated middle values.** Most of the frame sits between 60 and 200 in its brightest channel. No large black
-  areas: the deepest shadow is a dark version of the scene's hue, at 45 or above in its brightest channel, not black.
+- **Mostly dark, a little bright.** About half the frame is dark, two fifths middle, and a tenth bright, and the
+  bright tenth is the subject and its light. The intro measures 50 / 40 / 10 (by luminance: dark under 70, bright
+  over 170). A frame that's mostly middle values runs together on the panel, however good it looks on a monitor:
+  the first Cargo Quay plate measured 25 / 52 / 23 and its shapes couldn't be told apart.
+- **Dark, not black.** The deepest shadow is a dark version of the scene's hue, at 45 or above in its brightest
+  channel, so the dark half still shows texture rather than going off.
 - **Light sources are the brightest pixels.** A lamp, a vat or a glowing root can go to full brightness: on an LED
   panel, a lit point glows. Nothing that isn't a light source goes above about 220.
 - **Reserved colors.** Pure red (255, 0, 0) is only the Steward: its cameras and lights. The forest's green is the
@@ -116,10 +120,18 @@ The game start line, *"Good morning, residents"*, then lands on a city that won'
 
 A 128×32 window is 4:1 and tiny. What reads:
 
-- **One subject.** One recognizable thing (the vats, the crane, the domes) at least 12 pixels tall in the final
-  frame, set against what's behind it by value.
-- **Three planes at most.** A dark foreground edge, the subject in the middle ground, and a pale background (sky, fog
-  or a glow). Atmospheric depth separates them.
+- **Close, not wide.** The camera is near the subject, which fills at least half the plate's height: the intro is
+  among the trunks, not looking at a forest. An establishing shot of a whole place shrinks everything to a blur.
+  Show part of the subject large (the crane's legs and floodlights) rather than all of it small.
+- **One subject.** One recognizable thing (the vats, the crane, the domes), set against what's behind it by value:
+  dark against light, or lit against dark.
+- **Dark frame, lit center.** Dark foreground shapes at the edges (trunks, a wall, the side of a stack) frame a lit
+  subject in the middle ground, with a lighter background behind it. Three planes at most.
+- **Fog behind, never over.** Haze between the camera and the subject flattens it into the middle values. Keep fog,
+  rain and mist behind the subject, where they separate it from the background.
+- **Texture at the pixel scale.** Leaves, bark, panel seams and lit windows give neighboring pixels different values,
+  which is what makes a plate look sharp rather than soft. The intro's neighboring pixels differ by 16 on average,
+  and the first Cargo Quay plate's by 10. Smooth areas (fog, sky, still water) are for the calm band only.
 - **Big shapes, few edges.** Silhouettes carry the scene. Cables, railings and thin struts thinner than a pixel after
   reduction break up or vanish; leave them out, or make them thick.
 - **No text or signage.** Lettering turns to noise at this size. The departures board and similar signs are drawn in
@@ -127,18 +139,23 @@ A 128×32 window is 4:1 and tiny. What reads:
 - **A calm band for words.** The last frame of the camera move leaves about 12 rows at the top or bottom fairly
   even (sky, a dark wall, water) so a place name can sit on it.
 
-### Plates and camera moves
+### The standard camera
 
-A plate is bigger than the panel, and the scene moves the window across it, as the intro does.
+Every place uses the same camera, so the places look like one game and what's learned on one applies to all. A
+place's Scene section says only where the camera stands and what fills the frame.
 
-| Plate | Generate at | Move | Suits |
-|---|---|---|---|
-| 128×64 | `--ar 2:1` | Tilt up or down | Height: towers, domes, looking up a shaft, sky down to the street |
-| 256×32 to 256×48 | `--ar 16:9`, cropped to a band | Pan across | Width: a quay, a rail line, a row of vats |
-| 128×32 | `--ar 4:1` or a crop | Still, or a slow push | A single close subject |
+- **Close and low.** The camera stands next to the subject, usually looking up at it. The subject fills half to two
+  thirds of the plate's height, and is often cut off by the frame: part of it large rather than all of it small.
+- **A 128×64 plate**, from an image generated at `--ar 2:1`, scaled to the panel's width with nothing cropped.
+- **A vertical tilt.** The window moves down (or up) the plate's 32 spare rows over 3 seconds, eased at the end, and
+  holds still for the last second, as the intro does. Faster than about 15 pixels a second shimmers.
+- **A dark edge** in the foreground on one side or both, the lit subject in the middle, and the background lighter
+  behind it.
 
-For a 3–4 second intro, move 30–40 pixels at most, eased at the end (the intro uses an ease-out), and hold the last
-second still. Faster than about 15 pixels a second shimmers.
+The completion shot uses the start shot's camera exactly.
+
+A place that can't be shown this way says why in its Scene section. A wider plate panned sideways (256×48, from
+`--ar 16:9` cropped to a band) is the fallback, but it shrinks the subject, so try the standard first.
 
 ## Midjourney
 
@@ -152,13 +169,17 @@ detail averages down into the rich texture the intro has.
 
 ```
 1990s hand-painted point-and-click adventure game background, Sierra VGA style, painterly gouache illustration with
-visible brushwork and soft dithered gradients, no outlines. [camera and framing] of [the place and its subject],
-[a few things in the scene], [the state: pristine or overrun]. [time of day, weather, and light sources].
-[the dominant colors and the accent], atmospheric perspective
+visible brushwork and soft dithered gradients, no outlines. Low angle close view [where the camera stands, looking at
+the subject], [the dark shape framing an edge], [a few things behind]. [the state: pristine or overrun]. [time of day
+and light sources], [weather] behind the [subject]. Deep [dominant color] shadows, the [subject] the only bright
+area, high contrast, strong silhouettes
 --ar 2:1 --sref [the style reference] --no photo, photorealistic, 3d render, text, letters, numbers, signage, logos,
-people, characters, black outlines, cel shading, pixel art, UI
+people, characters, black outlines, cel shading, pixel art, UI, fog in foreground
 ```
 
+- The parts outside the brackets are the same for every place: the style, the close low camera, the contrast and
+  the `--no` list. They carry what makes a plate read on the panel, so change them here rather than in one place's
+  prompt.
 - Lead with the style: Midjourney weights the start of a prompt most, and a long realistic description ahead of
   the style gets a photograph.
 - Keep the scene short: a subject and a few things. Every physical detail pulls toward a render.
@@ -179,32 +200,33 @@ people, characters, black outlines, cel shading, pixel art, UI
   brushwork and palette. The intro background, scaled up nearest-neighbor, is worth trying as the first reference.
 - **The overrun shot from the clean one.** Use the approved start image as an image prompt, or in Midjourney's
   editor repaint the regions that change, and describe the overrun state. The camera must stay put.
-- **Grid first.** Judge the four results at thumbnail size, which is closer to the panel than the full image. A
-  result that reads as a thumbnail will read on the DMD.
+- **Judge at panel size.** A grid thumbnail is still about three times the panel. Zoom out until an image is a
+  couple of inches across and look for the dark frame, the lit subject and shapes you can name. The first Cargo Quay
+  image looked good as a thumbnail and ran together on the DMD.
 
 ### Reducing an image to the panel
 
-Midjourney's image is about 100 times the panel's pixels. Most of the look happens here.
+Midjourney's image is about 100 times the panel's pixels. `examples/plate.rs` reduces every image the same way,
+so the places stay consistent with each other:
 
-1. **Crop** to the plate's shape, placing the subject and the calm band.
-2. **Downscale** to the plate size with an averaging filter (box or area), not nearest-neighbor, which keeps
-   arbitrary pixels and loses the texture.
-3. **Lift the shadows** until the darkest areas you want seen have a brightest channel of 45 or more. Check the
-   panel table in README.md.
-4. **Push saturation** a little: reduction averages colors toward grey.
-5. **Reduce the colors** to 32–64, with light dithering or none. The panel's 64 levels a channel already band the
-   darks.
-6. **Clean up by hand:** sharpen the subject's silhouette, set light sources to single bright pixels, and remove
-   lone pixels that flicker as the window moves.
-7. **Check it on the glass**, moving as the scene moves it. What looks right on a monitor is often too dark on the
-   panel.
+1. **Scale** to the panel's width, with nothing cropped: 128×64 from a 2:1 image.
+2. **Balance** the luminance to the intro's: half dark and a tenth bright, keeping each pixel's hue.
+3. **Lift the darkest values** to where the panel shows them, so the dark half keeps its texture rather than going
+   off.
+4. **Push saturation** back up, as scaling averages colors toward grey.
 
-A tool that runs steps 2–5 the same way every time would keep the places consistent with each other. It isn't
-built yet.
+What the tool can't fix is an image without distinct shapes: balancing only spreads what's there. Its `compare`
+command prints two numbers for that:
+
+- **Stretch:** how far the luminance had to be pulled. Much over 1.5 means the image was flat, as fog over the
+  subject makes it.
+- **Neighbors:** how much neighboring pixels differ, which is texture. The intro has 16.5.
+
+If a plate needs it, clean it up by hand after: sharpen the subject's silhouette, and remove lone pixels that flicker
+as the window moves. Making the plate again overwrites the edits.
 
 ## Open questions
 
-- Whether a tool should do the reduction, and whether it should reduce each plate to its own colors or a shared
-  palette per tier.
+- Whether plates should be reduced to a shared palette per tier.
 - The attract skyline (the city slowly covered by roots) is a place too, and needs a scene.
 - Whether the panel's dithering setting should be on for these scenes.

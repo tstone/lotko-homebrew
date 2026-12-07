@@ -77,10 +77,11 @@ The start and completion backgrounds, by [../art/environments.md](../art/environ
 - **Time and light:** night. The vats are the light: neon yellow-green from inside the glass, with thin white
   containment strips.
 - **Colors:** dark blue-grey, with the growth medium's chartreuse as the accent.
-- **Camera:** a long row of vats in a sterile hall, from a little below. A pan along the row, on a plate about 256×40.
-  The polished floor, reflecting the glow, is the calm band.
-- **Subject:** the vats. They're the same shape as the vat generator's (a tall glass tube between metal caps), so
-  generated vats can be laid over the plate and match.
+- **Camera:** low among the vats, by the standard camera. The nearest vat fills one side of the frame, glowing, with
+  the row going back behind it. A tilt from the vat's cap down to its glow on the polished floor, which is the calm
+  band.
+- **Subject:** the nearest vat, seen large. It's the same shape as the vat generator's (a tall glass tube between metal
+  caps), so generated vats can be laid over the plate and match.
 - **In the scene:** huge glass cylinders of bubbling medium with metal caps and containment seals, pipes running into
   the caps, a white hall, a polished floor, a camera with a red light.
 - **Start:** every vat full and bubbling, everything spotless. In one, a dark fiber floating in the medium, like

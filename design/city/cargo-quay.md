@@ -62,14 +62,15 @@ Oaks' `oak/fall`. Cargo Quay needs its own Steward lines for both.
 
 The start and completion backgrounds, by [../art/environments.md](../art/environments.md).
 
-- **Time and light:** dusk turning to blue hour, rain. Orange work floodlights on the cranes, and their reflections
-  in the wet quay.
-- **Colors:** slate blue and grey, with the floodlights' orange as the accent.
-- **Camera:** low, from the water, looking along the quay. A pan across the stacks to the gantry crane, on a plate
-  about 256×40. The river along the bottom is the calm band.
-- **Subject:** the gantry crane over the stacks of containers.
-- **In the scene:** a white and aluminum gantry crane, containers stacked in perfect blocks (white and pale grey, the
-  city's own), an autonomous barge, a lift lock gate, cargo drones as small lights in the sky, the river.
+- **Time and light:** dusk turning to blue hour. Orange work floodlights on the crane, and their reflections in the
+  wet quay. The rain and fog are behind the crane, not between it and the camera.
+- **Colors:** dark slate blue, with the floodlights' orange as the accent.
+- **Camera:** on the quay below the crane, looking up, by the standard camera. The crane's legs and its floodlit
+  underside fill the frame, with the dark side of a container stack framing one edge. A tilt from the floodlights
+  down to the wet quay and the water, which is the calm band.
+- **Subject:** the gantry crane, seen large from below.
+- **In the scene:** the legs and underside of a white and aluminum gantry crane, floodlights, a container stack in
+  shadow, the wet quay, a glimpse of the river and a lift lock behind.
 - **Start:** everything squared up and moving, the water calm. A root tip lifting a slab at the waterline.
 - **Completion:** roots climbing the crane's legs and twisted through its boom, a stack toppled into the river,
   containers burst open with roots inside, the barge half sunk. The floodlights are out but one hanging from its

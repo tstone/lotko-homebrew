@@ -71,9 +71,10 @@ The start and completion backgrounds, by [../art/environments.md](../art/environ
 - **Time and light:** night. The station lit cold white and blue, the train's lights, and the city's lights spread
   out below.
 - **Colors:** night blue, with the line's blue as the accent and the city's lights in points below.
-- **Camera:** from the platform's edge, looking along the raised rail as it curves out over the city. A pan along the
-  rail, on a plate about 256×40. The night sky is the calm band.
-- **Subject:** the rail and a train on it.
+- **Camera:** on the platform, looking up at the train arriving, by the standard camera. The front of the train fills
+  the frame with its lights, under the station's canopy, with the city's lights beyond the platform's edge. A tilt
+  from the canopy down to the rail and the city below. The night sky above the canopy is the calm band.
+- **Subject:** the front of the train, seen large.
 - **In the scene:** the station's white canopy, the rail on slim pylons, a sleek white train, other lines crossing
   in the distance, the city below. The departures board, if it shows, is blank: it's drawn in code over the plate.
 - **Start:** a train arriving, everything precise. Far below, a root climbing one pylon.

@@ -44,7 +44,8 @@ Provisional until the place is designed.
 
 - **Time and light:** morning, after the Solarium's dawn: the city's first full daylight, on a city that's lost.
 - **Colors:** pale morning white and gold, with the Steward's red at the top of the spire.
-- **Camera:** from the spire's base, looking straight up it. A 128×64 tilt up. The sky is the calm band.
+- **Camera:** at the spire's base, looking straight up it, by the standard camera. A tilt from the top of the spire
+  down to its base. The sky is the calm band.
 - **Subject:** the spire, with the Steward's red light at its top.
 - **Start:** the white spire unmarked and gleaming, the red light steady.
 - **Completion:** roots climbing to the top of the spire, the red light out.

@@ -20,21 +20,7 @@ Scene(
         name: "Plate",
         fill: (
           transform: [
-            Translate(Keyframes(
-              keys: [
-                (
-                  at: 0.0,
-                  value: (0.0, 0.5),
-                  curve: Linear,
-                ),
-                (
-                  at: 3.0,
-                  value: (0.0, -0.5),
-                  curve: EaseOut,
-                ),
-              ],
-              cycle: Once,
-            )),
+            Translate(Fixed(0.0, 0.046875)),
           ],
           base: Image(
             name: "dmd/intro/meridian_basins_start.png",
@@ -66,6 +52,138 @@ Scene(
               ],
               cycle: Once,
             )),
+          ],
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Steward light",
+        fill: (
+          base: Solid(Keyframes(
+            keys: [
+              (
+                at: 0.0,
+                value: (255, 40, 30, 0),
+                curve: Linear,
+              ),
+              (
+                at: 0.4,
+                value: (255, 40, 30, 48),
+                curve: EaseInOut,
+              ),
+              (
+                at: 1.2,
+                value: (255, 40, 30, 128),
+                curve: EaseInOut,
+              ),
+              (
+                at: 2.0,
+                value: (255, 40, 30, 90),
+                curve: EaseInOut,
+              ),
+              (
+                at: 2.8,
+                value: (255, 40, 30, 255),
+                curve: EaseInOut,
+              ),
+              (
+                at: 3.6,
+                value: (255, 40, 30, 90),
+                curve: Linear,
+              ),
+              (
+                at: 4.0,
+                value: (255, 40, 30, 0),
+                curve: Linear,
+              ),
+            ],
+            cycle: Once,
+          )),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(97.308, 10.798)),
+          ],
+          base: Circle(
+            radius: Fixed(1.0),
+          ),
+          adjust: [
+            Shadow(
+              offset: Fixed(0.0, 0.0),
+              blur: Fixed(3.0),
+              spread: Keyframes(
+                keys: [
+                  (
+                    at: 0.4,
+                    value: 0.0,
+                    curve: EaseInOut,
+                  ),
+                  (
+                    at: 1.2,
+                    value: 3.0,
+                    curve: EaseInOut,
+                  ),
+                  (
+                    at: 2.0,
+                    value: 0.0,
+                    curve: EaseInOut,
+                  ),
+                  (
+                    at: 2.8,
+                    value: 3.0,
+                    curve: EaseInOut,
+                  ),
+                  (
+                    at: 3.6,
+                    value: 0.0,
+                    curve: Linear,
+                  ),
+                ],
+                cycle: Once,
+              ),
+              color: Keyframes(
+                keys: [
+                  (
+                    at: 0.0,
+                    value: (255, 30, 20, 0),
+                    curve: Linear,
+                  ),
+                  (
+                    at: 0.4,
+                    value: (255, 30, 20, 0),
+                    curve: EaseInOut,
+                  ),
+                  (
+                    at: 1.2,
+                    value: (255, 30, 20, 230),
+                    curve: EaseInOut,
+                  ),
+                  (
+                    at: 2.0,
+                    value: (255, 30, 20, 0),
+                    curve: EaseInOut,
+                  ),
+                  (
+                    at: 2.8,
+                    value: (255, 30, 20, 230),
+                    curve: EaseInOut,
+                  ),
+                  (
+                    at: 3.6,
+                    value: (255, 30, 20, 0),
+                    curve: Linear,
+                  ),
+                  (
+                    at: 4.0,
+                    value: (255, 30, 20, 0),
+                    curve: Linear,
+                  ),
+                ],
+                cycle: Once,
+              ),
+            ),
           ],
         ),
       ),

@@ -131,11 +131,20 @@ fn fit_tilt(path: &Path, plate_height: u32) -> Result<(), String> {
     .filter_map(SceneLayer::as_display_mut)
     .find(|layer| layer.layer.name.as_deref() == Some("Plate"))
     .ok_or_else(|| failed(&"no layer named Plate"))?;
-  let Some(Transform::Translate(Prop::Keyframes(keyframes))) = layer.layer.fill.transform.first_mut() else {
-    return Err(failed(&"the Plate layer's first transform isn't a keyframed Translate"));
-  };
   // the plate is centered on the panel: moving it half its spare height either way shows its top or its bottom
   let reach = plate_height.saturating_sub(HEIGHT) as f32 / 2.0 / HEIGHT as f32;
+  let keyframes = match layer.layer.fill.transform.first_mut() {
+    Some(Transform::Translate(Prop::Keyframes(keyframes))) => keyframes,
+    // a scene that holds the plate still keeps where it holds it, kept on the plate
+    Some(Transform::Translate(Prop::Fixed(position))) => {
+      position.y = position.y.clamp(-reach, reach);
+      let saved = scene.save().map_err(|error| failed(&error))?;
+      std::fs::write(path, saved + "\n").map_err(|error| failed(&error))?;
+      println!("The scene holds the plate still.");
+      return Ok(());
+    }
+    _ => return Err(failed(&"the Plate layer's first transform isn't a Translate")),
+  };
   let last = keyframes.keys.len() - 1;
   for index in [0, last] {
     let value = &mut keyframes.keys[index].value;

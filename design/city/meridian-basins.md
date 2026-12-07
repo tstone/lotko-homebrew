@@ -76,8 +76,9 @@ The start and completion backgrounds, by [../art/environments.md](../art/environ
   yellow-white grow lights over the basins.
 - **Colors:** grey-blue and teal, with the grow lights' olive-yellow as the accent.
 - **Camera:** low over the nearest basin, by the standard camera. The crops in the nearest basins fill the frame,
-  large and lit, with the rows behind them going into the dark and the grow lamps above. A tilt from the lamps down
-  to the water in the basin, which is the calm band.
+  large and lit, with the rows behind them going into the dark and the grow lamps above. No tilt: the plate holds
+  still on the crop row, and the Steward's red camera light at the end of the row pulses twice, slowly, as it
+  watches over the plan. The pulse is a layer of the scene over the plate, at the light's place in it.
 - **Subject:** the crops in the nearest basins, seen large.
 - **In the scene:** long shallow white basins of still water, crops all the same height, lines of grow lamps overhead,
   an aluminum gantry with a tending arm, a white camera with a red light at the end of a row, the river's fog beyond

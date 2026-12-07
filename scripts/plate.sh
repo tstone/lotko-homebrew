@@ -4,6 +4,7 @@
 #
 #   scripts/plate.sh compare cargo-quay start     the newest grid's images side by side, as the panel shows them
 #   scripts/plate.sh make cargo-quay start 2      image 2 of the newest grid made into the place's plate
+#   scripts/plate.sh animate skyrail-station start 2   clip 2 of the newest video job made into a moving plate
 #
 # See examples/plate.rs for what each does.
 

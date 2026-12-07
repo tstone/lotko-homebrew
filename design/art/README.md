@@ -23,6 +23,14 @@ reserved colors.
    which the place's intro scene plays, and opens frames of the scene playing it.
 6. Check it on the glass. Each place's intro plays in the scoop as its mode starts, once its plate is made.
 
+A place whose subject moves (Skyrail's train arriving) can have a moving plate instead. Animate the chosen image in
+Midjourney with low motion and a still camera, download the clips, import them the same way, and run **midjourney:
+animate plate**. It needs ffmpeg (`scoop install ffmpeg`). It takes the clip's first 4 seconds at 20 frames a second,
+balances them all alike, puts them on one palette at the panel's levels, and holds back small changes between frames,
+so still areas don't sparkle. It writes `{place}_start.gif`, whose scene plays the frames with the plate held still,
+and opens a GIF of the scene as the panel shows it. The game finds the plate by name, so the place's entry in
+`Mode::intro` names the `.gif`.
+
 Generate the clean version first. Use it as the image and style reference for the overrun version, so the two share
 a camera.
 

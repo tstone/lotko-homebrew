@@ -89,7 +89,9 @@ impl ModeRun {
     let dmd_intro = self
       .mode
       .intro()
-      .filter(|intro| ctx.resources.find::<Images>(&intro.plate).is_ok())
+      .filter(|intro| {
+        intro.plate_names().iter().any(|plate| ctx.resources.find::<Images>(plate).is_ok())
+      })
       .and_then(|intro| completing_dmd_scene(&ctx.resources, &intro.scene, ANNOUNCEMENT_DMD_LAYER))
       .map(|scene| ScenePlayer::started(scene, ctx));
     if let Some(mut previous) = std::mem::replace(&mut self.dmd_intro, dmd_intro) {

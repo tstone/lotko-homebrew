@@ -112,6 +112,15 @@
             "args": ["${workspaceFolder}/scripts/plate.sh", "make", "${input:artPlace}", "${input:artShot}", "${input:artImage}"],
             "problemMatcher": [],
             "presentation": { "panel": "shared", "clear": true }
+        },
+        {
+            "label": "midjourney: animate plate",
+            "detail": "Make one clip of the newest video job in art-src/{place}/{shot}/ the place's moving plate, and preview its intro (scripts/plate.sh, needs ffmpeg)",
+            "type": "process",
+            "command": "C:/Program Files/Git/bin/bash.exe",
+            "args": ["${workspaceFolder}/scripts/plate.sh", "animate", "${input:artPlace}", "${input:artShot}", "${input:artImage}"],
+            "problemMatcher": [],
+            "presentation": { "panel": "shared", "clear": true }
         }
     ],
     "inputs": [

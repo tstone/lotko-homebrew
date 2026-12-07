@@ -24,12 +24,12 @@ Scene(
               keys: [
                 (
                   at: 0.0,
-                  value: (0.0, 0.5),
+                  value: (0.0, 0.171875),
                   curve: Linear,
                 ),
                 (
                   at: 3.0,
-                  value: (0.0, -0.5),
+                  value: (0.0, -0.171875),
                   curve: EaseOut,
                 ),
               ],

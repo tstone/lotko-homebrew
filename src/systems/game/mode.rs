@@ -181,16 +181,16 @@ impl Mode {
   /// ball waits for it too. A mode whose plate isn't made yet skips it.
   pub fn intro(&self) -> Option<Intro> {
     let (scene, plate) = match self {
-      Self::MeridianBasins => ("meridian_basins.scene", "meridian_basins_start.png"),
-      Self::CargoQuay => ("cargo_quay.scene", "cargo_quay_start.png"),
-      Self::HydroCore => ("hydro_core.scene", "hydro_core_start.png"),
-      Self::NimbusPromenade => ("nimbus_promenade.scene", "nimbus_promenade_start.png"),
-      Self::SkyrailStation => ("skyrail_station.scene", "skyrail_station_start.png"),
-      Self::ApexTerraces => ("apex_terraces.scene", "apex_terraces_start.png"),
-      Self::SolariumAtrium => ("solarium_atrium.scene", "solarium_atrium_start.png"),
-      Self::HelixVaults => ("helix_vaults.scene", "helix_vaults_start.png"),
-      Self::CalderaGenerator => ("caldera_generator.scene", "caldera_generator_start.png"),
-      Self::HalcyonVents => ("halcyon_vents.scene", "halcyon_vents_start.png"),
+      Self::MeridianBasins => ("meridian_basins.scene", "meridian_basins_start"),
+      Self::CargoQuay => ("cargo_quay.scene", "cargo_quay_start"),
+      Self::HydroCore => ("hydro_core.scene", "hydro_core_start"),
+      Self::NimbusPromenade => ("nimbus_promenade.scene", "nimbus_promenade_start"),
+      Self::SkyrailStation => ("skyrail_station.scene", "skyrail_station_start"),
+      Self::ApexTerraces => ("apex_terraces.scene", "apex_terraces_start"),
+      Self::SolariumAtrium => ("solarium_atrium.scene", "solarium_atrium_start"),
+      Self::HelixVaults => ("helix_vaults.scene", "helix_vaults_start"),
+      Self::CalderaGenerator => ("caldera_generator.scene", "caldera_generator_start"),
+      Self::HalcyonVents => ("halcyon_vents.scene", "halcyon_vents_start"),
       // not a place on the map
       Self::Groundswell => return None,
     };
@@ -261,7 +261,15 @@ impl Mode {
 /// A mode's DMD intro: the scene, and the plate it plays, by their resource names
 pub struct Intro {
   pub scene: String,
+  /// Without its extension: a still plate is a PNG, and a moving one a GIF
   pub plate: String,
+}
+
+impl Intro {
+  /// The names the plate can have, still or moving
+  pub fn plate_names(&self) -> [String; 2] {
+    ["png", "gif"].map(|extension| format!("{}.{extension}", self.plate))
+  }
 }
 
 /// How far a player has got with a mode
@@ -390,7 +398,7 @@ mod tests {
       };
       let assets = resources.root().unwrap();
       assert!(assets.join(&intro.scene).is_file(), "{}", intro.scene);
-      if assets.join(&intro.plate).is_file() {
+      if intro.plate_names().iter().any(|plate| assets.join(plate).is_file()) {
         assert!(
           crate::systems::dmd::completing_dmd_scene(&resources, &intro.scene, 0).is_some(),
           "{}",

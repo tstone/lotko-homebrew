@@ -20,24 +20,25 @@ Scene(
         name: "Plate",
         fill: (
           transform: [
-            Translate(Keyframes(
+            Translate(Fixed(0.0, 0.0)),
+          ],
+          base: Image(
+            name: "dmd/intro/helix_vaults_start.gif",
+            frame: Keyframes(
               keys: [
                 (
                   at: 0.0,
-                  value: (0.0, 0.5),
+                  value: 0.0,
                   curve: Linear,
                 ),
                 (
-                  at: 3.0,
-                  value: (0.0, -0.5),
-                  curve: EaseOut,
+                  at: 4.0,
+                  value: 80.0,
+                  curve: Linear,
                 ),
               ],
               cycle: Once,
-            )),
-          ],
-          base: Image(
-            name: "dmd/intro/helix_vaults_start.png",
+            ),
             size: Native,
           ),
           adjust: [

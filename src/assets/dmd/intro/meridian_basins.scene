@@ -23,7 +23,22 @@ Scene(
             Translate(Fixed(0.0, 0.046875)),
           ],
           base: Image(
-            name: "dmd/intro/meridian_basins_start.png",
+            name: "dmd/intro/meridian_basins_start.gif",
+            frame: Keyframes(
+              keys: [
+                (
+                  at: 0.0,
+                  value: 0.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 4.0,
+                  value: 80.0,
+                  curve: Linear,
+                ),
+              ],
+              cycle: Once,
+            ),
             size: Native,
           ),
           adjust: [
@@ -104,7 +119,36 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(97.308, 10.798)),
+            Translate(Keyframes(
+              keys: [
+                (
+                  at: 0.0,
+                  value: (108.4, 10.6),
+                  curve: Linear,
+                ),
+                (
+                  at: 1.0,
+                  value: (107.5, 11.5),
+                  curve: Linear,
+                ),
+                (
+                  at: 2.0,
+                  value: (106.3, 12.5),
+                  curve: Linear,
+                ),
+                (
+                  at: 3.0,
+                  value: (104.4, 13.5),
+                  curve: Linear,
+                ),
+                (
+                  at: 4.0,
+                  value: (103.5, 14.5),
+                  curve: Linear,
+                ),
+              ],
+              cycle: Once,
+            )),
           ],
           base: Circle(
             radius: Fixed(1.0),

@@ -1,0 +1,57 @@
+Scene(
+  version: 2,
+  params: {
+    "color": Color(252, 200, 0, 255),
+  },
+  // the climb's time on the arc: lit all the way round, going out toward the first LED (the subway end) as the time
+  // runs down. Played over the climb's time, and stopped when the climb ends.
+  timing: (
+    duration: 1.0,
+    cycle: Once,
+    end: Hold,
+  ),
+  layers: [
+    Lights(
+      lights: Names([
+        "___child::arc::0",
+        "___child::arc::1",
+        "___child::arc::2",
+        "___child::arc::3",
+        "___child::arc::4",
+        "___child::arc::5",
+        "___child::arc::6",
+        "___child::arc::7",
+        "___child::arc::8",
+        "___child::arc::9",
+        "___child::arc::10",
+        "___child::arc::11",
+        "___child::arc::12",
+        "___child::arc::13",
+        "___child::arc::14",
+        "___child::arc::15",
+        "___child::arc::16",
+        "___child::arc::17",
+      ]),
+      // over the mode's other lights, as the old ring was
+      z: 10,
+      surface: Sequence,
+      layer: (
+        fill: (
+          base: Solid(Param("color")),
+        ),
+        region: (
+          base: Rect(
+            width: Keyframes(
+              keys: [
+                (at: 0.0, value: 2.07),
+                (at: 1.0, value: 0.0),
+              ],
+              cycle: Once,
+            ),
+            height: Fixed(1.0),
+          ),
+        ),
+      ),
+    ),
+  ],
+)

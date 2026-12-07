@@ -106,10 +106,12 @@ mod points {
   pub static SKILL_SHOT: u64 = 500_000;
   /// The drop bank skill shot's consolation for hitting the bank but missing the lit target
   pub static SKILL_SHOT_MISSED: u64 = 50_000;
-  /// Each hit on Apex's lit terrace, below its step's shot as it takes 12
+  /// Apex's setup shot, opening a climb
   pub static APEX_HIT: u64 = 2_000_000;
-  /// Bursting a terrace, times how many have burst
-  pub static APEX_BURST: u64 = 2_000_000;
+  /// Taking a terrace, times how many have been taken
+  pub static APEX_TERRACE: u64 = 4_000_000;
+  /// The ball that took a terrace going on into the subway
+  pub static APEX_SUMMIT: u64 = 8_000_000;
   /// Each orbit hit draining the Helix Vaults' vat
   pub static HELIX_DRAIN: u64 = 1_000_000;
   /// A rupture, times how many there have been

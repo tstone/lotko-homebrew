@@ -1,3 +1,5 @@
+use std::sync::LazyLock;
+
 use frontbox_core::prelude::*;
 use frontbox_pinball::tags::*;
 
@@ -28,6 +30,8 @@ hardware_defs! {
     .tag(Lane)
     .location(Vec3::new(19.099, 27.495, 0.0).relative_to(&planes::PLAYFIELD));
 }
+
+pub static ARROW_LED_Q: LazyLock<LightQ> = LazyLock::new(|| ARROW_LED.q());
 
 #[derive(Tag)]
 pub struct RightPassLane;

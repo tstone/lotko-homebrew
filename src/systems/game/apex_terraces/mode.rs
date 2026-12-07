@@ -1,172 +1,198 @@
 use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
-use frontbox_pinball::ScoreExt;
+use frontbox_pinball::{ScoreExt, ShotHit};
 use frontbox_sound::SoundSystemExt;
-use rand::prelude::IndexedRandom;
 
+use crate::hardware::arc_ramp::{self, ArcSubway};
 use crate::hardware::main_shot::{MainShot, MainShotHit};
+use crate::hardware::right_pass_lane::{self, RightPassLaneHit};
 use crate::systems::game::{
   Mode, ModeManager, ModeRun, RootLashed, SporesSystem, flash_scene, glow_scene, points,
 };
 use crate::systems::{Callout, SayExt, sounds};
 
-/// Hits each terrace takes to burst, in order. Bursting them all completes the mode.
-const TERRACE_HITS: [u8; 3] = [3, 4, 5];
+/// Terraces to take to complete the mode, with the time each climb gives: less the higher it goes (start values)
+const CLIMB_TIMES: [Duration; 4] = [
+  Duration::from_secs(8),
+  Duration::from_secs(7),
+  Duration::from_secs(6),
+  Duration::from_secs(5),
+];
 
-/// How long the ring holds a segment without a hit before losing it (start value)
-const DRAIN_TIME: Duration = Duration::from_secs(6);
+/// How long after a terrace is taken the ball can still reach the subway for the summit bonus
+const SUMMIT_TIME: Duration = Duration::from_secs(3);
 
-/// LEDs in a hex's outer ring
-const RING_LEDS: usize = 6;
-
-/// Overload (DESIGN.md). One main shot is lit gold, and each hit on it fills a segment of its hex's outer ring. A full
-/// ring bursts the terrace and the lit shot moves to the shot farthest away. The ring loses a segment after a while
-/// without a hit.
-///
-/// While it runs, the lit shot's ring shows overload over Spread roots, a z above them.
+/// The climb (design/city/apex-terraces.md). The arc ramp is the road up the cliff. A setup shot, the right pass lane
+/// and the lift ramp in turn, opens a climb, and the arc ramp in time takes a terrace. The arc's LEDs run down as the
+/// climb's time, and each climb is shorter than the last. A ball that goes on into the subway reaches the summit for a
+/// bonus. Running out of time costs nothing but the climb: the setup shot lights again.
 pub struct ApexTerracesMode {
   run: ModeRun,
-  shot: MainShot,
-  /// Terraces burst, which a resume keeps
-  bursts: u8,
-  /// Segments filled on the current terrace's ring
-  filled: u8,
-  center_scene: ScenePlayer,
-  ring_scene: ScenePlayer,
-  drain_timer: Option<u64>,
+  /// Terraces taken, which a resume keeps
+  terraces: u8,
+  /// The open climb's timer, while the arc ramp is lit
+  climb_timer: Option<u64>,
+  /// While set, the ball that took the last terrace can still reach the subway for the summit
+  summit_timer: Option<u64>,
+  /// The lit setup shot, or the arc ramp and its timer while a climb is open
+  target_scene: ScenePlayer,
+  climb_scene: Option<ScenePlayer>,
 }
 
 impl ApexTerracesMode {
   pub fn new() -> Self {
-    let shot = *MainShot::ALL
-      .choose(&mut rand::rng())
-      .unwrap_or(&MainShot::CenterOrbit);
     Self {
-      run: ModeRun::new(Mode::ApexTerraces, TERRACE_HITS.iter().sum()),
-      shot,
-      bursts: 0,
-      filled: 0,
-      center_scene: ScenePlayer::new(Self::center_scene(shot)),
-      ring_scene: ScenePlayer::new(Self::ring_scene(shot, 0, TERRACE_HITS[0])),
-      drain_timer: None,
+      run: ModeRun::new(Mode::ApexTerraces, CLIMB_TIMES.len() as u8),
+      terraces: 0,
+      climb_timer: None,
+      summit_timer: None,
+      target_scene: ScenePlayer::new(Self::setup_scene(Setup::PassLane)),
+      climb_scene: None,
     }
   }
 
-  fn center_scene(shot: MainShot) -> PlayableScene {
-    glow_scene(shot.hex_center(), Mode::ApexTerraces.color())
+  /// The setup shot, glowing gold
+  fn setup_scene(setup: Setup) -> PlayableScene {
+    glow_scene(setup.leds(), Mode::ApexTerraces.color())
   }
 
-  /// The ring in dim gold, with `filled` of `needed` segments green
-  fn ring_scene(shot: MainShot, filled: u8, needed: u8) -> PlayableScene {
-    let lit = ring_leds(filled, needed);
-    let width = 2.0 * (lit as f32 - 0.5) / (RING_LEDS as f32 - 1.0);
-    scene!("apex_terraces/ring.scene", shot.hex_ring().clone())
-      .variable("color", Rgba::green())
-      .variable("width", width.max(0.0))
+  /// The arc ramp's hex while a climb is open
+  fn arc_scene() -> PlayableScene {
+    glow_scene(MainShot::ArcRamp.hex_center(), Mode::ApexTerraces.color())
   }
 
-  fn needed(&self) -> u8 {
-    TERRACE_HITS[(self.bursts as usize).min(TERRACE_HITS.len() - 1)]
+  /// The arc's LEDs lit gold, going out toward the subway over `time`
+  fn timer_scene(time: Duration) -> PlayableScene {
+    scene!("apex_terraces/climb.scene", arc_ramp::ARC_LEDS.q())
+      .variable("color", Mode::ApexTerraces.color())
+      .over(time)
   }
 
-  /// Hits so far toward the end of the mode
-  fn done(&self) -> u8 {
-    TERRACE_HITS[..self.bursts as usize].iter().sum::<u8>() + self.filled
-  }
-
-  fn on_shot_hit(&mut self, shot: MainShot, ctx: &SystemContext) {
-    if shot == self.shot {
-      let hits = ctx.systems.expect::<SporesSystem>().mode_shot(ctx.into());
-      self.add_hits(hits, ctx);
+  /// The setup shot for the next terrace: the pass lane, then the lift ramp, in turn
+  fn setup(&self) -> Setup {
+    if self.terraces % 2 == 0 {
+      Setup::PassLane
+    } else {
+      Setup::LiftRamp
     }
   }
 
-  /// Hits on the lit shot, or from a Root Lash, each scoring
-  fn add_hits(&mut self, hits: u8, ctx: &SystemContext) {
-    if self.done() == 0 {
+  fn is_climbing(&self) -> bool {
+    self.climb_timer.is_some()
+  }
+
+  /// The setup shot was made: the arc ramp lights, with the time this terrace gives
+  fn open_climb(&mut self, ctx: &SystemContext) {
+    if self.terraces == 0 {
       ctx.say(Callout::ThisIsAnExclusiveArea);
     }
-    ctx.add_points(points::APEX_HIT * hits as u64);
-    self.filled = (self.filled + hits).min(self.needed());
+    ctx.add_points(points::APEX_HIT);
+    let time = ctx
+      .systems
+      .expect::<ModeManager>()
+      .mode_timer(CLIMB_TIMES[self.terraces as usize]);
     log::info!(
-      "ApexTerraces: terrace {} at {} of {}",
-      self.bursts + 1,
-      self.filled,
-      self.needed()
+      "ApexTerraces: climb {} open for {:?}",
+      self.terraces + 1,
+      time
     );
-
-    if self.filled == self.needed() {
-      self.burst(ctx);
-      return;
+    ctx.play_sfx(sounds::city_hit(0.3));
+    ctx.play_scene(&flash_scene(self.setup().leds(), Rgba::white()));
+    self.climb_timer = Some(ctx.timers.start(ClimbTimeUp, time.once()));
+    self.target_scene.replace_scene(Self::arc_scene(), ctx);
+    if let Some(mut previous) = self
+      .climb_scene
+      .replace(ScenePlayer::started(Self::timer_scene(time), ctx))
+    {
+      previous.stop(ctx);
     }
-
-    ctx.play_sfx(sounds::city_hit(self.filled as f32 / self.needed() as f32));
-    ctx.play_scene(&flash_scene(self.shot.hex_center(), Rgba::white()));
-    self.run.progress(self.done());
-    self.render_ring(ctx);
-    self.restart_drain(ctx);
   }
 
-  fn burst(&mut self, ctx: &SystemContext) {
-    self.bursts += 1;
-    self.filled = 0;
-    log::info!("ApexTerraces: terrace {} burst", self.bursts);
-    ctx.add_points(points::APEX_BURST * self.bursts as u64);
-    ctx.play_sfx(sounds::IMPACT_DIRT);
-    ctx.play_scene(&flash_scene(self.shot.hex_ring(), Rgba::green()));
+  /// The arc ramp was made while the climb was open, taking `terraces`: two in a spore burst
+  fn take_terraces(&mut self, terraces: u8, ctx: &SystemContext) {
+    self.close_climb(ctx);
+    let before = self.terraces;
+    self.terraces = (self.terraces + terraces).min(CLIMB_TIMES.len() as u8);
+    for taken in before + 1..=self.terraces {
+      ctx.add_points(points::APEX_TERRACE * taken as u64);
+    }
+    log::info!("ApexTerraces: terrace {} taken", self.terraces);
+    ctx.play_scene(&flash_scene(&arc_ramp::ARC_LEDS.q(), Rgba::green()));
 
-    if self.bursts as usize == TERRACE_HITS.len() {
-      self.cancel_drain(ctx);
-      self.center_scene.stop(ctx);
-      self.ring_scene.stop(ctx);
+    if self.terraces as usize == CLIMB_TIMES.len() {
+      self.target_scene.stop(ctx);
       self
         .run
         .complete(completing_scene!("apex_terraces/start.scene"), ctx);
       return;
     }
 
+    ctx.play_sfx(sounds::IMPACT_DIRT);
     ctx.say(Callout::WarningStructuralConcern);
-    self.run.progress(self.done());
-    self.move_to(self.shot.farthest_from(), ctx);
-    self.cancel_drain(ctx);
+    self.run.progress(self.terraces);
+    self.summit_timer = Some(ctx.timers.start(SummitMissed, SUMMIT_TIME.once()));
+    self.show_setup(ctx);
   }
 
-  fn move_to(&mut self, shot: MainShot, ctx: &SystemContext) {
-    self.shot = shot;
-    self
-      .center_scene
-      .replace_scene(Self::center_scene(shot), ctx);
-    self.render_ring(ctx);
-  }
-
-  fn render_ring(&mut self, ctx: &SystemContext) {
-    self
-      .ring_scene
-      .replace_scene(Self::ring_scene(self.shot, self.filled, self.needed()), ctx);
-  }
-
-  fn drain(&mut self, ctx: &SystemContext) {
-    self.drain_timer = None;
-    if self.filled == 0 {
-      return;
-    }
-    self.filled -= 1;
-    log::info!("ApexTerraces: ring drained to {}", self.filled);
-    ctx.play_sfx(sounds::HIT_ORGANIC_LOW3);
-    self.render_ring(ctx);
-    if self.filled > 0 {
-      self.restart_drain(ctx);
-    }
-  }
-
-  fn restart_drain(&mut self, ctx: &SystemContext) {
-    self.cancel_drain(ctx);
-    self.drain_timer = Some(ctx.timers.start(DrainDue, DRAIN_TIME.once()));
-  }
-
-  fn cancel_drain(&mut self, ctx: &SystemContext) {
-    if let Some(timer) = self.drain_timer.take() {
+  /// The ball that took the terrace went all the way into the subway
+  fn summit(&mut self, ctx: &SystemContext) {
+    if let Some(timer) = self.summit_timer.take() {
       ctx.timers.cancel(timer);
+    }
+    log::info!("ApexTerraces: summit");
+    ctx.add_points(points::APEX_SUMMIT);
+    ctx.play_sfx(sounds::city_hit(1.0));
+    ctx.play_scene(&flash_scene(&arc_ramp::SUBWAY_LEDS.q(), Mode::ApexTerraces.color()));
+  }
+
+  fn climb_time_up(&mut self, ctx: &SystemContext) {
+    self.climb_timer = None;
+    log::info!("ApexTerraces: climb {} ran out", self.terraces + 1);
+    ctx.play_sfx(sounds::HIT_ORGANIC_LOW3);
+    self.close_climb(ctx);
+    self.show_setup(ctx);
+  }
+
+  fn close_climb(&mut self, ctx: &SystemContext) {
+    if let Some(timer) = self.climb_timer.take() {
+      ctx.timers.cancel(timer);
+    }
+    if let Some(mut scene) = self.climb_scene.take() {
+      scene.stop(ctx);
+    }
+  }
+
+  fn show_setup(&mut self, ctx: &SystemContext) {
+    self
+      .target_scene
+      .replace_scene(Self::setup_scene(self.setup()), ctx);
+  }
+
+  /// A setup shot was made, which opens a climb if it's the lit one
+  fn on_setup(&mut self, setup: Setup, ctx: &SystemContext) {
+    if !self.is_climbing() && setup == self.setup() {
+      self.open_climb(ctx);
+    }
+  }
+
+  fn on_arc_ramp(&mut self, ctx: &SystemContext) {
+    if self.is_climbing() {
+      let terraces = ctx.systems.expect::<SporesSystem>().mode_shot(ctx.into());
+      self.take_terraces(terraces, ctx);
+    }
+  }
+
+  /// Each hit of a Root Lash makes the shot the climb is waiting on: the arc ramp if it's open, or else the setup shot
+  fn on_lash(&mut self, hits: u8, ctx: &SystemContext) {
+    for _ in 0..hits {
+      if self.run.is_starting() || self.terraces as usize == CLIMB_TIMES.len() {
+        return;
+      }
+      if self.is_climbing() {
+        self.take_terraces(1, ctx);
+      } else {
+        self.open_climb(ctx);
+      }
     }
   }
 }
@@ -180,22 +206,21 @@ impl System for ApexTerracesMode {
     self.run.begin(ctx);
   }
 
-  /// A resume from the menu keeps the terraces burst, and starts the current one's ring over. Picking up in play after
-  /// the Sentinels keeps the ring as it was, and it starts draining again.
+  /// A resume keeps the terraces taken, and lights the next setup shot
   fn on_reactivate(&mut self, ctx: &SystemContext) {
     ctx.activate_light_declarations();
     self.run.begin(ctx);
     if self.run.is_starting() {
-      self.filled = 0;
       self.run.reset_progress();
-    } else if self.filled > 0 {
-      self.restart_drain(ctx);
     }
-    self.render_ring(ctx);
+    self.show_setup(ctx);
   }
 
   fn on_deactivate(&mut self, ctx: &SystemContext) {
-    self.cancel_drain(ctx);
+    self.close_climb(ctx);
+    if let Some(timer) = self.summit_timer.take() {
+      ctx.timers.cancel(timer);
+    }
     self.run.interrupt(ctx);
     ctx.deactivate_light_declarations();
   }
@@ -203,12 +228,22 @@ impl System for ApexTerracesMode {
   fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
     self.run.on_event(event, ctx);
 
-    if event.is::<DrainDue>() {
-      self.drain(ctx);
+    if event.is::<ClimbTimeUp>() {
+      self.climb_time_up(ctx);
+    } else if event.is::<SummitMissed>() {
+      self.summit_timer = None;
+    } else if event.is::<RightPassLaneHit>() {
+      self.on_setup(Setup::PassLane, ctx);
     } else if let Some(hit) = event.downcast_ref::<MainShotHit>() {
-      self.on_shot_hit(hit.shot, ctx);
+      match hit.shot {
+        MainShot::LiftRamp => self.on_setup(Setup::LiftRamp, ctx),
+        MainShot::ArcRamp => self.on_arc_ramp(ctx),
+        _ => {}
+      }
+    } else if event.is::<ShotHit<ArcSubway>>() && self.summit_timer.is_some() {
+      self.summit(ctx);
     } else if let Some(lash) = event.downcast_ref::<RootLashed>() {
-      self.add_hits(lash.hits, ctx);
+      self.on_lash(lash.hits, ctx);
     }
   }
 
@@ -217,18 +252,31 @@ impl System for ApexTerracesMode {
       return;
     }
 
-    self.center_scene.start(ctx);
-    self.ring_scene.start(ctx);
+    self.target_scene.start(ctx);
+  }
+}
+
+/// The shots that open a climb
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Setup {
+  PassLane,
+  LiftRamp,
+}
+
+impl Setup {
+  fn leds(self) -> &'static LightQ {
+    match self {
+      Self::PassLane => &right_pass_lane::ARROW_LED_Q,
+      Self::LiftRamp => MainShot::LiftRamp.hex_center(),
+    }
   }
 }
 
 #[derive(serde::Serialize, Event)]
-struct DrainDue;
+struct ClimbTimeUp;
 
-/// How many of the ring's LEDs show `filled` of `needed` segments
-fn ring_leds(filled: u8, needed: u8) -> usize {
-  (filled as usize * RING_LEDS + needed as usize / 2) / (needed as usize).max(1)
-}
+#[derive(serde::Serialize, Event)]
+struct SummitMissed;
 
 #[cfg(test)]
 mod tests {
@@ -236,24 +284,34 @@ mod tests {
 
   #[test]
   fn the_scenes_load() {
-    ApexTerracesMode::ring_scene(MainShot::LeftOrbit, 2, 4);
+    ApexTerracesMode::setup_scene(Setup::PassLane);
+    ApexTerracesMode::setup_scene(Setup::LiftRamp);
+    ApexTerracesMode::arc_scene();
+    ApexTerracesMode::timer_scene(Duration::from_secs(5));
   }
 
   #[test]
-  fn the_ring_fills_in_proportion_to_the_terrace() {
-    assert_eq!(ring_leds(0, 3), 0);
-    assert_eq!(ring_leds(1, 3), 2);
-    assert_eq!(ring_leds(2, 4), 3);
-    assert_eq!(ring_leds(4, 5), 5);
-    assert_eq!(ring_leds(5, 5), 6);
-  }
-
-  #[test]
-  fn progress_counts_burst_terraces_and_the_current_ring() {
+  fn the_setup_takes_turns() {
     let mut mode = ApexTerracesMode::new();
-    mode.bursts = 2;
-    mode.filled = 1;
-    assert_eq!(mode.done(), 8);
-    assert_eq!(mode.needed(), 5);
+    let setups: Vec<Setup> = (0..4)
+      .map(|terraces| {
+        mode.terraces = terraces;
+        mode.setup()
+      })
+      .collect();
+    assert_eq!(
+      setups,
+      [
+        Setup::PassLane,
+        Setup::LiftRamp,
+        Setup::PassLane,
+        Setup::LiftRamp
+      ]
+    );
+  }
+
+  #[test]
+  fn each_climb_is_shorter_than_the_last() {
+    assert!(CLIMB_TIMES.windows(2).all(|pair| pair[1] < pair[0]));
   }
 }

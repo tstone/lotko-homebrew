@@ -242,7 +242,7 @@ orbit) plus the drops. The pops, pop targets and vertical spinner are left to th
 | Hydro Core | Timed 5-shot combo | Keep; hexes flash faster as time runs out (TODO) |
 | Nimbus Promenade | Pops (non-exclusive) | Rework as **choke points** |
 | Skyrail Station | Lift ramp and drops in turn, then 2-ball | Rework as **the train** (built) |
-| Apex Terraces | Pop targets + charged center spinner (non-exclusive) | Rework as **overload** |
+| Apex Terraces | Pop targets + charged center spinner (non-exclusive) | Rework as **the climb** (built) |
 | Solarium Atrium | Ramps — too thin | Rework as **crawling vine** |
 
 **Meridian Basins: spreading growth.** The forest takes root in the farm's basins and spreads from one to the next
@@ -295,13 +295,13 @@ of the upper city.
 - Complete: close 3 walkways. Nimbus is the gateway, so it's the easiest district.
 - Each hit of a Root Lash moves a random walkway on a step.
 
-**Apex Terraces: overload.** The forest feeds one terrace until it bursts.
-- One shot is lit gold, starting on a random main shot. Each hit on it fills one segment of its hex's outer ring.
-- A full ring bursts the terrace for a big award, and the lit shot moves to the shot farthest away.
-- Each terrace needs more hits than the last: 3, then 4, then 5.
-- Pressure: the ring loses one segment after a few seconds without a hit.
-- Complete: burst 3 terraces.
-- While the mode runs, the lit shot's outer ring shows overload instead of Spread roots progress.
+**Apex Terraces: the climb.** The arc ramp is the road up the cliff, and the air thins the higher it goes
+(design/city/apex-terraces.md).
+- A setup shot is lit gold: the right pass lane, then the lift ramp, taking turns. It opens a climb.
+- The arc ramp before the climb's time runs out takes a terrace. Going on into the subway is the summit bonus.
+- Each climb is shorter than the last: 8, 7, 6, then 5 seconds. Running out only relights the setup shot.
+- The arc's LEDs are the timer, running down toward the subway.
+- Complete: take 4 terraces.
 
 **Solarium Atrium: crawling vine.** A vine crawls across the glass dome, and you chase its head.
 - One shot is lit, starting on a random main shot. Every few seconds the lit shot moves to a neighboring shot. Only the
@@ -684,15 +684,15 @@ The elevated train hub.
 | Station destroyed | An explosion: flash, shockwave, debris thrown toward the flippers, the wreck smoldering; the flashers spin and skid to a stop | `city_hit`, rail screech and a crash (TODO); S: *"The 5:15 is delayed."* on the first | A line flips to DELAYED |
 | Completion | The last station stops dead and stutters, derails down the playfield to a crash at the flippers, the hexes close one by one, then green spreads from the roots | S: *"Skyrail unavailable."* for a perfect (stand-in), then *"All lines are now closed."* | Every line DELAYED, then roots tear up the track |
 
-#### Apex Terraces — overload, gold
+#### Apex Terraces — the climb, gold
 
 The luxury tower district with its manicured terraced gardens. The Steward's showpiece.
 
 | Phase | LEDs | Sound / callouts | DMD |
 |---|---|---|---|
 | Start | Gold bands step up the playfield, terrace by terrace, ending on the first lit shot | S: *"Residents of the Apex: please keep off the terraces."* | Terraced towers in gold |
-| Attention | The lit shot's center glows gold, and its filled ring segments swell with green. A segment that's about to drain flickers | Clean, expensive chimes | One terrace, with a growth gauge |
-| Hit | One more ring segment fills green, and the center flashes. Burst: a green radial wave from the shot, then gold growth travels across the playfield to the next shot | A wet creak per hit, deeper as the ring fills; burst is stone cracking and soil spilling. S: *"Terrace three: structural concern."* | The hedges swell, then the terrace bursts |
+| Attention | The setup shot glows gold (the pass lane arrow or the lift ramp's hex). While a climb is open, the arc ramp's hex glows gold and the arc's LEDs run down as the timer | Clean, expensive chimes | One terrace, with the climb's time |
+| Hit | A terrace taken: the arc flashes green. A summit floods the subway gold | Stone cracking and soil spilling. S: *"Terrace three: structural concern."* | The hedges swell, then the terrace bursts |
 | Intensity | Terrace bands rise faster. 75%: the backbox goes gold | The chimes go out of tune | The towers sway |
 | Completion | The manicured gold breaks into a wild green noise field over the whole playfield | S: *"This is a… premium… area."* O: *"Nothing is yours."* | The towers are covered in green |
 
@@ -855,7 +855,7 @@ Left out for now:
 5. Perks.
 6. Mini-wizards.
 7. High score categories.
-8. Rework Nimbus (choke points), Apex (overload) and Solarium (crawling vine). Nimbus and Apex need to become
+8. Rework Nimbus (choke points), Apex (the climb) and Solarium (crawling vine). Nimbus and Apex need to become
    exclusive modes as part of step 2, so do them early.
 
 #### Presentation

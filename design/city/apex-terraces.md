@@ -1,6 +1,6 @@
 # Apex Terraces
 
-**Status:** revisit. Homes alone don't give it a signature interaction.
+**Status:** built as the climb. The climb times and point values are start values, to tune by playing.
 
 ## The place
 
@@ -8,27 +8,34 @@ The city's most exclusive homes, cantilevered from the cliffs high on the mounta
 
 ## Signature
 
-To decide. What the place has today:
-
-- **The climb.** It's the highest homes, on a mountain.
-- **The wind.** Scrubbers strip the spores away, so the forest has to keep pushing.
-- **The gardens.** Manicured hedges that swell and burst.
+The climb. The arc ramp is the road up the cliff to the terraces, and the air thins the higher it goes.
 
 ## Gameplay
 
-**Direction:** takes Skyrail Station's old rules (lift ramp, drops, lift ramp, drops, lift ramp, then 2-ball on the drops), since Skyrail is now the roving train. The old mode is in git history.
+1. A setup shot flashes gold: the right pass lane first, then the lift ramp, taking turns.
+2. The setup shot opens a climb. The arc ramp lights, and its LEDs light gold all the way round, going out toward
+   the subway as the climb's time runs down.
+3. The arc ramp in time takes a terrace. A ball that goes on around into the subway reaches the summit, for a bonus.
+4. Running out of time costs nothing but the climb: the setup shot lights again.
+5. Each climb is shorter than the last: 8, 7, 6, then 5 seconds. Hydro's perk adds to each.
+6. Take 4 terraces to complete the mode, 2 from each setup shot.
 
-1. Lift ramp, drops, lift ramp, drops, lift ramp.
-2. The third lift ramp shot adds a ball.
-3. Then hit 5 drop targets to finish.
+Only the lit setup shot opens a climb. A spore burst takes 2 terraces with one climb. Each hit of a Root Lash makes
+the shot the climb is waiting on: the arc ramp if a climb is open, or else the setup shot. Picking up after the
+Sentinels keeps the terraces taken.
 
-The theme to work out. One reading: the lift ramp in its up position is the lift up the cliffs to the terraces, and the drop targets, aimed at from the upper flipper at the top, are the terraces' manicured hedges.
+Both setup shots send the ball to the right flipper, which shoots the arc ramp. The lift ramp then arc ramp is also
+the Express line combo, which pays as well.
 
-**Before (Apex's old rules):** one shot is lit. Each hit fills its ring. A full ring bursts the terrace, and the lit shot jumps to the far side. Take too long and the ring drains (the wind). Terraces need 3, then 4, then 5 hits. Burst 3. These are parked in [Spire Core](spire-core.md) for now.
+**Before:** an overload ring on one lit shot that drained without hits. The ring was too subtle to notice in play.
+Those rules are parked in [Spire Core](spire-core.md).
 
 ## Lighting
 
-**Today:** gold. Bands step up the playfield at the start, the next segment to drain flickers, and a burst is a green wave then a gold surge to the next shot. At completion, gold breaks into green.
+- **Setup:** the pass lane's arrow or the lift ramp's hex glows gold.
+- **Climb open:** the arc ramp's hex glows gold, and the arc's LEDs run down as the timer.
+- **Terrace taken:** the arc flashes green. A summit floods the subway gold.
+- **Completion:** gold breaks into green.
 
 ## Sound
 
@@ -63,6 +70,6 @@ The start and completion backgrounds, by [../art/environments.md](../art/environ
 
 ## Open questions
 
-- Its signature.
-- Cargo Quay also uses the lift ramp and the drops. The two need to feel different.
+- Whether the pass lane sends the ball to the right flipper reliably enough for the shortest climbs.
+- Whether a ball that reaches the arc ramp's opto and rolls back should count, or only one that makes the ramp.
 - Whether it stays homes, or becomes something else on the mountain.

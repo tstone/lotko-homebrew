@@ -50,11 +50,23 @@ const BRIGHT: f32 = 170.0;
 
 /// The intro background's measurements, which a plate aims for: half dark, a tenth bright
 const TARGET_DARK: f32 = 0.5;
+
+/// The luminance the plate's median is brought to: DARK, as the intro is, or `PLATE_MIDDLE` if it's set, lower for a
+/// place at night that should stay darker than the intro
+fn middle_target() -> f32 {
+  std::env::var("PLATE_MIDDLE")
+    .ok()
+    .and_then(|value| value.parse().ok())
+    .unwrap_or(DARK)
+}
 const TARGET_BRIGHT: f32 = 0.1;
 
 /// The brightest channel, in the image as generated, from which a pixel's own hue is kept whole. Darker pixels' hues
 /// are mostly noise, and they take the image's shadow color instead, more the darker they are.
 const HUE_TRUSTED: f32 = 24.0;
+
+/// The lowest channel value the panel shows lit, a little over the 28 where its first level starts
+const FIRST_LEVEL: f32 = 30.0;
 
 /// How much a reduced image's saturation is multiplied by, as reducing averages colors toward grey
 const SATURATION: f32 = 1.2;
@@ -654,8 +666,9 @@ fn balance(plate: &mut RgbaImage) -> f32 {
 /// together and applied to each, so the clip's light doesn't pump from frame to frame
 struct Balance {
   shadow: [f32; 3],
-  /// The luminance that becomes DARK
+  /// The image's median luminance, which becomes `target`
   middle: f32,
+  target: f32,
   /// How much luminance is stretched around it
   gain: f32,
 }
@@ -667,12 +680,14 @@ impl Balance {
     sorted.sort_by(f32::total_cmp);
     let at = |share: f32| sorted[((sorted.len() - 1) as f32 * share) as usize];
     let (middle, top) = (at(TARGET_DARK), at(1.0 - TARGET_BRIGHT));
-    // the line through (middle, DARK) and (top, BRIGHT), not so steep that it posterizes a flat image, and never
+    let target = middle_target();
+    // the line through (middle, target) and (top, BRIGHT), not so steep that it posterizes a flat image, and never
     // shallower than the image's own: an image with more contrast than the intro's keeps it
-    let gain = ((BRIGHT - DARK) / (top - middle).max(1.0)).clamp(1.0, 3.0);
+    let gain = ((BRIGHT - target) / (top - middle).max(1.0)).clamp(1.0, 3.0);
     Self {
       shadow,
       middle,
+      target,
       gain,
     }
   }
@@ -681,6 +696,7 @@ impl Balance {
     let Self {
       shadow,
       middle,
+      target: middle_to,
       gain,
     } = *self;
     for pixel in plate.pixels_mut() {
@@ -688,7 +704,7 @@ impl Balance {
       let lum = luminance(pixel).max(1.0);
       // below a knee the line eases toward 0 rather than reaching it, so the darkest pixels keep their hue to be lifted
       const KNEE: f32 = 25.0;
-      let line = DARK + (lum - middle) * gain;
+      let line = middle_to + (lum - middle) * gain;
       let target = if line < KNEE {
         KNEE * ((line - KNEE) / KNEE).exp()
       } else {
@@ -715,6 +731,16 @@ impl Balance {
         let floor = shadow.map(|channel| channel * lifted);
         let t = brightest / 60.0;
         rgb = [0, 1, 2].map(|channel| floor[channel] + (own[channel] - floor[channel]) * t);
+        // at the panel's first level, a channel a little under the brightest would go off while it shows, turning a
+        // near-grey (26, 34, 34) into a teal: one close to the brightest shows with it
+        let brightest = rgb.iter().cloned().fold(0.0, f32::max);
+        rgb = rgb.map(|channel| {
+          if channel >= brightest * 0.6 {
+            channel.max(FIRST_LEVEL)
+          } else {
+            channel
+          }
+        });
       }
       pixel.0 = [rgb[0], rgb[1], rgb[2], a].map(|channel| channel.round().clamp(0.0, 255.0) as u8);
     }

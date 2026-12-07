@@ -61,16 +61,17 @@ The start and completion backgrounds, by [../art/environments.md](../art/environ
 - **Time and light:** dawn. The first light on the glass domes, a lavender and pink sky, and the city below still
   in night shadow.
 - **Colors:** lavender and dawn pink, with the light on the glass as the brightest part.
-- **Camera:** at the foot of the central dome, looking up its glass, by the standard camera. The dome's white ribs and
-  glass fill the frame, catching the dawn, with the specimen tree's silhouette inside. A tilt from the top of the dome
-  against the sky down to its base. The sky is the calm band.
-- **Subject:** the central dome, seen large from its foot.
-- **In the scene:** glass domes on white ribs, the great central dome, white research buildings and terraces, and
-  through the glass the silhouettes of the botanical collection: old trees under glass.
-- **Start:** the domes catching the first light, perfect. Inside the central dome, the silhouette of a specimen tree,
-  and one cracked pane.
-- **Completion:** the central dome shattered and the old roots erupting through it, glass falling and glittering in
-  the dawn light.
+- **Camera:** inside the central dome, in the test lab, by the standard camera. A tall glass containment chamber
+  fills the middle of the frame, lit from within, with the Kilmore specimen inside it as a dark silhouette. Lab
+  benches and instruments in shadow frame the edges, and the dome's ribs and the dawn sky are overhead. A tilt from
+  the dome down to the chamber's base. The dawn through the dome is the calm band.
+- **Subject:** the containment chamber and the specimen inside it, seen large.
+- **In the scene:** the test lab: a containment chamber on a base of instruments, cables and pipes running into it,
+  white lab benches with sample cases, monitors, the central dome's white ribs and glass overhead, the dawn beyond.
+- **Start:** the lab running, perfect and sealed, the specimen a gnarled oak sapling held under study. One hairline
+  crack in the chamber's glass.
+- **Completion:** the chamber burst, the specimen grown into a great tree whose roots have torn through the lab and up
+  through the shattered dome, glass falling and glittering in the dawn light.
 - **Mood:** the city's crown at sunrise, then the reveal.
 
 ## Open questions

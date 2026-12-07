@@ -38,17 +38,27 @@ To design.
 
 ## Scene
 
-The start and completion backgrounds, by [../art/environments.md](../art/environments.md).
+Two backgrounds, by [../art/environments.md](../art/environments.md), made ahead of the mode. The Steward is drawn as
+[../art/flavor.md](../art/flavor.md) has it: no face or body, a seamless white pillar with one red light.
 
-Provisional until the place is designed.
+**The lab** (`dmd/intro/spire_core_lab.png`, played by `spire_core_lab.scene`): made.
 
-- **Time and light:** morning, after the Solarium's dawn: the city's first full daylight, on a city that's lost.
-- **Colors:** pale morning white and gold, with the Steward's red at the top of the spire.
-- **Camera:** at the spire's base, looking straight up it, by the standard camera. A tilt from the top of the spire
-  down to its base. The sky is the calm band.
-- **Subject:** the spire, with the Steward's red light at its top.
-- **Start:** the white spire unmarked and gleaming, the red light steady.
-- **Completion:** roots climbing to the top of the spire, the red light out.
+- **Time and light:** early morning, after the Solarium's dawn. Pale gold daylight through tall windows, and the
+  core's red ring.
+- **Camera:** inside the Steward's control lab high in the spire, looking down an aisle of white consoles to the core
+  at the far end, by the standard camera. A tilt up from the red lines on the floor to the core's red ring.
+- **Subject:** the core, a towering white pillar ringed with red.
+- **In the scene:** white consoles in rows, cable columns hanging from the ceiling, a polished floor with red lines
+  leading to the core, the city far below through the windows.
+
+**The battle** (`dmd/intro/spire_core_battle.png`, played by `spire_core_battle.scene`): made. A tilt down the core's slit to
+the sparks at its base.
+
+- **The fight, by moments.md:** left is city and right is forest. The core has turned gunmetal, its light narrowed to
+  a hard red slit, lighting the left red. Roots burst through the floor from the right and coil up the pillar,
+  flooding the right with the forest's green.
+- **In the scene:** the same lab shattered: broken consoles, torn cables, cracked windows, sparks where red meets
+  green.
 
 ## Open questions
 

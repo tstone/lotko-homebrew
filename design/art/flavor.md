@@ -78,9 +78,12 @@ To bring it up to the vats:
 
 ## The Steward
 
-The Steward's look needs redoing. Today it's a figure shaped like a person, made of white plastic shells with a red
-visor (`src/steward/steward_generator.rs`), and it reads as a robot. It should read as a sleek modern appliance
-instead: the city's design language made into an object.
+The Steward is a sleek modern appliance: the city's design language made into an object. The generator
+(`src/steward/steward_generator.rs`) draws it as a 32x32, straight on: a slim pillar with rounded ends, a silver ring
+around a vent in its top, and one red slit down its middle. It slides out from the left of the DMD for each of its
+lines, its slit following the voice, and back once it's said it (`src/steward/speaking.rs`, played by the callout
+queue after the chime). The higher the player has got up the city, the more of a foe it looks. The Sentinels show it
+in the flavor panel (`dmd/flavor/steward.scene`), and `dmd/steward_test.scene` is the slide on its own, to try out.
 
 - **No face, no body.** A seamless white form: a rounded pillar, a disc, or a lens set in a polished white ring.
   Large-radius corners, one chamfered edge catching the light as a one-pixel bright line.

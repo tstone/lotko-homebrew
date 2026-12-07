@@ -223,6 +223,24 @@ impl System for SoundLoaderSystem {
     for line in Callout::ALL {
       snd.preload_embedded(line.key(), line.bytes());
     }
+    drop(snd);
+
+    // the Steward's scene for a line is fitted to how long it is, which takes decoding it, so that's done now, off the
+    // game's thread, rather than the first time each is said
+    let resources = ctx.resources.clone();
+    let started = std::thread::Builder::new()
+      .name("steward lines".into())
+      .spawn(move || {
+        for line in Callout::ALL.iter().filter(|line| !line.is_oak()) {
+          let sound = format!("callouts/{}.mp3", line.key());
+          if let Err(error) = frontbox_scene::sound_length(&resources, &sound) {
+            log::warn!("Couldn't read {sound}: {error}");
+          }
+        }
+      });
+    if let Err(error) = started {
+      log::warn!("Couldn't start reading the Steward's lines: {error}");
+    }
 
     // We're done. Sounds will remain preloaded.
     ctx.systems.despawn_self();

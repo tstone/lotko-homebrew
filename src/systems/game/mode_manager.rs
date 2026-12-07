@@ -162,10 +162,9 @@ impl ModeManager {
     self.progression.steps_completed(2)
   }
 
-  // For Steward integrity (TODO.md, Sound)
-  #[allow(dead_code)]
-  pub fn districts_played(&self) -> usize {
-    self.progression.districts_played()
+  /// How far up the city the player has got ([`Progression::route_step`]), which the Steward breaks down with
+  pub fn route_step(&self) -> usize {
+    self.progression.route_step()
   }
 
   pub fn districts_completed(&self) -> usize {
@@ -341,11 +340,13 @@ impl ModeManager {
   /// The Steward's status line, which is less sure of itself once a district has fallen
   fn announce_ball(&self, ctx: &SystemContext) {
     ctx.play_sfx(sounds::SCAN_LIGHT);
-    ctx.say(if self.districts_completed() == 0 {
+    let line = if self.districts_completed() == 0 {
       Callout::AllSystemsWithinOperationalTolerance
     } else {
       Callout::ContinuingCityMaintenance
-    });
+    };
+    // `say` can't look this system up while it's saying it
+    ctx.say_at(line, self.route_step());
   }
 
   /// Every district's insert: off, a pulse, solid in its color, or green once it's completed. An available district only

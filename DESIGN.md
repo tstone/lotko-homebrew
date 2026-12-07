@@ -25,12 +25,17 @@ The city's civic AI. It was built to manage the city's green spaces: to trim the
 - **Its alerts are the instructions.** Every mode start is a public announcement that tells the player what to shoot, without breaking the fiction: *"Attention residents: unauthorized growth detected on the Solarium ramps. Please stand clear."*
 - **Direction:** calm, polite, corporate, unhurried, like a transit announcement. A soft two-note chime comes before each line. It never shouts until late in the game.
 
-- **It breaks down as the city falls.** A global *Steward integrity* level, set by the number of districts played
-  (0–6), controls the processing:
-  - 0–1: clean, with light PA reverb.
-  - 2–3: occasional dropouts and pitch wobble.
-  - 4–5: stutters, repeated syllables, wrong words.
-  - 6: barely holding together, with bitcrush and glitches.
+- **It breaks down as the city falls.** How far up the city the current player has got sets how well it holds
+  together:
+  - Tier 1 and gate 1: clean, with light PA reverb.
+  - Tier 2: occasional dropouts and pitch wobble.
+  - Tier 3 and gate 2: stutters, repeated syllables, wrong words.
+  - The finale: barely holding together, with bitcrush and glitches.
+
+  Its voice drops out from tier 2, more often and deeper with each step (`src/steward/speaking.rs`), and it looks more
+  of a foe. The rest is still to come.
+- **It's seen as it speaks.** It slides out from the left of the DMD for each of its lines, its red slit following its
+  voice, and slides back once it's said it.
 - **Casting:** text-to-speech works here, since a synthetic voice suits an AI. Record it clean and add the
   breakdown as processing, so one set of lines covers every integrity level.
 

@@ -49,7 +49,7 @@ The game is built with the default for each. Numbers are kept, as code comments 
 - [ ] Scenes for the program menu and the start button: `menu_opened_scene` and `program_chosen_scene` on `GameSelectSystem`, and `start_refused_scene` on `CreditsSystem`. None is set, so those moments are silent.
 - [ ] Music: the tracks are placeholders.
 - [ ] Music and background sounds need loop points.
-- [ ] Steward integrity: dropout, wobble, stutter and bitcrush on the Steward's voice as the city falls, or pre-rendered variants.
+- [ ] Steward integrity: its voice drops out from tier 2 (`src/steward/speaking.rs`). Still to do: wobble, stutter and bitcrush, or pre-rendered variants, and the breakdown on the DMD (the shell slipping, the slit stuttering).
 - [ ] `callouts/combos` and `callouts/blackout` are empty, and there's no `callouts/canopy`.
 
 ## Sound effects needed

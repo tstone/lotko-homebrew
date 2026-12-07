@@ -83,6 +83,20 @@ pub fn completing_dmd_scene(
     .ok()
 }
 
+/// Plays only the display layers of a scene through once over everything during play, leaving out its lights and
+/// sounds, such as an attract screen replayed as a game starts while the playfield's own lights carry on
+pub fn play_display_layers(name: &str, ctx: &SystemContext) {
+  let Some(scene) = completing_dmd_scene(&ctx.resources, name, ANNOUNCEMENT_DMD_LAYER) else {
+    return;
+  };
+  let mut scene = Scene::clone(scene.scene());
+  scene.layers.retain(|layer| matches!(layer, SceneLayer::Display(_)));
+  match PlayableScene::completing(scene) {
+    Ok(scene) => ctx.play_scene(&scene),
+    Err(error) => log::error!("{name} can't be played: {error}"),
+  }
+}
+
 /// Plays a DMD scene through once over everything during play, such as a plate as a multiball or a takeover starts
 /// (see design/art/). Nothing plays if it doesn't open.
 pub fn play_announcement(name: &str, ctx: &SystemContext) {

@@ -144,9 +144,17 @@ impl Progression {
     })
   }
 
-  /// Districts started this game, which is what wears the Steward down
-  pub fn districts_played(&self) -> usize {
-    self.count_districts(|state| matches!(state, ModeState::Played | ModeState::Completed))
+  /// How far up the city the player has got: the furthest step of the route they've started a place on, from 0 for tier 1
+  /// (or nothing started yet) to 5 for the finale. The Steward breaks down the higher it is.
+  pub fn route_step(&self) -> usize {
+    ROUTE
+      .iter()
+      .rposition(|step| {
+        step
+          .iter()
+          .any(|mode| matches!(self.state(*mode), ModeState::Played | ModeState::Completed))
+      })
+      .unwrap_or(0)
   }
 
   pub fn districts_completed(&self) -> usize {
@@ -204,6 +212,20 @@ const EARNED: &[Mode] = &[Mode::Groundswell];
 #[cfg(test)]
 mod tests {
   use super::*;
+
+  #[test]
+  fn the_route_step_is_the_furthest_one_started() {
+    let mut progression = Progression::new();
+    assert_eq!(progression.route_step(), 0);
+    progression.start(Mode::CargoQuay);
+    progression.complete(Mode::CargoQuay);
+    progression.start(Mode::NimbusPromenade);
+    assert_eq!(progression.route_step(), 1);
+    progression.complete(Mode::NimbusPromenade);
+    assert_eq!(progression.route_step(), 1, "opening tier 2 isn't reaching it");
+    progression.start(Mode::HelixVaults);
+    assert_eq!(progression.route_step(), 2);
+  }
 
   #[test]
   fn the_game_opens_with_the_first_choice() {
@@ -316,7 +338,6 @@ mod tests {
     }
 
     assert!(progression.available_modes(None).is_empty());
-    assert_eq!(progression.districts_played(), 3);
     assert_eq!(progression.districts_completed(), 3);
     assert_eq!(progression.state(Mode::SkyrailStation), ModeState::Unplayed);
     assert_eq!(progression.state(Mode::ApexTerraces), ModeState::Unplayed);
@@ -324,13 +345,12 @@ mod tests {
   }
 
   #[test]
-  fn districts_played_counts_unfinished_ones() {
+  fn districts_completed_leaves_out_unfinished_ones() {
     let mut progression = Progression::new();
     progression.start(Mode::MeridianBasins);
     progression.start(Mode::NimbusPromenade);
     progression.complete(Mode::NimbusPromenade);
 
-    assert_eq!(progression.districts_played(), 2);
     assert_eq!(progression.districts_completed(), 1);
   }
 

@@ -14,6 +14,7 @@ Scene(
         ),
       ),
     ),
+    // slides out from the left as it starts to speak, and back once it's said its line
     Display(
       display: "Dmd",
       layer: (
@@ -22,7 +23,7 @@ Scene(
           base: External(
             generator: "steward",
             settings: {
-              // the red in its visor follows its voice
+              // the red in its slit follows its voice
               "speech": ExternalEnvelope(
                 source: Sound(layer: "Voice"),
                 spread: Float(0.0, 1.0),
@@ -35,10 +36,19 @@ Scene(
         ),
         region: (
           transform: [
-            Translate(Fixed(20.0, 16.0)),
+            Translate(Keyframes(
+              keys: [
+                (at: 0.0, value: (-16.0, 16.0)),
+                (at: 0.2, value: (-16.0, 16.0)),
+                (at: 0.45, value: (16.0, 16.0), curve: EaseOut),
+                (at: 3.45, value: (16.0, 16.0)),
+                (at: 3.7, value: (-16.0, 16.0), curve: EaseIn),
+              ],
+              cycle: Once,
+            )),
           ],
           base: Rect(
-            width: Fixed(36.0),
+            width: Fixed(32.0),
             height: Fixed(32.0),
           ),
         ),

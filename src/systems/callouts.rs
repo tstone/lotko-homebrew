@@ -1,6 +1,8 @@
 use frontbox_core::prelude::*;
 use frontbox_sound::{CalloutRequest, SoundSystemExt};
 
+use crate::steward::SpeakingScene;
+use crate::systems::game::ModeManager;
 use crate::systems::sounds;
 
 /// How long a line about what just happened can wait for its turn before it's old news
@@ -229,8 +231,14 @@ impl Callout {
 }
 
 pub trait SayExt {
-  /// Have the Steward say a line. Lines are said one at a time, and `CalloutCompleted` reports the line's `key`.
+  /// Have the Steward say a line. Lines are said one at a time, and `CalloutCompleted` reports the line's `key`. The
+  /// Steward's own slide out on the DMD to say them ([`SpeakingScene`]), breaking down as high up the city as the
+  /// current player has got.
   fn say(&self, line: Callout);
+
+  /// [`say`](Self::say), for `ModeManager`, which `say` looks up for how far up the city the player has got and
+  /// can't while it's the one saying it: says it as the Steward sounds at `route_step`
+  fn say_at(&self, line: Callout, route_step: usize);
 
   /// Have the Steward say several lines back to back as one, such as "four", "of", "six". It's said the way the first
   /// is, and `CalloutCompleted` reports the first's `key`.
@@ -239,18 +247,40 @@ pub trait SayExt {
 
 impl<'a> SayExt for SystemContext<'a> {
   fn say(&self, line: Callout) {
-    self.play_callout(line.request());
+    self.say_all(&[line]);
+  }
+
+  fn say_at(&self, line: Callout, route_step: usize) {
+    say_all_at(self, &[line], route_step);
   }
 
   fn say_all(&self, lines: &[Callout]) {
-    let Some((first, rest)) = lines.split_first() else {
-      return;
-    };
-    let request = rest
-      .iter()
-      .fold(first.request(), |request, line| request.then(line.key()));
-    self.play_callout(request);
+    // out of a game, there's no route, and it's whole
+    let route_step = self
+      .systems
+      .get::<ModeManager>()
+      .map_or(0, |modes| modes.route_step());
+    say_all_at(self, lines, route_step);
   }
+}
+
+/// [`SayExt::say_all`], as the Steward sounds at `route_step`. A line it can't make the Steward's scene for is still
+/// said, without it.
+fn say_all_at(ctx: &SystemContext, lines: &[Callout], route_step: usize) {
+  let Some((first, rest)) = lines.split_first() else {
+    return;
+  };
+  let mut request = rest
+    .iter()
+    .fold(first.request(), |request, line| request.then(line.key()));
+  if !first.is_oak() {
+    let keys: Vec<&str> = lines.iter().map(|line| line.key()).collect();
+    match SpeakingScene::new(&ctx.resources, &keys, route_step) {
+      Ok(scene) => request = request.scene(scene),
+      Err(error) => log::error!("Couldn't make the Steward's scene for '{}': {error}", first.key()),
+    }
+  }
+  ctx.play_callout(request);
 }
 
 #[cfg(test)]

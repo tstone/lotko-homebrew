@@ -23,7 +23,6 @@ Scene(
         ),
       ),
     ),
-    // 36 wide, so its shoulders reach past the panel's edges
     Display(
       display: "Dmd",
       layer: (
@@ -43,7 +42,7 @@ Scene(
             Translate(Fixed(16.0, 16.0)),
           ],
           base: Rect(
-            width: Fixed(36.0),
+            width: Fixed(32.0),
             height: Fixed(32.0),
           ),
         ),

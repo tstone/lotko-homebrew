@@ -82,7 +82,7 @@ Scene(
           ],
           base: Text(
             text: Variable("value"),
-            font: "frontbox/fonts/TenFatGuys.ttf",
+            font: "frontbox/fonts/ldcBlackRound.ttf",
             size: Fixed(16.0),
             width: Fixed(118.0),
             height: Fixed(16.0),

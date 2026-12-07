@@ -42,7 +42,7 @@ Scene(
           ],
           base: Text(
             text: Fixed("Press Start"),
-            font: "frontbox/fonts/TenFatGuys.ttf",
+            font: "frontbox/fonts/NESCyrillic.ttf",
             size: Fixed(16.0),
             width: Fixed(124.0),
             height: Fixed(16.0),

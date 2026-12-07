@@ -2,9 +2,13 @@ use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
 use frontbox_pinball::{GameStarting, TurnActive, TurnStartReason, TurnStarting};
 
+use crate::systems::dmd::play_display_layers;
 use crate::systems::{Callout, SayExt};
 
-/// Opens the game, and each player's first turn with a scene as their ball is served. At the root, as no player is up
+/// The attract intro, whose display plays again as a game starts
+const INTRO_SCENE: &str = "attract/intro.scene";
+
+/// Opens the game with the attract intro on the DMD, and each player's first turn with a scene as their ball is served. At the root, as no player is up
 /// yet when it starts.
 pub struct GameGreeting {
   first_turn_scene: ScenePlayer,
@@ -23,6 +27,8 @@ impl System for GameGreeting {
     if event.is::<RoutineStarted<GameStarting>>() {
       ctx.say(Callout::GameStart);
       ctx.say(Callout::OakWake);
+      // once a game, not for each player, and nothing waits for it: the ball is served and the lines play over it
+      play_display_layers(INTRO_SCENE, ctx);
     } else if let Some(RoutineCompleted { routine, .. }) =
       event.downcast_ref::<RoutineCompleted<TurnStarting>>()
     {

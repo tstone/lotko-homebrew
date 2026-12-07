@@ -65,7 +65,7 @@ Scene(
               value: Variable("score"),
               format: Grouped,
             ),
-            font: "frontbox/fonts/TenFatGuys.ttf",
+            font: "frontbox/fonts/ldcBlackRound.ttf",
             size: Fixed(16.0),
             width: Fixed(118.0),
             height: Fixed(16.0),
@@ -78,7 +78,7 @@ Scene(
       ),
     ),
     Lights(
-      lights: Every,
+      lights: Tag("Playfield"),
       surface: Area("Playfield"),
       layer: (
         name: "Full",

@@ -10,16 +10,20 @@
 //!   art-src/{place}/{shot}/compare.png, with each one's measurements printed against the intro background's.
 //! - `make` reduces the image numbered `index` in the grid (0 to 3, as in its file name) to the plate
 //!   src/assets/dmd/intro/{place}_{shot}.png, and writes frames of the place's intro scene playing it, as the panel
-//!   would show them, to art-src/{place}/{shot}/preview.png.
+//!   would show them, to art-src/{place}/{shot}/preview.png. The scene's tilt is set to the plate's height, so it
+//!   travels from the plate's top to its bottom whatever shape the image was.
 //!
 //! Each prints the path of the image it wrote last.
+//!
+//! Set `PLATE_COLORS` to reduce a plate to that many colors, which snaps edges blended partway through a pixel to one
+//! side. It flattens the color into areas, as VGA art had, but doesn't make soft shapes sharp, so it's off by default.
 
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
 use frontbox_core::prelude::Resources;
-use frontbox_gfx::scene::{NestedScene, Variables};
-use frontbox_scene::Scene;
+use frontbox_gfx::scene::{NestedScene, Prop, Transform, Variables};
+use frontbox_scene::{Scene, SceneLayer};
 use image::imageops::{self, FilterType};
 use image::{Rgba, RgbaImage};
 
@@ -28,9 +32,6 @@ const LOTKO: &str = env!("CARGO_MANIFEST_DIR");
 /// The panel's size, and the plate's width
 const WIDTH: u32 = 128;
 const HEIGHT: u32 = 32;
-
-/// The plate's height, from an image generated at 2:1
-const PLATE_HEIGHT: u32 = 64;
 
 /// Luminance under which a pixel counts as dark, and over which as bright
 const DARK: f32 = 70.0;
@@ -100,6 +101,7 @@ fn make(place: &str, shot: &str, index: u32) -> Result<(), String> {
   let preview = source_folder(place, shot).join("preview.png");
   let scene_name = format!("dmd/intro/{file_stem}.scene");
   if shot == "start" && assets().join(&scene_name).is_file() {
+    fit_tilt(&assets().join(&scene_name), plate.height())?;
     let resources = Resources::new(assets());
     let scene = Scene::open(&resources, &scene_name).map_err(|error| format!("{scene_name}: {error}"))?;
     // the fade in done, the camera on its way, at rest, and at the end before the fade out
@@ -114,6 +116,35 @@ fn make(place: &str, shot: &str, index: u32) -> Result<(), String> {
     println!("No intro scene plays it, so this is the whole plate.");
   }
   println!("{}", preview.display());
+  Ok(())
+}
+
+/// Sets the scene's tilt to travel from the plate's top to its bottom: the first and last keys of the `Plate` layer's
+/// `Translate`, keeping the way they go, so a scene changed to tilt up still does
+fn fit_tilt(path: &Path, plate_height: u32) -> Result<(), String> {
+  let failed = |error: &dyn std::fmt::Display| format!("{}: {error}", path.display());
+  let source = std::fs::read_to_string(path).map_err(|error| failed(&error))?;
+  let mut scene = Scene::load(&source).map_err(|error| failed(&error))?;
+  let layer = scene
+    .layers
+    .iter_mut()
+    .filter_map(SceneLayer::as_display_mut)
+    .find(|layer| layer.layer.name.as_deref() == Some("Plate"))
+    .ok_or_else(|| failed(&"no layer named Plate"))?;
+  let Some(Transform::Translate(Prop::Keyframes(keyframes))) = layer.layer.fill.transform.first_mut() else {
+    return Err(failed(&"the Plate layer's first transform isn't a keyframed Translate"));
+  };
+  // the plate is centered on the panel: moving it half its spare height either way shows its top or its bottom
+  let reach = plate_height.saturating_sub(HEIGHT) as f32 / 2.0 / HEIGHT as f32;
+  let last = keyframes.keys.len() - 1;
+  for index in [0, last] {
+    let value = &mut keyframes.keys[index].value;
+    let way = if value.y == 0.0 && index == last { -1.0 } else { value.y.signum() };
+    value.y = way * reach;
+  }
+  let saved = scene.save().map_err(|error| failed(&error))?;
+  std::fs::write(path, saved + "\n").map_err(|error| failed(&error))?;
+  println!("The scene tilts over the plate's {} spare rows.", plate_height.saturating_sub(HEIGHT));
   Ok(())
 }
 
@@ -181,19 +212,60 @@ fn print_heading() -> Result<(), String> {
 fn reduce(path: &Path) -> Result<Reduced, String> {
   let source = image::open(path).map_err(|error| format!("{}: {error}", path.display()))?.to_rgba8();
   let height = (source.height() as f32 * WIDTH as f32 / source.width() as f32).round() as u32;
-  if height != PLATE_HEIGHT {
-    println!("Note: this image makes a plate {WIDTH}×{height}; one generated at --ar 2:1 makes {WIDTH}×{PLATE_HEIGHT}.");
-  }
   let mut plate = imageops::resize(&source, WIDTH, height, FilterType::Lanczos3);
   let generated = Measures::of(&plate);
   let stretch = balance(&mut plate);
+  let colors: usize = std::env::var("PLATE_COLORS").ok().and_then(|colors| colors.parse().ok()).unwrap_or(0);
+  if colors > 0 {
+    quantize(&mut plate, colors);
+  }
   Ok(Reduced { plate, generated, stretch })
 }
 
+/// Reduces the image to `count` colors, each pixel to its nearest, by k-means. An edge that fell partway through a
+/// pixel was blended to a color between its two sides, and a small palette snaps it to one of them.
+fn quantize(image: &mut RgbaImage, count: usize) {
+  let pixels: Vec<[f32; 3]> = image.pixels().map(|pixel| [0, 1, 2].map(|channel| pixel.0[channel] as f32)).collect();
+  // started from pixels spread evenly through the image's range of luminance
+  let mut by_luminance = pixels.clone();
+  by_luminance.sort_by(|a, b| (a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722).total_cmp(&(b[0] * 0.2126 + b[1] * 0.7152 + b[2] * 0.0722)));
+  let mut palette: Vec<[f32; 3]> =
+    (0..count).map(|index| by_luminance[(index * 2 + 1) * by_luminance.len() / (count * 2)]).collect();
+  let nearest = |palette: &[[f32; 3]], pixel: &[f32; 3]| {
+    (0..palette.len())
+      .min_by(|&a, &b| distance(&palette[a], pixel).total_cmp(&distance(&palette[b], pixel)))
+      .unwrap()
+  };
+  for _ in 0..12 {
+    let mut sums = vec![([0.0f32; 3], 0usize); count];
+    for pixel in &pixels {
+      let (sum, n) = &mut sums[nearest(&palette, pixel)];
+      for channel in 0..3 {
+        sum[channel] += pixel[channel];
+      }
+      *n += 1;
+    }
+    for (color, (sum, n)) in palette.iter_mut().zip(sums) {
+      if n > 0 {
+        *color = sum.map(|channel| channel / n as f32);
+      }
+    }
+  }
+  for (pixel, original) in image.pixels_mut().zip(&pixels) {
+    let color = palette[nearest(&palette, original)];
+    pixel.0 = [color[0].round() as u8, color[1].round() as u8, color[2].round() as u8, pixel.0[3]];
+  }
+}
+
+fn distance(a: &[f32; 3], b: &[f32; 3]) -> f32 {
+  (0..3).map(|channel| (a[channel] - b[channel]).powi(2)).sum()
+}
+
 /// Stretches the image's luminance so that half of it is dark and a tenth bright, as the intro is, keeping each
-/// pixel's hue. Then lifts the darkest values to where the panel shows them, and pushes saturation back up. Returns how
-/// much the luminance was stretched.
+/// pixel's hue. Then lifts the darkest values to where the panel shows them, toward the image's shadow color, and
+/// pushes saturation back up. Returns how much the luminance was stretched.
 fn balance(plate: &mut RgbaImage) -> f32 {
+  let shadow = shadow_color(plate);
   let mut sorted: Vec<f32> = plate.pixels().map(luminance).collect();
   sorted.sort_by(f32::total_cmp);
   let at = |share: f32| sorted[((sorted.len() - 1) as f32 * share) as usize];
@@ -211,15 +283,37 @@ fn balance(plate: &mut RgbaImage) -> f32 {
     let mut rgb = [r * scale, g * scale, b * scale];
     let grey = rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
     rgb = rgb.map(|channel| grey + (channel - grey) * SATURATION);
-    // the panel shows a channel under 28 as off: 0..60 of the brightest channel is moved into 34..60, so it shows
+    // the panel shows a channel under 28 as off: 0..60 of the brightest channel is moved into 34..60, so it shows. A
+    // near-black pixel's hue is noise, which lifting would make a color of its own (0, 1, 0 becomes a pure green), so
+    // the darker a pixel is, the more it takes the shadow color instead.
     let brightest = rgb.iter().cloned().fold(0.0, f32::max);
-    if brightest > 0.0 && brightest < 60.0 {
+    if brightest < 60.0 {
       let lifted = 34.0 + brightest * 26.0 / 60.0;
-      rgb = rgb.map(|channel| channel * lifted / brightest);
+      let own = rgb.map(|channel| channel * lifted / brightest.max(1.0));
+      let floor = shadow.map(|channel| channel * lifted);
+      let t = brightest / 60.0;
+      rgb = [0, 1, 2].map(|channel| floor[channel] + (own[channel] - floor[channel]) * t);
     }
     pixel.0 = [rgb[0], rgb[1], rgb[2], a].map(|channel| channel.round().clamp(0.0, 255.0) as u8);
   }
   gain
+}
+
+/// The hue of the image's shadows, with its brightest channel at 1: the average of its dark pixels that are bright
+/// enough for their hue to be more than noise. Grey if it has none.
+fn shadow_color(image: &RgbaImage) -> [f32; 3] {
+  let (mut sum, mut count) = ([0.0f32; 3], 0);
+  for pixel in image.pixels().filter(|pixel| (20.0..DARK).contains(&luminance(pixel))) {
+    for channel in 0..3 {
+      sum[channel] += pixel.0[channel] as f32;
+    }
+    count += 1;
+  }
+  let brightest = sum.iter().cloned().fold(0.0, f32::max);
+  if count == 0 || brightest == 0.0 {
+    return [1.0; 3];
+  }
+  sum.map(|channel| channel / brightest)
 }
 
 fn luminance(pixel: &Rgba<u8>) -> f32 {

@@ -146,9 +146,12 @@ place's Scene section says only where the camera stands and what fills the frame
 
 - **Close and low.** The camera stands next to the subject, usually looking up at it. The subject fills half to two
   thirds of the plate's height, and is often cut off by the frame: part of it large rather than all of it small.
-- **A 128×64 plate**, from an image generated at `--ar 2:1`, scaled to the panel's width with nothing cropped.
-- **A vertical tilt.** The window moves down (or up) the plate's 32 spare rows over 3 seconds, eased at the end, and
-  holds still for the last second, as the intro does. Faster than about 15 pixels a second shimmers.
+- **A 128×43 plate**, from an image generated at `--ar 3:1`, scaled to the panel's width with nothing cropped. Being
+  tried: a 2:1 image (128×64) gives the camera more to travel, but the first Cargo Quay plates at 2:1 were harder to
+  make out than at 3:1, as less of the image shows at once.
+- **A vertical tilt.** The window moves down (or up) the plate's spare rows (11 at 3:1) over 3 seconds, eased at the
+  end, and holds still for the last second, as the intro does. Faster than about 15 pixels a second shimmers.
+  `examples/plate.rs` sets the tilt to the plate's height when it makes the plate.
 - **A dark edge** in the foreground on one side or both, the lit subject in the middle, and the background lighter
   behind it.
 
@@ -159,27 +162,36 @@ A place that can't be shown this way says why in its Scene section. A wider plat
 
 ## Midjourney
 
-### Ask for a painting, not pixel art
+### The style reference does the pixels
 
 Prompting for "pixel art" gets the online style this direction is avoiding: outlines, chunky sprites and flat color.
-Ask for a painted adventure game background and do the pixelation yourself, in the reduction below. Midjourney's
-detail averages down into the rich texture the intro has.
+The style reference gets the look instead: [style-reference.png](style-reference.png), the intro background scaled up
+8× with hard pixel edges. With it, Midjourney paints in the intro's teal palette with chunky, hard-edged pixels and no
+outlines, at about the panel's own pixel size, so little blurs when it's reduced.
+
+Every generation uses it. The second Cargo Quay batch was made without it: it came back as a smooth blue digital
+painting, and its soft edges blurred on the panel.
+
+Words for softness work against it. "Painterly", "gouache", "brushwork" and "soft gradients" ask for edges that
+blend, and a blended edge is a blurred pixel once reduced.
 
 ### The template
 
 ```
-1990s hand-painted point-and-click adventure game background, Sierra VGA style, painterly gouache illustration with
-visible brushwork and soft dithered gradients, no outlines. Low angle close view [where the camera stands, looking at
-the subject], [the dark shape framing an edge], [a few things behind]. [the state: pristine or overrun]. [time of day
-and light sources], [weather] behind the [subject]. Deep [dominant color] shadows, the [subject] the only bright
-area, high contrast, strong silhouettes
---ar 2:1 --sref [the style reference] --no photo, photorealistic, 3d render, text, letters, numbers, signage, logos,
-people, characters, black outlines, cel shading, pixel art, UI, fog in foreground
+1990s point-and-click adventure game background, Sierra VGA style, crisp hard-edged shapes, flat areas of color, no
+outlines. Low angle close view [where the camera stands, looking at the subject], [the dark shape framing an edge],
+[a few things behind]. [the state: pristine or overrun]. [time of day and light sources], [weather] behind the
+[subject]. Deep [dominant color] shadows, the [subject] the only bright area, high contrast, strong silhouettes
+--ar 3:1 --no photo, photorealistic, 3d render, text, letters, numbers, signage, logos, people, characters, black
+outlines, cel shading, pixel art, UI, fog in foreground
 ```
 
-- The parts outside the brackets are the same for every place: the style, the close low camera, the contrast and
-  the `--no` list. They carry what makes a plate read on the panel, so change them here rather than in one place's
-  prompt.
+Attach [style-reference.png](style-reference.png) as a style reference (on the website, drop it on the prompt bar
+and choose Style Reference).
+
+- The parts outside the brackets are the same for every place: the style, the reference, the close low camera, the
+  contrast and the `--no` list. They carry what makes a plate read on the panel, so change them here rather than in
+  one place's prompt.
 - Lead with the style: Midjourney weights the start of a prompt most, and a long realistic description ahead of
   the style gets a photograph.
 - Keep the scene short: a subject and a few things. Every physical detail pulls toward a render.
@@ -196,8 +208,8 @@ people, characters, black outlines, cel shading, pixel art, UI, fog in foregroun
 
 ### Keeping the places together
 
-- **Style reference.** Once one plate is approved, pass it as `--sref` for every place after it, so they share
-  brushwork and palette. The intro background, scaled up nearest-neighbor, is worth trying as the first reference.
+- **One style reference for every place**, so they share palette and pixel structure. Its strength is `--sw`: lower
+  it if every place comes back teal, raise it if the pixels go soft.
 - **The overrun shot from the clean one.** Use the approved start image as an image prompt, or in Midjourney's
   editor repaint the regions that change, and describe the overrun state. The camera must stay put.
 - **Judge at panel size.** A grid thumbnail is still about three times the panel. Zoom out until an image is a
@@ -209,10 +221,11 @@ people, characters, black outlines, cel shading, pixel art, UI, fog in foregroun
 Midjourney's image is about 100 times the panel's pixels. `examples/plate.rs` reduces every image the same way,
 so the places stay consistent with each other:
 
-1. **Scale** to the panel's width, with nothing cropped: 128×64 from a 2:1 image.
+1. **Scale** to the panel's width, with nothing cropped: 128×43 from a 3:1 image.
 2. **Balance** the luminance to the intro's: half dark and a tenth bright, keeping each pixel's hue.
 3. **Lift the darkest values** to where the panel shows them, so the dark half keeps its texture rather than going
-   off.
+   off. They're lifted toward the image's shadow color, the average of its dark pixels, as the hue of a near-black
+   pixel is noise: lifted as it is, the faint green in a black container wall became pure green.
 4. **Push saturation** back up, as scaling averages colors toward grey.
 
 What the tool can't fix is an image without distinct shapes: balancing only spreads what's there. Its `compare`

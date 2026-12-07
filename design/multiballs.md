@@ -25,6 +25,19 @@ Where its locks come from is open, since they come from the Sentinels today (see
 
 Display: the ground splitting and a tower toppling.
 
+### Scene
+
+The start background, by [art/environments.md](art/environments.md). It isn't a place on the climb, so it isn't tied to
+an hour.
+
+- **Time and light:** night. The only strong light is the forest's glow rising out of the crack.
+- **Colors:** deep moss green (the mode's color) and yellow-green in the crack, the city's white in shadow around it.
+- **Camera:** street level at the edge of a crack splitting a white plaza, by the standard camera. A tilt from the
+  white tower leaning over to fall, down to the glowing crack where the roots heave the paving up.
+- **Subject:** the crack and the roots coming through it, with the tower falling behind.
+- **In the scene:** a plaza of white paving torn open and tipped up, massive oak roots, cracked white buildings at the
+  edges, a tall white tower leaning, dust in the air.
+
 ## Heartwood multiball
 
 **Status:** built.

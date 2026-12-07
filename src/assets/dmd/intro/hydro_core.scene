@@ -45,7 +45,7 @@ Scene(
               keys: [
                 (
                   at: 0.0,
-                  value: 0.0,
+                  value: 1.0,
                   curve: Linear,
                 ),
                 (
@@ -66,6 +66,59 @@ Scene(
               ],
               cycle: Once,
             )),
+          ],
+        ),
+      ),
+    ),
+    // the place's name, outlined so it reads over the plate
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Name",
+        fill: (
+          base: Solid(Fixed(255, 255, 255, 255)),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (at: 0.0, value: 1.0),
+                (at: 0.6, value: 0.0),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(64.0, 16.0)),
+          ],
+          base: Text(
+            text: Fixed("HYDRO CORE"),
+            font: "frontbox/fonts/SirClive.ttf",
+            size: Fixed(16.0),
+            width: Fixed(112.0),
+            height: Fixed(32.0),
+            align: Center,
+            vertical_align: Middle,
+            kerning: Fixed(0.0),
+            leading: Fixed(0.0),
+          ),
+          adjust: [
+            Stroke(
+              width: Fixed(1.0),
+              align: Outside,
+              fill: (
+                base: Solid(Fixed(0, 0, 0, 255)),
+                  adjust: [
+                    Opacity(Keyframes(
+                      keys: [
+                        (at: 0.0, value: 1.0),
+                        (at: 0.6, value: 0.0),
+                      ],
+                      cycle: Once,
+                    )),
+                  ],
+              ),
+            ),
           ],
         ),
       ),

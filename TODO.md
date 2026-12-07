@@ -47,7 +47,7 @@ The game is built with the default for each. Numbers are kept, as code comments 
 # Sound
 
 - [ ] Scenes for the program menu and the start button: `menu_opened_scene` and `program_chosen_scene` on `GameSelectSystem`, and `start_refused_scene` on `CreditsSystem`. None is set, so those moments are silent.
-- [ ] Music: the tracks are placeholders. Apex Terraces has none. `colyn-cyclone` (Derailment's) is free.
+- [ ] Music: the tracks are placeholders.
 - [ ] Music and background sounds need loop points.
 - [ ] Steward integrity: dropout, wobble, stutter and bitcrush on the Steward's voice as the city falls, or pre-rendered variants.
 - [ ] `callouts/combos` and `callouts/blackout` are empty, and there's no `callouts/canopy`.

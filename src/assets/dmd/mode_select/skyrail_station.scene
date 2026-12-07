@@ -1,8 +1,5 @@
 Scene(
   version: 2,
-  variables: {
-    "color": Color(255, 255, 255, 255),
-  },
   layers: [
     Display(
       display: "Dmd",
@@ -16,17 +13,33 @@ Scene(
     Display(
       display: "Dmd",
       layer: (
-        name: "Text",
+        name: "Plate",
         fill: (
-          base: Solid(Variable("color")),
+          transform: [
+            Translate(Fixed(0.0, 0.0)),
+          ],
+          base: Image(
+            name: "dmd/intro/skyrail_station_start.gif",
+            frame: Fixed(0.0),
+            size: Native,
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Name",
+        fill: (
+          base: Solid(Fixed(255, 255, 255, 255)),
         ),
         region: (
           transform: [
-            Translate(Fixed(58.0, 16.0)),
+            Translate(Fixed(64.0, 16.0)),
           ],
           base: Text(
             text: Fixed("SKYRAIL STATION"),
-            font: "frontbox/fonts/TenFatGuys.ttf",
+            font: "frontbox/fonts/SirClive.ttf",
             size: Fixed(16.0),
             width: Fixed(112.0),
             height: Fixed(32.0),
@@ -35,6 +48,15 @@ Scene(
             kerning: Fixed(0.0),
             leading: Fixed(0.0),
           ),
+          adjust: [
+            Stroke(
+              width: Fixed(1.0),
+              align: Outside,
+              fill: (
+                base: Solid(Fixed(0, 0, 0, 255)),
+              ),
+            ),
+          ],
         ),
       ),
     ),

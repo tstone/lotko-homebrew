@@ -1,44 +1,5 @@
 Scene(
   version: 2,
-  variables: {
-    "color": Color(255, 255, 255, 255),
-    // how bright the grow lights are, and how grown each row's crops
-    "basin_light": Value("basin_light"),
-    "back_growth": Value("back_growth"),
-    "front_growth": Value("front_growth"),
-  },
-  values: {
-    // the grow lights come on, then the crops grow in, the back row first
-    "basin_light": Float(Keyframes(
-      keys: [
-        (at: 0.0, value: 0.0),
-        (at: 0.5, value: 1.0, curve: EaseIn),
-      ],
-      cycle: Once,
-    )),
-    "back_growth": Float(Keyframes(
-      keys: [
-        (at: 0.0, value: 0.0),
-        (at: 0.3, value: 0.0),
-        (at: 1.6, value: 1.0, curve: EaseInOut),
-      ],
-      cycle: Once,
-    )),
-    "front_growth": Float(Keyframes(
-      keys: [
-        (at: 0.0, value: 0.0),
-        (at: 0.8, value: 0.0),
-        (at: 2.2, value: 1.0, curve: EaseInOut),
-      ],
-      cycle: Once,
-    )),
-  },
-  timing: (
-    // plays through once each time the screen comes up, then stays grown
-    duration: 2.5,
-    cycle: Once,
-    end: Hold,
-  ),
   layers: [
     Display(
       display: "Dmd",
@@ -49,35 +10,18 @@ Scene(
         ),
       ),
     ),
-    // the basins sit right of the name: a back row, smaller, dimmer and higher
     Display(
       display: "Dmd",
       layer: (
-        name: "Back Basin 1",
+        name: "Plate",
         fill: (
-          base: External(
-            generator: "basin",
-            settings: {
-              "growth": Variable("back_growth"),
-              "light": Variable("basin_light"),
-              "plants": Fixed(2.0),
-              "width": Fixed(16.0),
-              "height": Fixed(18.0),
-              "variant": Fixed(20.0),
-            },
-            size: Native,
-          ),
-          adjust: [
-            Brightness(Fixed(0.4)),
-          ],
-        ),
-        region: (
           transform: [
-            Translate(Fixed(76.0, 11.0)),
+            Translate(Fixed(0.0, 0.046875)),
           ],
-          base: Rect(
-            width: Fixed(16.0),
-            height: Fixed(18.0),
+          base: Image(
+            name: "dmd/intro/meridian_basins_start.gif",
+            frame: Fixed(0.0),
+            size: Native,
           ),
         ),
       ),
@@ -85,148 +29,34 @@ Scene(
     Display(
       display: "Dmd",
       layer: (
-        name: "Back Basin 2",
+        name: "Name",
         fill: (
-          base: External(
-            generator: "basin",
-            settings: {
-              "growth": Variable("back_growth"),
-              "light": Variable("basin_light"),
-              "plants": Fixed(2.0),
-              "width": Fixed(16.0),
-              "height": Fixed(18.0),
-              "variant": Fixed(21.0),
-            },
-            size: Native,
-          ),
-          adjust: [
-            Brightness(Fixed(0.4)),
-          ],
+          base: Solid(Fixed(255, 255, 255, 255)),
         ),
         region: (
           transform: [
-            Translate(Fixed(92.0, 11.0)),
-          ],
-          base: Rect(
-            width: Fixed(16.0),
-            height: Fixed(18.0),
-          ),
-        ),
-      ),
-    ),
-    Display(
-      display: "Dmd",
-      layer: (
-        name: "Back Basin 3",
-        fill: (
-          base: External(
-            generator: "basin",
-            settings: {
-              "growth": Variable("back_growth"),
-              "light": Variable("basin_light"),
-              "plants": Fixed(2.0),
-              "width": Fixed(16.0),
-              "height": Fixed(18.0),
-              "variant": Fixed(22.0),
-            },
-            size: Native,
-          ),
-          adjust: [
-            Brightness(Fixed(0.4)),
-          ],
-        ),
-        region: (
-          transform: [
-            Translate(Fixed(108.0, 11.0)),
-          ],
-          base: Rect(
-            width: Fixed(16.0),
-            height: Fixed(18.0),
-          ),
-        ),
-      ),
-    ),
-    // the front row, its pipes joined into one line
-    Display(
-      display: "Dmd",
-      layer: (
-        name: "Front Basin 1",
-        fill: (
-          base: External(
-            generator: "basin",
-            settings: {
-              "growth": Variable("front_growth"),
-              "light": Variable("basin_light"),
-              "plants": Fixed(3.0),
-              "width": Fixed(24.0),
-              "height": Fixed(24.0),
-              "variant": Fixed(1.0),
-            },
-            size: Native,
-          ),
-        ),
-        region: (
-          transform: [
-            Translate(Fixed(80.0, 20.0)),
-          ],
-          base: Rect(
-            width: Fixed(24.0),
-            height: Fixed(24.0),
-          ),
-        ),
-      ),
-    ),
-    Display(
-      display: "Dmd",
-      layer: (
-        name: "Front Basin 2",
-        fill: (
-          base: External(
-            generator: "basin",
-            settings: {
-              "growth": Variable("front_growth"),
-              "light": Variable("basin_light"),
-              "plants": Fixed(3.0),
-              "width": Fixed(24.0),
-              "height": Fixed(24.0),
-              "variant": Fixed(2.0),
-            },
-            size: Native,
-          ),
-        ),
-        region: (
-          transform: [
-            Translate(Fixed(104.0, 20.0)),
-          ],
-          base: Rect(
-            width: Fixed(24.0),
-            height: Fixed(24.0),
-          ),
-        ),
-      ),
-    ),
-    Display(
-      display: "Dmd",
-      layer: (
-        name: "Text",
-        fill: (
-          base: Solid(Variable("color")),
-        ),
-        region: (
-          transform: [
-            Translate(Fixed(61.5, 16.0)),
+            Translate(Fixed(64.0, 16.0)),
           ],
           base: Text(
-            text: Fixed("MERIDIAN \nBASINS"),
+            text: Fixed("MERIDIAN\nBASINS"),
             font: "frontbox/fonts/SirClive.ttf",
             size: Fixed(16.0),
-            width: Fixed(119.0),
+            width: Fixed(112.0),
             height: Fixed(32.0),
-            align: Left,
+            align: Center,
             vertical_align: Middle,
             kerning: Fixed(0.0),
             leading: Fixed(0.0),
           ),
+          adjust: [
+            Stroke(
+              width: Fixed(1.0),
+              align: Outside,
+              fill: (
+                base: Solid(Fixed(0, 0, 0, 255)),
+              ),
+            ),
+          ],
         ),
       ),
     ),

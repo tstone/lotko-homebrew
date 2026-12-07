@@ -180,13 +180,18 @@ impl System for ApexTerracesMode {
     self.run.begin(ctx);
   }
 
-  /// A resume keeps the terraces burst, and starts the current one's ring over
+  /// A resume from the menu keeps the terraces burst, and starts the current one's ring over. Picking up in play after
+  /// the Sentinels keeps the ring as it was, and it starts draining again.
   fn on_reactivate(&mut self, ctx: &SystemContext) {
     ctx.activate_light_declarations();
-    self.filled = 0;
-    self.run.reset_progress();
-    self.render_ring(ctx);
     self.run.begin(ctx);
+    if self.run.is_starting() {
+      self.filled = 0;
+      self.run.reset_progress();
+    } else if self.filled > 0 {
+      self.restart_drain(ctx);
+    }
+    self.render_ring(ctx);
   }
 
   fn on_deactivate(&mut self, ctx: &SystemContext) {

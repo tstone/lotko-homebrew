@@ -1,0 +1,142 @@
+Scene(
+  version: 2,
+  timing: (
+    duration: 4.0,
+    cycle: Once,
+  ),
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Plate",
+        fill: (
+          transform: [
+            Translate(Keyframes(
+              keys: [
+                (
+                  at: 0.0,
+                  value: (0.0, 0.171875),
+                  curve: Linear,
+                ),
+                (
+                  at: 3.0,
+                  value: (0.0, -0.171875),
+                  curve: EaseOut,
+                ),
+              ],
+              cycle: Once,
+            )),
+          ],
+          base: Image(
+            name: "dmd/intro/groundswell_start.png",
+            size: Native,
+          ),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (
+                  at: 0.0,
+                  value: 1.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.4,
+                  value: 1.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 3.7,
+                  value: 1.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 4.0,
+                  value: 0.0,
+                  curve: Linear,
+                ),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Name",
+        fill: (
+          base: Solid(Fixed(255, 255, 255, 255)),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (
+                  at: 0.0,
+                  value: 1.0,
+                  curve: Linear,
+                ),
+                (
+                  at: 0.6,
+                  value: 0.0,
+                  curve: Linear,
+                ),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(64.0, 16.0)),
+          ],
+          base: Text(
+            text: Fixed("GROUND\nSWELL"),
+            font: "frontbox/fonts/SirClive.ttf",
+            size: Fixed(16.0),
+            width: Fixed(112.0),
+            height: Fixed(32.0),
+            align: Center,
+            vertical_align: Middle,
+            kerning: Fixed(0.0),
+            leading: Fixed(0.0),
+          ),
+          adjust: [
+            Stroke(
+              width: Fixed(1.0),
+              align: Outside,
+              fill: (
+                base: Solid(Fixed(0, 0, 0, 255)),
+                adjust: [
+                  Opacity(Keyframes(
+                    keys: [
+                      (
+                        at: 0.0,
+                        value: 1.0,
+                        curve: Linear,
+                      ),
+                      (
+                        at: 0.6,
+                        value: 0.0,
+                        curve: Linear,
+                      ),
+                    ],
+                    cycle: Once,
+                  )),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  ],
+)

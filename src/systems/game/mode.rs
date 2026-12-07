@@ -155,7 +155,7 @@ impl Mode {
       Self::CalderaGenerator => Some("music/65daysofstatic-crash-tactics.mp3"),
       Self::Groundswell => Some("music/inzo-im-dreaming.mp3"),
       Self::HelixVaults => Some("music/substan-syntax.mp3"),
-      _ => None,
+      Self::ApexTerraces => Some("music/colyn-cyclone.mp3"),
     }
   }
 
@@ -191,8 +191,8 @@ impl Mode {
       Self::HelixVaults => ("helix_vaults.scene", "helix_vaults_start"),
       Self::CalderaGenerator => ("caldera_generator.scene", "caldera_generator_start"),
       Self::HalcyonVents => ("halcyon_vents.scene", "halcyon_vents_start"),
-      // not a place on the map
-      Self::Groundswell => return None,
+      // not a place on the map, but the ground splitting under the city
+      Self::Groundswell => ("groundswell.scene", "groundswell_start"),
     };
     Some(Intro {
       scene: format!("dmd/intro/{scene}"),
@@ -378,7 +378,9 @@ mod tests {
   /// so one that doesn't open or never completes would keep it there.
   #[test]
   fn intro_scenes_open_and_complete() {
-    let resources = Resources::new(concat!(env!("CARGO_MANIFEST_DIR"), "/src/assets"));
+    let mut resources = Resources::new(concat!(env!("CARGO_MANIFEST_DIR"), "/src/assets"));
+    // for the place's name, on the menu page and fading out of the intro
+    frontbox_display::add_bundle(&mut resources);
     let modes = [
       Mode::HydroCore,
       Mode::SkyrailStation,
@@ -405,6 +407,7 @@ mod tests {
           intro.scene
         );
       }
+      frontbox_scene::Scene::open(&resources, mode.menu_scene()).unwrap();
     }
   }
 

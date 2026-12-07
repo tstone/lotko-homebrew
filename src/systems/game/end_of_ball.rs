@@ -1,6 +1,6 @@
 use frontbox_core::prelude::*;
 use frontbox_pinball::{GameEndReason, GameEnding, GameManagerExt, TurnEndReason, TurnEnding};
-use frontbox_sound::SoundSystem;
+use frontbox_sound::SoundSystemExt;
 
 use crate::systems::game::ModeManager;
 use crate::systems::sounds::LANE_HIT_COMPLETE;
@@ -19,9 +19,9 @@ impl EndOfBallSystem {
   }
 
   fn on_end_of_ball(&self, ctx: &SystemContext) {
-    let mut sound = ctx.systems.expect::<SoundSystem>();
-    sound.stop_music(Duration::from_millis(500));
-    sound.play_sfx(LANE_HIT_COMPLETE);
+    // the music isn't stopped here: the mode manager releases it as the turn ends, and the music system fades it. Stopping
+    // it behind the music system's back left a track it had paused with nothing to resume, so the next ball was silent.
+    ctx.play_sfx(LANE_HIT_COMPLETE);
 
     // TODO: DMD bonus or something
 

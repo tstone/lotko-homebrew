@@ -23,6 +23,10 @@
 //! Each of \`make\` and \`animate\` points the scene at the plate it writes and removes the other kind, so a place has a
 //! still plate or a moving one, and the game finds either.
 //!
+//! - `menu` sets the place's mode select page to show its plate as the intro starts on it (`make` and `animate` do this
+//!   themselves), and writes the page and the intro taking over from it to art-src/{place}/start/menu.png. With no
+//!   place given, it does every place.
+//!
 //! Each prints the path of the image it wrote last.
 //!
 //! Set `PLATE_COLORS` to reduce a plate to that many colors, which snaps edges blended partway through a pixel to one
@@ -83,6 +87,21 @@ const CLIP_FPS: u32 = 20;
 /// so still areas wobble a little, which the panel would show as sparkle.
 const STEADY: i32 = 10;
 
+/// The places with an intro, as their art-src folders are named
+const PLACES: [&str; 11] = [
+  "meridian-basins",
+  "cargo-quay",
+  "hydro-core",
+  "nimbus-promenade",
+  "skyrail-station",
+  "apex-terraces",
+  "solarium-atrium",
+  "helix-vaults",
+  "caldera-generator",
+  "halcyon-vents",
+  "groundswell",
+];
+
 const IMAGE_EXTENSIONS: [&str; 4] = ["png", "jpg", "jpeg", "webp"];
 const CLIP_EXTENSIONS: [&str; 1] = ["mp4"];
 
@@ -98,7 +117,9 @@ fn main() {
     ["animate", place, shot, index, start] => {
       parsed(index).and_then(|index| animate(place, shot, index, start.parse().map_err(|_| format!("{start} isn't seconds"))?))
     }
-    _ => Err("usage: plate compare <place> <shot> | make <place> <shot> <index> | animate <place> <shot> <index> [start]".into()),
+    ["menu"] => PLACES.iter().try_for_each(|place| menu(place)),
+    ["menu", place] => menu(place),
+    _ => Err("usage: plate compare <place> <shot> | make <place> <shot> <index> | animate <place> <shot> <index> [start] | menu [place]".into()),
   };
   if let Err(error) = result {
     eprintln!("{error}");
@@ -161,7 +182,8 @@ fn make(place: &str, shot: &str, index: u32) -> Result<(), String> {
       plate.height(),
       None,
     )?;
-    let resources = Resources::new(assets());
+    fit_menu(&file_stem)?;
+    let resources = resources();
     let scene =
       Scene::open(&resources, &scene_name).map_err(|error| format!("{scene_name}: {error}"))?;
     // the fade in done, the camera on its way, at rest, and at the end before the fade out
@@ -235,7 +257,8 @@ fn animate(place: &str, shot: &str, index: u32, start: f32) -> Result<(), String
     frames[0].height(),
     Some(frames.len()),
   )?;
-  let resources = Resources::new(assets());
+  fit_menu(&file_stem)?;
+  let resources = resources();
   let scene =
     Scene::open(&resources, &scene_name).map_err(|error| format!("{scene_name}: {error}"))?;
   let length = scene
@@ -260,6 +283,62 @@ fn animate(place: &str, shot: &str, index: u32, start: f32) -> Result<(), String
   println!("{scene_name} playing it, as the panel shows it.");
   println!("{}", preview.display());
   Ok(())
+}
+
+/// Sets the place's mode select page to its intro's first frame, and writes the page, then the intro taking over from it
+fn menu(place: &str) -> Result<(), String> {
+  let file_stem = place.replace('-', "_");
+  fit_menu(&file_stem)?;
+  let resources = resources();
+  let open = |name: &str| Scene::open(&resources, name).map_err(|error| format!("{name}: {error}"));
+  let page = open(&format!("dmd/mode_select/{file_stem}.scene"))?;
+  let intro = open(&format!("dmd/intro/{file_stem}.scene"))?;
+  let draw = |scene: &Scene, time: f32| panel(&on_black(&scene.draw(WIDTH, HEIGHT, time, 0, &Variables::new(), None)));
+  let frames = vec![draw(&page, 0.0), draw(&intro, 0.0), draw(&intro, 0.3), draw(&intro, 0.6), draw(&intro, 1.5)];
+  let out = source_folder(place, "start").join("menu.png");
+  save(&stacked(&frames), &out)?;
+  println!("{}", out.display());
+  Ok(())
+}
+
+/// Sets the mode select page's Plate layer to the intro's plate as the intro starts: the same image, at its first frame,
+/// where the intro's camera starts, at full strength. Choosing the place then hands the page to the intro unchanged.
+fn fit_menu(file_stem: &str) -> Result<(), String> {
+  let read = |path: &Path| -> Result<Scene, String> {
+    let source = std::fs::read_to_string(path).map_err(|error| format!("{}: {error}", path.display()))?;
+    Scene::load(&source).map_err(|error| format!("{}: {error}", path.display()))
+  };
+  let intro_path = assets().join(format!("dmd/intro/{file_stem}.scene"));
+  let page_path = assets().join(format!("dmd/mode_select/{file_stem}.scene"));
+  let mut intro = read(&intro_path)?;
+  let mut page = read(&page_path)?;
+  let mut fill = plate_of(&mut intro)
+    .ok_or_else(|| format!("{}: no layer named Plate", intro_path.display()))?
+    .clone();
+  for transform in &mut fill.transform {
+    if let Transform::Translate(Prop::Keyframes(keyframes)) = transform {
+      *transform = Transform::Translate(Prop::Fixed(keyframes.keys[0].value));
+    }
+  }
+  if let FillNode::Image { frame: Some(frame), .. } = &mut fill.base {
+    *frame = Prop::Fixed(0.0);
+  }
+  // the intro's fades are its own
+  fill.adjust.clear();
+  *plate_of(&mut page).ok_or_else(|| format!("{}: no layer named Plate", page_path.display()))? = fill;
+  let saved = page.save().map_err(|error| format!("{}: {error}", page_path.display()))?;
+  std::fs::write(&page_path, saved + "
+").map_err(|error| format!("{}: {error}", page_path.display()))
+}
+
+/// The fill of the scene's layer named Plate
+fn plate_of(scene: &mut Scene) -> Option<&mut frontbox_gfx::scene::Fill> {
+  scene
+    .layers
+    .iter_mut()
+    .filter_map(SceneLayer::as_display_mut)
+    .find(|layer| layer.layer.name.as_deref() == Some("Plate"))
+    .map(|layer| &mut layer.layer.fill)
 }
 
 /// The clip's frames from `start`, CLIP_SECONDS of them at CLIP_FPS, each scaled to the plate's width. ffmpeg writes them
@@ -901,6 +980,13 @@ fn save(image: &RgbaImage, path: &Path) -> Result<(), String> {
   image
     .save(path)
     .map_err(|error| format!("{}: {error}", path.display()))
+}
+
+/// The game's content, with frontbox's fonts, which the places' names are drawn in
+fn resources() -> Resources {
+  let mut resources = Resources::new(assets());
+  frontbox_display::add_bundle(&mut resources);
+  resources
 }
 
 fn assets() -> PathBuf {

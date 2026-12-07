@@ -31,6 +31,11 @@ so still areas don't sparkle. It writes `{place}_start.gif`, whose scene plays t
 and opens a GIF of the scene as the panel shows it. The game finds the plate by name, so the place's entry in
 `Mode::intro` names the `.gif`.
 
+The place's page in the mode select menu (`src/assets/dmd/mode_select/{place}.scene`) shows the plate behind its name,
+held where the intro starts. Choosing it hands the page to the intro unchanged: the intro starts on the same frame and
+fades the name out as the camera moves. Making a plate keeps the page in step; after changing an intro scene by hand,
+`scripts/plate.sh menu {place}` does it and writes the handoff to `art-src/{place}/start/menu.png`.
+
 Generate the clean version first. Use it as the image and style reference for the overrun version, so the two share
 a camera.
 

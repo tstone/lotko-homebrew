@@ -5,10 +5,10 @@ Scene(
     "artist": Text("INZO"),
     "credit": Text("INZO - Wonder"),
   },
-  // the credit sweeps across the quest strip (x 35 to 128) at 50px a second, from just off its right edge until a
-  // credit up to 160px wide is off its left
+  // the credit sweeps across the quest strip (x 35 to 128) at about 31px a second, slow enough to read, from just off
+  // its right edge until a credit up to 160px wide is off its left
   timing: (
-    duration: 5.0,
+    duration: 8.0,
     cycle: Once,
   ),
   layers: [
@@ -23,8 +23,8 @@ Scene(
               keys: [
                 (at: 0.0, value: 0.0),
                 (at: 0.15, value: 1.0, curve: EaseOut),
-                (at: 4.7, value: 1.0),
-                (at: 5.0, value: 0.0, curve: EaseIn),
+                (at: 7.7, value: 1.0),
+                (at: 8.0, value: 0.0, curve: EaseIn),
               ],
             )),
           ],
@@ -54,7 +54,7 @@ Scene(
             Translate(Keyframes(
               keys: [
                 (at: 0.0, value: (328.0, 28.5)),
-                (at: 5.0, value: (78.0, 28.5), curve: Linear),
+                (at: 8.0, value: (78.0, 28.5), curve: Linear),
               ],
             )),
           ],

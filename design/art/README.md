@@ -1,0 +1,49 @@
+# Art direction
+
+Lotko's art comes in two looks. Both are drawn for a 128×32 RGB DMD.
+
+- [environments.md](environments.md): places. Painted backgrounds in the style of early-90s VGA adventure games,
+  generated with Midjourney and reduced to the panel by hand. They play for a few seconds at a mode's start and
+  completion. The intro background (`src/assets/dmd/bg/forest-light.png`) is the reference.
+- [flavor.md](flavor.md): things that move and report progress (vats, roots, the Steward, splatters). These are pixel
+  art drawn by Rust image generators. The Helix Vaults vats (`src/helix/vat_generator.rs`) are the reference.
+
+Both looks share one world (the city's white and aluminum, the forest's roots), one light on the panel and one set of
+reserved colors.
+
+## Making a place's background
+
+1. Read [environments.md](environments.md) and the place's **Scene** section in [../city/](../city/README.md).
+2. Write the prompt from the template in environments.md, using the place's camera, light, objects and state.
+3. Generate the clean version first. Use it as the image and style reference for the overrun version, so the two
+   share a camera.
+4. Reduce it to the panel by the steps in environments.md, then check it on the glass.
+
+## The panel, in numbers
+
+The PIN2DMD driver (`frontbox-dmd/src/pin2dmd.rs`) sends 6 bits a channel (64 levels) through a gamma of 2.2, by
+default with no dithering. A channel's 8-bit value comes out as:
+
+| Value in the image | Level on the panel |
+|---|---|
+| 0–27 | off |
+| 28–46 | 1 |
+| 47–58 | 2 |
+| 59–68 | 3 |
+| 69–76 | 4 |
+| 77–83 | 5 |
+
+The bottom 11% of the range is black, and the next 20% holds only a handful of levels. Shadows that should hold
+detail need their brightest channel at 45 or above. A smooth gradient below about 70 bands into steps.
+
+How the reference images measure up:
+
+| Image | Panel colors | Brightest channel (10th / 50th / 90th percentile) | Pixels shown black | Mean saturation |
+|---|---|---|---|---|
+| `bg/forest-light.png` | 2148 | 41 / 111 / 206 | 2% | 0.77 |
+| `neon-blue.png` | 596 | 0 / 83 / 254 | 39% | 0.71 |
+| `lotko.png` | 274 | 16 / 19 / 255 | 60% | 0.38 |
+
+The forest image looks rich on the glass because almost none of it falls below black, most of it sits in the middle
+values, and it's strongly saturated within one hue family (teal and cyan), with a little warm yellow-green. Images
+with large black areas and a few bright marks look thin next to it.

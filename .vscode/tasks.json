@@ -94,9 +94,30 @@
             "args": ["-tt", "pinball1", "journalctl", "-u", "lotko", "-f", "-n", "50"],
             "problemMatcher": [],
             "presentation": { "panel": "dedicated" }
+        },
+        {
+            "label": "midjourney: import downloads",
+            "detail": "Move Midjourney images from Downloads into art-src/{place}/{shot}/ (scripts/midjourney-import.sh)",
+            "type": "process",
+            "command": "C:/Program Files/Git/bin/bash.exe",
+            "args": ["${workspaceFolder}/scripts/midjourney-import.sh", "${input:artPlace}", "${input:artShot}"],
+            "problemMatcher": [],
+            "presentation": { "panel": "shared", "clear": true }
         }
     ],
     "inputs": [
+        {
+            "id": "artPlace",
+            "type": "pickString",
+            "description": "The place the images are for",
+            "options": ["apex-terraces", "caldera-generator", "cargo-quay", "halcyon-vents", "helix-vaults", "hydro-core", "meridian-basins", "nimbus-promenade", "skyrail-station", "solarium-atrium", "spire-core", "attract"]
+        },
+        {
+            "id": "artShot",
+            "type": "pickString",
+            "description": "Which of the place's backgrounds",
+            "options": ["start", "completion"]
+        },
         {
             "id": "frontboxBranch",
             "type": "promptString",

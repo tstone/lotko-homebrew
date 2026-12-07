@@ -54,6 +54,24 @@ Clues other places could drop:
 - Start: the domes from below.
 - Complete: the central dome shattering, and the reveal.
 
+## Scene
+
+The start and completion backgrounds, by [../art/environments.md](../art/environments.md).
+
+- **Time and light:** dawn. The first light on the glass domes, a lavender and pink sky, and the city below still
+  in night shadow.
+- **Colors:** lavender and dawn pink, with the light on the glass as the brightest part.
+- **Camera:** from below, looking up at the cluster of domes and the great central dome. A 128×64 tilt from the
+  gardens at their base up to the top of the central dome against the sky. The sky is the calm band.
+- **Subject:** the central dome.
+- **In the scene:** glass domes on white ribs, the great central dome, white research buildings and terraces, and
+  through the glass the silhouettes of the botanical collection: old trees under glass.
+- **Start:** the domes catching the first light, perfect. Inside the central dome, the silhouette of a specimen tree,
+  and one cracked pane.
+- **Completion:** the central dome shattered and the old roots erupting through it, glass falling and glittering in
+  the dawn light.
+- **Mood:** the city's crown at sunrise, then the reveal.
+
 ## Open questions
 
 - The answer to the mystery, and how much the Solarium reveals versus the end of the game.

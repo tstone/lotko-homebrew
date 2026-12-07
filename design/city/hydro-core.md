@@ -46,6 +46,23 @@ Without the power, the lights shouldn't go dark here. That belongs to the Calder
 - Progress: a pressure gauge falling with each pipe.
 - Complete: the roots filling the empty core.
 
+## Scene
+
+The start and completion backgrounds, by [../art/environments.md](../art/environments.md).
+
+- **Time and light:** night, though no sky shows: the core is half buried. Cyan light from the gauge bands on the
+  pipes and from strips in the walls, in deep blue dark.
+- **Colors:** deep blue, with the pipes' cyan as the accent.
+- **Camera:** from a catwalk, looking down into the core at the five great pipes running across it, as a cutaway. A
+  128×64 tilt from the conduits climbing out of frame down to the pipes. Dark water at the bottom is the calm band.
+- **Subject:** the five pipes.
+- **In the scene:** five huge white and aluminum pipes with glowing cyan gauge bands, conduits climbing up and away,
+  the catwalk, pumps, large valve wheels, water below.
+- **Start:** sealed and under pressure, every gauge lit. A wet stain where a root has found a seal.
+- **Completion:** the pipes cracked and empty, roots filling the core and wrapping each pipe, the cyan lights out but
+  one flickering, the forest's glow in the still water.
+- **Mood:** a machine humming under pressure, then a drained, root-filled cistern.
+
 ## Open questions
 
 - Where it sits on the map.

@@ -58,6 +58,24 @@ Oaks' `oak/fall`. Cargo Quay needs its own Steward lines for both.
 - **Start:** the gantry cranes over the stacks of containers.
 - **Completion:** a stack falling.
 
+## Scene
+
+The start and completion backgrounds, by [../art/environments.md](../art/environments.md).
+
+- **Time and light:** dusk turning to blue hour, rain. Orange work floodlights on the cranes, and their reflections
+  in the wet quay.
+- **Colors:** slate blue and grey, with the floodlights' orange as the accent.
+- **Camera:** low, from the water, looking along the quay. A pan across the stacks to the gantry crane, on a plate
+  about 256×40. The river along the bottom is the calm band.
+- **Subject:** the gantry crane over the stacks of containers.
+- **In the scene:** a white and aluminum gantry crane, containers stacked in perfect blocks (white and pale grey, the
+  city's own), an autonomous barge, a lift lock gate, cargo drones as small lights in the sky, the river.
+- **Start:** everything squared up and moving, the water calm. A root tip lifting a slab at the waterline.
+- **Completion:** roots climbing the crane's legs and twisted through its boom, a stack toppled into the river,
+  containers burst open with roots inside, the barge half sunk. The floodlights are out but one hanging from its
+  cable, and the forest glows under the water.
+- **Mood:** busy and automatic, then still and wrecked.
+
 ## Open questions
 
 - Whether 5 pushes plus the crane is the right length for tier 1.

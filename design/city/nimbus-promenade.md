@@ -46,6 +46,24 @@ The scan carries the mode.
 - Complete: the shutters torn open and the way up to the upper city.
 - Idea: if the lights alone don't tell the player enough, the DMD can show a walkway being forced or shut again, and which walkways are open.
 
+## Scene
+
+The start and completion backgrounds, by [../art/environments.md](../art/environments.md).
+
+- **Time and light:** blue hour. A deep blue sky, the plaza's lanterns lit, and the upper city glowing up the
+  hill.
+- **Colors:** deep blue, with the lanterns' magenta as the accent.
+- **Camera:** from the plaza's edge at a person's height, looking across to the walkways that climb to the upper city.
+  A 128×64 tilt from the upper city's lights down to the walkways. The plaza's paving is the calm band.
+- **Subject:** the walkway arches and their shutters.
+- **In the scene:** an open plaza of pale stone, white pavilions with curved roofs, strings of lanterns, crowd
+  barriers, climate scrubber towers, white shutters across the walkway arches, the upper city above.
+- **Start:** the shutters down across every walkway, with a line of red lights along each (the Steward's lockdown).
+  A root pushing at the foot of one shutter.
+- **Completion:** the shutters bent and torn open with roots forced through them, the barriers knocked over, lanterns
+  hanging loose. The walkway beyond is open, climbing to the upper city.
+- **Mood:** a festive square under lockdown, then broken open.
+
 ## Open questions
 
 - The goal: open every walkway, or a set number, and whether there's a time limit.

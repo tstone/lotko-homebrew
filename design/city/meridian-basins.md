@@ -68,6 +68,27 @@ The DMD shows the scores while the mode runs. It only plays an animation at the 
 - **Start:** rows of plants fade in, the farm's neat crops in their basins. Plays with the pressure release and the Steward's line.
 - **Completion:** roots wrap around those same rows of plants. Plays with the completion swell and the forest's line.
 
+## Scene
+
+The start and completion backgrounds, by [../art/environments.md](../art/environments.md).
+
+- **Time and light:** dusk, light rain. The grey-blue end of the day through a glass roof, and rows of pale
+  yellow-white grow lights over the basins.
+- **Colors:** grey-blue and teal, with the grow lights' olive-yellow as the accent.
+- **Camera:** inside the greenhouse hall at a person's height, looking down long rows of basins to a vanishing point.
+  A 128×64 tilt from the rain on the glass roof down to the rows. The still water in the nearest basin is the calm
+  band.
+- **Subject:** the rows of identical crops in their basins.
+- **In the scene:** long shallow white basins of still water, crops all the same height, lines of grow lamps overhead,
+  an aluminum gantry with a tending arm, a white camera with a red light at the end of a row, the river's fog beyond
+  the glass.
+- **Start:** spotless and symmetrical. One dark crack across the floor of the nearest basin, and a thread of root in
+  the water.
+- **Completion:** the same rows with roots breaking up out of the basins and wrapping the gantry. The basins are
+  cracked and spilling, the crops strangled and brown, and moss creeps over the white. Grow lamps are dead or
+  hanging, the forest's glow is in the water, and rain comes in through broken panes.
+- **Mood:** sterile and calm, then quietly taken: nothing left of the plan.
+
 ## To build
 
 - A wither sound, and maybe a scene of the bloom draining away.

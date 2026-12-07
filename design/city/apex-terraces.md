@@ -42,6 +42,23 @@ The theme to work out. One reading: the lift ramp in its up position is the lift
 - Start: the terraces on the cliffs.
 - Complete: soil spilling down the mountain.
 
+## Scene
+
+The start and completion backgrounds, by [../art/environments.md](../art/environments.md).
+
+- **Time and light:** the small hours. Cold moonlight, clear thin air with stars, and warm gold light from the
+  homes' windows.
+- **Colors:** cold blue moonlight, with the windows' gold as the accent.
+- **Camera:** from across the gorge, looking up at the homes cantilevered from the cliff. A 128×64 tilt from the
+  city's lights far below up to the terraces. The sky at the top is the calm band.
+- **Subject:** the terraces on the cliff.
+- **In the scene:** white homes jutting from the rock with glass walls, a manicured garden on each terrace (hedges
+  trimmed into blocks), wind scrubbers along the cliff edge, the mountain's rock, the city far below.
+- **Start:** pristine, the windows lit gold, the hedges perfect. One hedge swelling out of shape.
+- **Completion:** roots and soil spilling down the mountain, the terraces cracked and sagging, the hedges burst into
+  wild growth, the windows dark, the scrubbers stopped and wrapped in roots.
+- **Mood:** wealth and order at a height, then the mountain shrugging it off.
+
 ## Open questions
 
 - Its signature.

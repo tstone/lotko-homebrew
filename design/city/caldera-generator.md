@@ -39,6 +39,24 @@ The lights going out. The grid goes black sector by sector, and as it does the S
 - A city grid with sectors going black.
 - The Steward's animation glitching as the power fails.
 
+## Scene
+
+The start and completion backgrounds, by [../art/environments.md](../art/environments.md).
+
+- **Time and light:** the darkest hour, as the power fails. At the start, the plant's cold white lights. At the
+  end, only the caldera's ember glow and the roots' yellow-green.
+- **Colors:** smoky dark red-brown, with ember coral as the accent. Shadows keep a tint of ember or forest green
+  rather than going black.
+- **Camera:** from the crater's rim, looking down into the plant set in the caldera, with the city spread below the
+  mountain beyond. A 128×64 tilt down. The smoke over the crater is the calm band.
+- **Subject:** the plant in the crater.
+- **In the scene:** the plant's white domes and towers inside the crater, borehole rigs, steam, the crater's walls,
+  the city's lights below the mountain.
+- **Start:** the plant lit and steaming, the city glowing below. One sector of the city's lights already dark.
+- **Completion:** everything dark. Roots thick down the boreholes and glowing, the ember choked to a dull glow, the
+  city below black.
+- **Mood:** power at its source, then the dark, with only the roots still lit.
+
 ## Open questions
 
 - Whether it stays a multiball.

@@ -8,6 +8,7 @@ Work through a place in this order:
 2. **Gameplay.** The rules, built around that one thing.
 3. **Lighting.** What the playfield shows while the mode runs.
 4. **Sound and display.** A few notes are enough until the first three are settled.
+5. **Scene.** The start and completion backgrounds: time, light, camera, what's in them, clean and overrun. They're what a Midjourney prompt is written from, by [../art/environments.md](../art/environments.md).
 
 ## Places
 

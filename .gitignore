@@ -11,3 +11,5 @@
 *.asd
 # Ableton raw recordings (held open by Live while the set is loaded)
 /audio/*/Samples/Recorded/
+# Midjourney images, by place (scripts/midjourney-import.sh)
+/art-src

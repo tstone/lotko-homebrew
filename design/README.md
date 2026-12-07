@@ -14,6 +14,7 @@ Where these files disagree with `DESIGN.md`, these files win, as it was written 
 | [multiballs.md](multiballs.md) | Groundswell and Heartwood |
 | [moments.md](moments.md) | Attract, game and ball start, saves, drains, tilts, game over and the speaker rings |
 | [mystery.md](mystery.md) | The secrets the climb reveals, and the clues along the way |
+| [art/](art/README.md) | Art direction for the DMD: painted place backgrounds and generated flavor animations |
 | [../WHITEWOOD.md](../WHITEWOOD.md) | What the next whitewood needs |
 
 Not yet placed in a section: Charge (spores and the spore burst), skill shots at the plunge, and extra balls.
@@ -48,6 +49,8 @@ The DMD shows the scores while a place runs. Animations are brief, a few seconds
 - **The Steward speaks.** Whenever the Steward has a callout, the Steward jumps in from the left, like a character, on a layer over whatever the DMD is showing. Its central sphere pulses red while the line plays, then it leaves.
 - **Place start.** A short animation that introduces the place, with its sound.
 - **Place complete.** A short animation of the forest taking the place, with its sound and the forest's line.
+
+Both play over the place's backgrounds, from the same camera: clean at the start, overrun at the completion. Each place's **Scene** section describes them, by the direction in [art/](art/README.md).
 
 ## Lit shots
 

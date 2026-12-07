@@ -64,6 +64,23 @@ stand-in for a line of its own.
 - The departures board: the next station and a countdown, and each line flips to DELAYED as stations are destroyed.
 - Complete: every line DELAYED, then roots tearing up the rail.
 
+## Scene
+
+The start and completion backgrounds, by [../art/environments.md](../art/environments.md).
+
+- **Time and light:** night. The station lit cold white and blue, the train's lights, and the city's lights spread
+  out below.
+- **Colors:** night blue, with the line's blue as the accent and the city's lights in points below.
+- **Camera:** from the platform's edge, looking along the raised rail as it curves out over the city. A pan along the
+  rail, on a plate about 256×40. The night sky is the calm band.
+- **Subject:** the rail and a train on it.
+- **In the scene:** the station's white canopy, the rail on slim pylons, a sleek white train, other lines crossing
+  in the distance, the city below. The departures board, if it shows, is blank: it's drawn in code over the plate.
+- **Start:** a train arriving, everything precise. Far below, a root climbing one pylon.
+- **Completion:** roots tearing up the rail, which is buckled and hanging, the train stopped with roots through its
+  windows, the canopy broken. Part of the city below has gone dark.
+- **Mood:** fast and punctual, then stopped for good.
+
 ## Open questions
 
 - Whether 4 stations is too easy, and how long the announce and the trip should be once it's been played.

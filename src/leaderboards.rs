@@ -5,6 +5,9 @@ use std::sync::LazyLock;
 use frontbox_core::prelude::*;
 use frontbox_pinball::{GameManagerExt, Leaderboard, LeaderboardValue, LeaderboardsSystem};
 
+/// The bits of an [`OkayScore`] that hold the score, below how far off it was
+const OKAY_SCORE_BITS: u32 = 40;
+
 use crate::systems::game::Mode;
 
 /// Each player's score at the end of a game, filled in by `LeaderboardsSystem`
@@ -29,13 +32,18 @@ pub static BONUS_CHAMPION: LazyLock<Leaderboard<u64>> =
 pub static STAYIN_ALIVE: LazyLock<Leaderboard<Duration>> =
   LazyLock::new(|| Leaderboard::highest("Stayin' Alive", 1).key("longest_ball"));
 
-/// The lowest final score of a game played to its last ball without a tilt, filled in by `LowScoreSystem`. It starts at
+/// The lowest final score of a game played to its last ball without a tilt, filled in by `FinalScoreBoardsSystem`. It starts at
 /// 100M, to see how low it goes.
 pub static LOW_SCORE_CHAMPION: LazyLock<Leaderboard<u64>> = LazyLock::new(|| {
   Leaderboard::lowest("Low Score Champ", 1)
     .key("low_score_champion")
     .defaults([("LOW", 100_000_000)])
 });
+
+/// A final score within 1,000 of the middle of the top high score and Low Score Champ, filled in by
+/// `FinalScoreBoardsSystem`. Whoever got closest to the middle holds it.
+pub static OKAYEST_PLAYER: LazyLock<Leaderboard<OkayScore>> =
+  LazyLock::new(|| Leaderboard::lowest("Okayest Player", 1).key("okayest_player"));
 
 /// The most Helix Vaults has scored in a game
 pub static BIGGEST_FLOOD: LazyLock<Leaderboard<u64>> =
@@ -94,6 +102,7 @@ pub fn system(path: &str) -> LeaderboardsSystem {
     .board(&BONUS_CHAMPION)
     .board(&STAYIN_ALIVE)
     .board(&LOW_SCORE_CHAMPION)
+    .board(&OKAYEST_PLAYER)
 }
 
 /// The board for what a mini-wizard scores. `None` for one without a board: Caldera Generator scores much the same
@@ -105,6 +114,11 @@ pub fn mini_wizard_total(mode: Mode) -> Option<&'static Leaderboard<u64>> {
     Mode::Groundswell => Some(&GROUNDSWELL_CHAMPION),
     _ => None,
   }
+}
+
+/// The best on `board` as it stands, its defaults included, for players on their own
+pub fn best<T: LeaderboardValue>(boards: &LeaderboardsSystem, board: &Leaderboard<T>) -> Option<T> {
+  boards.entries(board).into_iter().next().map(|entry| entry.value)
 }
 
 /// Offer `value` for `board` from the player whose turn it is. Only their best is kept, so a running count or total
@@ -119,4 +133,43 @@ pub fn submit<T: LeaderboardValue>(board: &Leaderboard<T>, value: T, ctx: &Syste
   ctx
     .systems
     .with::<LeaderboardsSystem, _>(|leaderboards| leaderboards.submit(board, player, value));
+}
+
+/// A final score for Okayest Player, with how far it was from the middle. It's ranked by how far off it was, closest
+/// first, and shown as the score.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct OkayScore {
+  pub off_by: u64,
+  pub score: u64,
+}
+
+impl LeaderboardValue for OkayScore {
+  fn to_raw(&self) -> u64 {
+    (self.off_by << OKAY_SCORE_BITS) | self.score
+  }
+
+  fn from_raw(raw: u64) -> Self {
+    Self {
+      off_by: raw >> OKAY_SCORE_BITS,
+      score: raw & ((1 << OKAY_SCORE_BITS) - 1),
+    }
+  }
+
+  fn format(raw: u64) -> String {
+    <u64 as LeaderboardValue>::format(Self::from_raw(raw).score)
+  }
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+
+  #[test]
+  fn the_closest_okay_score_ranks_first_and_shows_the_score() {
+    let close = OkayScore { off_by: 20, score: 250_000_020 };
+    let far = OkayScore { off_by: 400, score: 249_999_600 };
+    assert!(close.to_raw() < far.to_raw());
+    assert_eq!(OkayScore::from_raw(far.to_raw()), far);
+    assert_eq!(OkayScore::format(close.to_raw()), <u64 as LeaderboardValue>::format(250_000_020));
+  }
 }

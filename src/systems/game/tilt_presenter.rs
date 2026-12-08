@@ -1,19 +1,26 @@
 use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
+use frontbox_gfx::prelude::Cycle;
 use frontbox_pinball::{GameEnding, PlayerTilted, TiltWarned, TurnStarting, tags};
+use frontbox_scene::{Completes, PlayableScene, ScenePlayer};
+use frontbox_sound::SoundSystemExt;
 
 use crate::systems::dmd::{ANNOUNCEMENT_DMD_LAYER, DmdScreen};
-use crate::systems::{Callout, SayExt};
+use crate::systems::{Callout, SayExt, sounds};
 
 /// How long a tilt warning is shown
 const WARNING_DURATION: Duration = Duration::from_millis(1500);
+/// The playfield and speaker rings pulse red this many times for a warning
+const WARNING_PULSES: u32 = 2;
+/// And this many for the last warning
+const LAST_WARNING_PULSES: u32 = 3;
 
-/// Shows tilt warnings and tilts (DESIGN.md, Presentation). A warning flashes the speaker rings red and shows WARNING on
-/// the DMD. A tilt puts every playfield light out and shows TILT until the next turn starts or the game ends.
+/// Shows tilt warnings and tilts (DESIGN.md, Presentation). A warning pulses the playfield and the speaker rings red,
+/// sounds an alarm, has the Steward say "Warning", and shows WARNING on the DMD. A tilt puts every playfield light out and shows TILT until the next turn starts or the game ends.
 ///
 /// At the root, as it outlives the tilted turn: the playfield stays dark while the balls drain.
 pub struct TiltPresenter {
-  warning_scene: ScenePlayer,
+  warning_scene: Option<ScenePlayer<Completes>>,
   warning_timer: Option<u64>,
   tilted: bool,
   screen: DmdScreen,
@@ -22,7 +29,7 @@ pub struct TiltPresenter {
 impl TiltPresenter {
   pub fn new() -> Self {
     Self {
-      warning_scene: ScenePlayer::new(scene!("tilt_warning.scene")),
+      warning_scene: None,
       warning_timer: None,
       tilted: false,
       screen: DmdScreen::new("dmd/announcement.scene", ANNOUNCEMENT_DMD_LAYER),
@@ -30,7 +37,13 @@ impl TiltPresenter {
   }
 
   fn warned(&mut self, remaining: u8, ctx: &SystemContext) {
-    self.warning_scene.restart(ctx);
+    let pulses = if remaining == 0 { LAST_WARNING_PULSES } else { WARNING_PULSES };
+    let scene = ScenePlayer::started(warning_scene(pulses), ctx);
+    if let Some(mut previous) = self.warning_scene.replace(scene) {
+      previous.stop(ctx);
+    }
+    ctx.play_sfx(sounds::ERROR1);
+    ctx.say(Callout::Warning);
     let label = match remaining {
       0 => "LAST WARNING".to_string(),
       _ => "WARNING".to_string(),
@@ -90,5 +103,24 @@ impl System for TiltPresenter {
   }
 }
 
+/// The warning's red pulses, `pulses` times
+fn warning_scene(pulses: u32) -> PlayableScene<Completes> {
+  let mut scene = crate::led_scenes::load!("tilt_warning.scene").expect("tilt_warning.scene");
+  if let Some(timing) = scene.timing.as_mut() {
+    timing.cycle = Cycle::Times(pulses);
+  }
+  PlayableScene::completing(scene).expect("tilt_warning.scene completes")
+}
+
 #[derive(serde::Serialize, Event)]
 struct WarningShown;
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+
+  #[test]
+  fn the_warning_scene_loads() {
+    warning_scene(LAST_WARNING_PULSES);
+  }
+}

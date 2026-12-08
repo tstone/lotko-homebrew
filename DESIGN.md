@@ -159,7 +159,7 @@ any other LED. They also have jobs of their own, because they're the one place a
 - **Beat.** In modes and multiballs the rings pulse with the kick drum (tempo sync).
 - **Left is city, right is forest.** For moments that are a fight, e.g. Groundswell's jackpots, the left ring stays
   city and the right ring grows, and each jackpot pushes green across into the left ring.
-- **Warnings.** Tilt warning: both rings flash red once. Tilt: they go dark with the GI.
+- **Warnings.** Tilt warning: both rings and the whole playfield pulse red, twice (three times for the last warning), with an alarm and the Steward's *"Warning."* Tilt: they go dark with the GI.
 - **Attract.** Slow breathing in the city colors, with roots creeping up from the bottom now and then. While a high
   score page shows, the rings take that category's color.
 
@@ -649,6 +649,7 @@ Lines in quotes are callouts: **S** is the Steward, **O** is the Oaks. Lines are
 | Outlane save lit | Both post rings on that side are full; the outlane LED glows turquoise with a slow heartbeat | O, whispered: *"Hold."* | — |
 | Outlane save used | Roots surge from the outlane up to the plunger lane; the post rings empty | O: *"Not yet."* S: *"Retrieval… failed."* | Roots grab the ball as it falls and throw it back |
 | Drain | Forest effects pull back into the roots; GI dims | S: *"Growth contained."* As integrity drops, it sounds less sure | Roots withdraw underground |
+| Tilt warning | The playfield and the speaker rings pulse red twice, three times for the last warning, with an alarm (`error1`) | S: *"Warning."* | WARNING, or LAST WARNING, in red |
 | Tilt | Everything snaps to city white, then goes off | S, smug: *"Thank you for your cooperation."* | TILT in a clean city font |
 | Game over | Growth spreads over the city map up to the districts the player took, then holds | S: *"Final overgrowth: thirty-four percent."* O (at high overgrowth): *"Soon."* | Per-player summary: score, districts, spores applied |
 
@@ -857,7 +858,8 @@ default entry but Low Score Champ's. They're shown in this order, after the high
 | Blind Spot | Most camera sets blinded in a game |
 | Bonus Champ | Biggest end-of-ball bonus |
 | Stayin' Alive | Longest ball, from in play to the turn ending (`BallTimeSystem`) |
-| Low Score Champ | Lowest final score, starting at 100M to beat. Only a game played to its last ball, and not for a team that tilted a ball (`LowScoreSystem`) |
+| Low Score Champ | Lowest final score, starting at 100M to beat. Only a game played to its last ball, and not for a team that tilted a ball (`FinalScoreBoardsSystem`) |
+| Okayest Player | A final score within 1,000 of the middle of the top high score and Low Score Champ, as they stood before the game. The closest holds it, shown with their score. The same rules as Low Score Champ |
 
 Left out for now:
 - **Fastest completions** of each district. A district scores much the same every time, so points make a flat board

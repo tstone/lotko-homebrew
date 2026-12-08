@@ -21,6 +21,22 @@ pub static HIGH_SCORES: LazyLock<Leaderboard<u64>> = LazyLock::new(|| {
     ])
 });
 
+/// The biggest end-of-ball bonus
+pub static BONUS_CHAMPION: LazyLock<Leaderboard<u64>> =
+  LazyLock::new(|| Leaderboard::highest("Bonus Champ", 1).key("bonus_champion"));
+
+/// The longest ball, from when it's in play to when its turn ends (`BallTimeSystem`)
+pub static STAYIN_ALIVE: LazyLock<Leaderboard<Duration>> =
+  LazyLock::new(|| Leaderboard::highest("Stayin' Alive", 1).key("longest_ball"));
+
+/// The lowest final score of a game played to its last ball without a tilt, filled in by `LowScoreSystem`. It starts at
+/// 100M, to see how low it goes.
+pub static LOW_SCORE_CHAMPION: LazyLock<Leaderboard<u64>> = LazyLock::new(|| {
+  Leaderboard::lowest("Low Score Champ", 1)
+    .key("low_score_champion")
+    .defaults([("LOW", 100_000_000)])
+});
+
 /// The most Helix Vaults has scored in a game
 pub static BIGGEST_FLOOD: LazyLock<Leaderboard<u64>> =
   LazyLock::new(|| Leaderboard::highest("Biggest Flood", 1).key("biggest_flood"));
@@ -32,6 +48,10 @@ pub static HALCYON_VENTS_CHAMPION: LazyLock<Leaderboard<u64>> =
 /// The most one Groundswell has scored
 pub static GROUNDSWELL_CHAMPION: LazyLock<Leaderboard<u64>> =
   LazyLock::new(|| Leaderboard::highest("Groundswell Champ", 1).key("groundswell_champion"));
+
+/// The quickest Caldera Generator, from the dark coming down to the super jackpot, counting only the time it was running
+pub static FASTEST_CALDERA: LazyLock<Leaderboard<Duration>> =
+  LazyLock::new(|| Leaderboard::lowest("Fastest Caldera", 1).key("fastest_caldera"));
 
 /// The most one Heartwood multiball has scored
 pub static HEARTWOOD_CHAMPION: LazyLock<Leaderboard<u64>> =
@@ -49,6 +69,10 @@ pub static SPORE_CHAMPION: LazyLock<Leaderboard<u32>> =
 pub static LOOP_CHAMPION: LazyLock<Leaderboard<u32>> =
   LazyLock::new(|| Leaderboard::highest("Loop Champ", 1).key("arc_streak_champion"));
 
+/// The most center spinner spins in a game
+pub static SPINNER_CHAMPION: LazyLock<Leaderboard<u32>> =
+  LazyLock::new(|| Leaderboard::highest("Spinner Champ", 1).key("spinner_champion"));
+
 /// The most sets of cameras blinded in a game
 pub static BLIND_SPOT: LazyLock<Leaderboard<u32>> =
   LazyLock::new(|| Leaderboard::highest("Blind Spot", 1).key("blind_spot"));
@@ -60,15 +84,20 @@ pub fn system(path: &str) -> LeaderboardsSystem {
     .board(&BIGGEST_FLOOD)
     .board(&HALCYON_VENTS_CHAMPION)
     .board(&GROUNDSWELL_CHAMPION)
+    .board(&FASTEST_CALDERA)
     .board(&HEARTWOOD_CHAMPION)
     .board(&DEEP_ROOTS)
     .board(&SPORE_CHAMPION)
     .board(&LOOP_CHAMPION)
+    .board(&SPINNER_CHAMPION)
     .board(&BLIND_SPOT)
+    .board(&BONUS_CHAMPION)
+    .board(&STAYIN_ALIVE)
+    .board(&LOW_SCORE_CHAMPION)
 }
 
 /// The board for what a mini-wizard scores. `None` for one without a board: Caldera Generator scores much the same
-/// every time, and is waiting on a board for the fastest.
+/// every time, so its board is for the fastest ([`FASTEST_CALDERA`]).
 pub fn mini_wizard_total(mode: Mode) -> Option<&'static Leaderboard<u64>> {
   match mode {
     Mode::HelixVaults => Some(&BIGGEST_FLOOD),

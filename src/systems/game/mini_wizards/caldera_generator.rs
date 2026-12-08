@@ -7,6 +7,7 @@ use rand::prelude::IndexedRandom;
 use crate::hardware::lower_scoop::{self, Lower};
 use crate::hardware::main_shot::{MainShot, MainShotHit};
 use crate::hardware::vspinner;
+use crate::leaderboards;
 use crate::systems::game::mini_wizards::MiniWizardRun;
 use crate::systems::game::{Mode, ModeManager, RootLashed, points};
 use crate::systems::{Callout, SayExt, sounds};
@@ -88,6 +89,7 @@ impl CalderaGeneratorMode {
       "CalderaGenerator: super jackpot, Fastest Caldera Generator {:?}",
       self.elapsed
     );
+    leaderboards::submit(&leaderboards::FASTEST_CALDERA, self.elapsed, ctx);
     self.wizard.score(points::CALDERA_SUPER_JACKPOT, ctx);
     self.lift_dark(ctx);
     self.wizard.complete(

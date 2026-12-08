@@ -841,24 +841,28 @@ Most of these share a template with art swapped in, which cuts down the amount o
 ## High scores
 
 Custom categories, each a `Leaderboard` on `LeaderboardsSystem` (`leaderboards.rs`), with a single champion and no
-default entry. They're shown in this order, after the high scores:
+default entry but Low Score Champ's. They're shown in this order, after the high scores:
 
 | Category | Measure |
 |---|---|
 | Biggest Flood | Highest Helix Vaults total in a game |
 | Halcyon Champ | Highest Halcyon Vents total in a game |
 | Groundswell Champ | Highest total from one Groundswell |
+| Fastest Caldera | Quickest Caldera Generator, from the dark coming down to the super jackpot, counting only the time it was running |
 | Heartwood Champ | Highest total from one Heartwood multiball |
 | Deep Roots | Most times the roots were spread in a game |
 | Spore Champ | Most spores applied in a game |
 | Loop Champ | Most times around one loop without leaving it |
+| Spinner Champ | Most center spinner spins in a game |
 | Blind Spot | Most camera sets blinded in a game |
+| Bonus Champ | Biggest end-of-ball bonus |
+| Stayin' Alive | Longest ball, from in play to the turn ending (`BallTimeSystem`) |
+| Low Score Champ | Lowest final score, starting at 100M to beat. Only a game played to its last ball, and not for a team that tilted a ball (`LowScoreSystem`) |
 
 Left out for now:
-- **Fastest completions**, of each district and of Caldera Generator. A district scores much the same every time, so
-  points make a flat board and time is the measure that varies. They wait until something else varies a district's
-  score, which building out Spread roots is likely to bring. Caldera Generator's time is still kept
-  (`CalderaGeneratorMode`), counting only the time it was running, from the dark coming down to the super jackpot.
+- **Fastest completions** of each district. A district scores much the same every time, so points make a flat board
+  and time is the measure that varies. They wait until something else varies a district's score, which building out
+  Spread roots is likely to bring.
 - **Sentinel Hunter** (most drones downed): it would top out at 3 to 5.
 - **Overgrowth** (most districts completed) and **combos**: they top out at 6 and 8, so they'd fill with ties.
 

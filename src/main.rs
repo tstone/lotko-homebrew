@@ -252,7 +252,7 @@ async fn main() {
     >()));
     app.routine::<TurnEnding>(routine![EndOfBallSystem, BonusSystem, TurnEndScoreSystem]);
     app.routine::<BallDraining>(routine![BallSaveSystem, OutlaneSaveSystem]);
-    app.routine::<GameEnding>(routine![EndOfBallSystem, LeaderboardsSystem]);
+    app.routine::<GameEnding>(routine![EndOfBallSystem, LowScoreSystem, LeaderboardsSystem]);
     // the coin door's interlock cuts the high voltage while it's open
     app.routine::<frontbox_core::provided::VoltageDropping>(routine![CoinDoorSystem]);
 
@@ -291,6 +291,8 @@ async fn main() {
       ),
     );
     app.system(EndOfBallSystem::new());
+    app.system(LowScoreSystem::new());
+    app.system(BallTimeSystem::new());
     app.system(GameGreeting::new());
     app.system(TiltPresenter::new());
     app.system(

@@ -5,6 +5,7 @@ use frontbox_gfx::scene::NumberFormat;
 use frontbox_pinball::{ScoreExt, TurnEndReason, TurnEnding};
 
 use crate::hardware::cabinet::DoubleFlipped;
+use crate::leaderboards;
 use crate::metrics;
 use crate::systems::dmd::{DmdScreen, TURN_END_DMD_LAYER};
 use crate::systems::game::{ModeManager, SporesSystem, points};
@@ -43,6 +44,9 @@ impl BonusSystem {
       bonus
     );
     ctx.add_points(bonus);
+    if bonus > 0 {
+      leaderboards::submit(&leaderboards::BONUS_CHAMPION, bonus, ctx);
+    }
 
     self.screens = VecDeque::from([
       (

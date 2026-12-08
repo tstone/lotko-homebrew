@@ -73,8 +73,8 @@ Effects a built feature wants but plays a stand-in for, or nothing. Delete a lin
 # High scores
 
 - [ ] Say `new-high-score` when a player makes a board.
-- [ ] Boards for the fastest completion of each district and Caldera Generator, once something varies a district's
-  score (DESIGN.md, High scores).
+- [ ] Boards for the fastest completion of each district, once something varies a district's score (DESIGN.md, High
+  scores).
 
 # Framework gaps
 

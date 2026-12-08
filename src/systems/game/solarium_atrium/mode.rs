@@ -184,7 +184,9 @@ impl System for SolariumAtriumMode {
       self.schedule_move(ctx);
     } else if let Some(hit) = event.downcast_ref::<MainShotHit>() {
       self.on_shot_hit(hit.shot, ctx);
-    } else if let Some(lash) = event.downcast_ref::<RootLashed>() {
+    } else if let Some(lash) = event.downcast_ref::<RootLashed>()
+      && !self.run.is_starting()
+    {
       self.add_hits(lash.hits, ctx);
     }
   }

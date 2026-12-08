@@ -8,7 +8,7 @@ use crate::hardware::cabinet::action_button;
 use crate::hardware::drop_bank::{self, Bank};
 use frontbox_pinball::{DropBankCleared, DropTargetHit};
 use crate::hardware::main_shot::{MainShot, MainShotHit};
-use crate::hardware::plunge_lane;
+use crate::hardware::{lower_scoop, plunge_lane};
 use crate::leaderboards;
 use crate::systems::game::side_quests::RootLashed;
 use crate::systems::game::{
@@ -244,7 +244,8 @@ impl SpreadRootsSystem {
   }
 
   /// Strike with an armed lash, if there's a mode for it to count in. Not while the action button is for launching a
-  /// ball or choosing in the mode select menu.
+  /// ball or choosing in the mode select menu, nor while a ball sits in the lower scoop: the press that chooses a mode
+  /// reaches here after the menu has closed and the mode has started, and the mode's intro holds the ball there.
   fn strike(&mut self, ctx: &SystemContext) {
     if self.lash != Lash::Armed
       || ctx
@@ -252,6 +253,7 @@ impl SpreadRootsSystem {
         .is_closed(plunge_lane::SWITCH.name)
         .unwrap_or(false)
       || ctx.systems.expect::<ModeSelectSystem>().is_menu_open()
+      || ctx.switches.is_closed(lower_scoop::OPTO.name).unwrap_or(false)
       || ctx.systems.expect::<ModeManager>().current_mode().is_none()
     {
       return;

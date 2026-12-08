@@ -113,6 +113,9 @@ impl CargoQuayMode {
 
   /// Each of a Root Lash's hits pushes a container at random, or lifts them once both are loaded
   fn on_lash(&mut self, hits: u8, ctx: &SystemContext) {
+    if self.run.is_starting() {
+      return;
+    }
     for _ in 0..hits {
       if self.is_loaded() {
         self.complete(ctx);

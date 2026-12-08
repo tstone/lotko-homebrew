@@ -5,11 +5,13 @@ use frontbox_scene::prelude::*;
 use frontbox_sound::{NowPlaying, Track};
 
 /// How long after a track starts its credit shows: past its intro, once it's clearly playing
-const CREDIT_AFTER: Duration = Duration::from_secs(5);
+const CREDIT_AFTER: Duration = Duration::from_secs(6);
+/// How long after a track starts its credit shows again, for a track that's still playing
+const CREDIT_AGAIN_AFTER: Duration = Duration::from_secs(120);
 
 /// Shows who a track is by, over the quest strip, a while after it starts during a game: `scene`, sent the track's
 /// `title` (its file name without one), `artist` (empty when its track file doesn't say), and `credit`, the two on
-/// one line. A track that starts outside a game, such as in the jukebox or attract, isn't credited, and one that
+/// one line. It shows again two minutes in, if the track is still playing. A track that starts outside a game, such as in the jukebox or attract, isn't credited, and one that
 /// changes before its credit is due isn't either.
 pub struct TrackCreditSystem {
   scene: PlayableScene<Completes>,
@@ -18,6 +20,8 @@ pub struct TrackCreditSystem {
   playing: Option<String>,
   /// Runs out when the playing track's credit is due
   due_timer: Option<u64>,
+  /// Whether the playing track's credit has shown once already
+  shown: bool,
 }
 
 impl TrackCreditSystem {
@@ -27,6 +31,7 @@ impl TrackCreditSystem {
       credit: None,
       playing: None,
       due_timer: None,
+      shown: false,
     }
   }
 
@@ -35,6 +40,7 @@ impl TrackCreditSystem {
       return;
     }
     self.stop(ctx);
+    self.shown = false;
     if playing.is_some() {
       self.due_timer = Some(ctx.timers.start(CreditDue, CREDIT_AFTER.once()));
     }
@@ -45,6 +51,14 @@ impl TrackCreditSystem {
     let Some(name) = &self.playing else {
       return;
     };
+    if let Some(mut credit) = self.credit.take() {
+      credit.stop(ctx);
+    }
+    if !self.shown {
+      self.shown = true;
+      let again = CREDIT_AGAIN_AFTER - CREDIT_AFTER;
+      self.due_timer = Some(ctx.timers.start(CreditDue, again.once()));
+    }
     let scene = credit_variables(name, &Track::of(name, &ctx.resources))
       .into_iter()
       .fold(self.scene.clone(), |scene, (variable, value)| {
@@ -63,7 +77,7 @@ impl TrackCreditSystem {
 
 impl System for TrackCreditSystem {
   fn description() -> Option<&'static str> {
-    Some("Shows who a track is by, a few seconds after it starts during a game")
+    Some("Shows who a track is by, a few seconds after it starts during a game, and again two minutes in")
   }
 
   fn is_active(&self, ctx: &SystemContext) -> bool {

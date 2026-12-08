@@ -330,7 +330,9 @@ impl System for NimbusPromenadeMode {
       self.schedule_block(ctx);
     } else if let Some(hit) = event.downcast_ref::<MainShotHit>() {
       self.on_shot_hit(hit.shot, ctx);
-    } else if let Some(lash) = event.downcast_ref::<RootLashed>() {
+    } else if let Some(lash) = event.downcast_ref::<RootLashed>()
+      && !self.run.is_starting()
+    {
       for _ in 0..lash.hits {
         self.on_lash_hit(ctx);
       }

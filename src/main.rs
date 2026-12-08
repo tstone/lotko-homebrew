@@ -174,10 +174,10 @@ async fn main() {
     app.system(
       AttractSystem::new(vec![
         AttractScreen::Scene("attract/neon_blue.scene"),
+        AttractScreen::PressStart,
         AttractScreen::Scene("attract/spore.scene"),
         AttractScreen::LastScore(0),
         AttractScreen::LastScore(1),
-        AttractScreen::PressStart,
         AttractScreen::LastScore(2),
         AttractScreen::LastScore(3),
         AttractScreen::Leaderboards,

@@ -53,8 +53,8 @@ The quay has an obvious background sound: cranes, horns, and water against the h
 - The crane's whine when it's ready, and as it lifts.
 - The quay's ambience under the mode.
 
-**Callouts:** the start says `generic/biological-contaminent-identified` as a stand-in, and the completion only the
-Oaks' `oak/fall`. Cargo Quay needs its own Steward lines for both.
+**Callouts:** the start says `unregisterd-cargo-detected`, and the completion `shutting-down-cargo-receival`, then
+the Oaks' `oak/fall`.
 
 ## Display
 

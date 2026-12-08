@@ -40,6 +40,9 @@ impl System for EndOfBallSystem {
     if let Some(turn) = routine.downcast_ref::<TurnEnding>() {
       if turn.reason == TurnEndReason::Drained {
         ctx.say(Callout::GrowthContained);
+        if Callout::now_and_then() {
+          ctx.say(Callout::CenterDrainIsLit);
+        }
       }
       // insert a slice delay to let hardware settle and final points come in
       ctx

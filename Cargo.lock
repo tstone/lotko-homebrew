@@ -1866,6 +1866,7 @@ dependencies = [
 name = "lotko"
 version = "0.1.0"
 dependencies = [
+ "chrono",
  "dyn-clone",
  "env_logger",
  "frontbox-console",

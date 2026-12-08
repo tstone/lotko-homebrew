@@ -6,7 +6,7 @@ use frontbox_sound::{CalloutCompleted, MusicSystemExt, SoundSystemExt};
 use crate::hardware::lower_scoop::Lower;
 use crate::systems::dmd::{ANNOUNCEMENT_DMD_LAYER, place_scene};
 use crate::systems::game::{Mode, ModeManager, points};
-use crate::systems::{SayExt, sounds};
+use crate::systems::{Callout, SayExt, sounds};
 
 /// The ball save a mode starts with, as the scoop eject is a common drain
 const START_BALL_SAVE: Duration = Duration::from_secs(8);
@@ -37,6 +37,8 @@ pub struct ModeRun {
   intro_line: Option<&'static str>,
   /// The ball was let go and hasn't left the scoop yet
   awaiting_eject: bool,
+  /// It has begun before, so beginning again is resuming it
+  begun: bool,
 }
 
 impl ModeRun {
@@ -49,6 +51,7 @@ impl ModeRun {
       intro: None,
       intro_line: None,
       awaiting_eject: false,
+      begun: false,
     }
   }
 
@@ -75,6 +78,11 @@ impl ModeRun {
     if let Some(sound) = self.mode.start_sound() {
       ctx.play_sfx(sound);
     }
+    // resumed from the menu: the Steward loads what it had on the district
+    if self.begun {
+      ctx.say(Callout::Downloading);
+    }
+    self.begun = true;
     for line in self.mode.start_lines() {
       ctx.say(*line);
     }

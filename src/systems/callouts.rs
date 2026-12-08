@@ -8,6 +8,9 @@ use crate::systems::sounds;
 /// How long a line about what just happened can wait for its turn before it's old news
 const PASSING_LINE_WAIT: Duration = Duration::from_secs(3);
 
+/// How often a joke is told when its moment comes up ([`Callout::now_and_then`])
+const JOKE_CHANCE: f64 = 0.1;
+
 macro_rules! callouts {
   ($($name:ident => $file:literal,)*) => {
     /// Everything the Steward can say. Each line is a file in `assets/callouts`, which is also its sound key.
@@ -47,6 +50,8 @@ callouts! {
   ExtraBall => "extra-ball",
   SamePlayerShootAgain => "same-player-shoot-again",
   NewHighScore => "new-high-score",
+  Downloading => "downloading",
+  AdditionalContaminant => "additional-contaminant",
   AccessToCityRestricted => "generic/access-to-city-restricted",
   BiologicalContaminantIdentified => "generic/biological-contaminent-identified",
   StewardCoreBreached => "final/steward-core-breached",
@@ -100,6 +105,10 @@ callouts! {
   BasinsReclassified => "meridian/basins-reclassified",
   MeridianBasinsUninhabitable => "meridian/meridian-basins-uninhabitable",
 
+  // cargo quay
+  UnregisteredCargoDetected => "unregisterd-cargo-detected",
+  ShuttingDownCargoReceival => "shutting-down-cargo-receival",
+
   // hydro core
   CoolantCoreDropping => "hydro-core/coolant-core-dropping",
   CoreTemperatureRising => "hydro-core/core-temperature-rising",
@@ -118,6 +127,7 @@ callouts! {
   ClearThePlatform => "skyrail/clear-the-platform",
   The515IsDelayed => "skyrail/the-515-is-delayed",
   AllLinesAreNowClosed => "skyrail/all-lines-are-now-closed",
+  SkyrailNetworkLost => "skyrail/skyrail-network-lost",
 
   // apex terraces
   ResidentsEvacuateNow => "apex/residents-evacuate-now",
@@ -139,6 +149,13 @@ callouts! {
   ShootTheRamps => "shoot-the-ramps",
   System67Invalid => "system-67-invalid",
   TrainDerailmentSubverting => "derailment/train-derailment-subverting",
+  VentilationDisabled => "ventillation-disabled",
+
+  // jokes, told now and then
+  CenterDrainIsLit => "center-drain-is-lit",
+  IAmNotADietCoke => "i-am-not-a-diet-coke",
+  LePriceDropping => "le-price-dropping",
+  ItsGonnaBeMe => "its-gonna-be-me",
 
   // the Oaks
   OakWake => "oak/wake",
@@ -179,6 +196,11 @@ impl Callout {
     NUMBERS.get((n as usize).checked_sub(1)?).copied()
   }
 
+  /// Whether to tell a joke this time its moment comes up. One heard every time stops being funny.
+  pub fn now_and_then() -> bool {
+    rand::random_bool(JOKE_CHANCE)
+  }
+
   /// Said by the Oaks rather than the Steward
   pub fn is_oak(self) -> bool {
     self.key().starts_with("oak/")
@@ -212,6 +234,9 @@ impl Callout {
         | Self::The515IsDelayed
         | Self::ThisIsAnExclusiveArea
         | Self::WarningStructuralConcern
+        | Self::LePriceDropping
+        | Self::CenterDrainIsLit
+        | Self::IAmNotADietCoke
         | Self::AtriumIntegrityFailing
         | Self::TestLabShutdownInitiated
         | Self::AtriumContainmentEnacted

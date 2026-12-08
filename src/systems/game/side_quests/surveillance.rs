@@ -118,6 +118,9 @@ impl SurveillanceSystem {
     ctx.add_points(points::SURVEILLANCE_SET);
     ctx.play_sfx(sounds::SCAN_HEAVY_STUTTER);
     ctx.say(Callout::CameraNetworkOffline);
+    if Callout::now_and_then() {
+      ctx.say(Callout::IAmNotADietCoke);
+    }
 
     for pop in PopBumper::ALL {
       ctx.play_scene(&ray_scene(&pop, Rgba::white()));

@@ -56,8 +56,7 @@ Stand-ins are in place: `woosh-light` as the train leaves, `latch-double` as it 
 - Rail screech and a crash for each station destroyed.
 
 Recorded and used: `skyrail-service-suspended` and `clear-the-platform` at the start, `the-515-is-delayed` with the
-first station destroyed, `all-lines-are-now-closed` at completion. A perfect says `generic/skyrail-unavailable` as a
-stand-in for a line of its own.
+first station destroyed, `all-lines-are-now-closed` at completion. A perfect says `skyrail-network-lost`.
 
 ## Display
 

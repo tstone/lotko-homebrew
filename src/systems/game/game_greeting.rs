@@ -1,3 +1,4 @@
+use chrono::Datelike;
 use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
 use frontbox_pinball::{GameStarting, TurnActive, TurnStartReason, TurnStarting};
@@ -26,6 +27,9 @@ impl System for GameGreeting {
   fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
     if event.is::<RoutineStarted<GameStarting>>() {
       ctx.say(Callout::GameStart);
+      if is_almost_may() {
+        ctx.say(Callout::ItsGonnaBeMe);
+      }
       ctx.say(Callout::OakWake);
       // once a game, not for each player, and nothing waits for it: the ball is served and the lines play over it
       play_display_layers(INTRO_SCENE, ctx);
@@ -40,4 +44,10 @@ impl System for GameGreeting {
       self.first_turn_scene.stop(ctx);
     }
   }
+}
+
+/// April 30th on the machine's clock, the day before May
+fn is_almost_may() -> bool {
+  let today = chrono::Local::now().date_naive();
+  today.month() == 4 && today.day() == 30
 }

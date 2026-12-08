@@ -672,11 +672,11 @@ The river freight terminal. The forest pushes the city's containers onto the cra
 
 | Phase | LEDs | Sound / callouts | DMD |
 |---|---|---|---|
-| Start | A white gantry crane runs across the quay, stopping over three stacks, each lighting orange as it's set down. Then the 2 containers light | S: stand-in *"Biological contaminant identified."* (TODO) | The gantry crane over the stacked containers (TODO) |
+| Start | A white gantry crane runs across the quay, stopping over three stacks, each lighting orange as it's set down. Then the 2 containers light | S: *"Unregistered cargo detected."* | The gantry crane over the stacked containers (TODO) |
 | Attention | A container lights its hex center, a stack its whole hex | — | — |
 | Push | The container slides to the next hex, with a short tail; the map shows the pushes | A heavy latch (stand-in for a metal clang) | — |
 | Crane ready | The lift ramp goes up, and its hex and the bolt under it flash | A motor (stand-in for the crane's whine) | — |
-| Completion | A white flash and an orange shockwave from the crane, then green spreads over the playfield | O: *"Fall."* (the Steward's line is TODO) | — (the ball's in play, so a scene goes unseen; the completion plate waits for the end of the game) |
+| Completion | A white flash and an orange shockwave from the crane, then green spreads over the playfield | S: *"Shutting down cargo receival."* O: *"Fall."* | — (the ball's in play, so a scene goes unseen; the completion plate waits for the end of the game) |
 
 #### Hydro Core — coolant combo, timed, cyan
 
@@ -713,7 +713,7 @@ The elevated train hub.
 | Travelling | A comet with a fading tail runs along the hexes to the station, easing in and out | Train rushing past (stand-in: `woosh-light`) | — |
 | Arrived | The comet fades out as its tail catches up; the station's hex is solid blue | Brakes and a chime (stand-in: `latch-double`) | — |
 | Station destroyed | An explosion: flash, shockwave, debris thrown toward the flippers, the wreck smoldering; the flashers spin and skid to a stop | `city_hit`, rail screech and a crash (TODO); S: *"The 5:15 is delayed."* on the first | A line flips to DELAYED |
-| Completion | The last station stops dead and stutters, derails down the playfield to a crash at the flippers, the hexes close one by one, then green spreads from the roots | S: *"Skyrail unavailable."* for a perfect (stand-in), then *"All lines are now closed."* | Every line DELAYED, then roots tear up the track |
+| Completion | The last station stops dead and stutters, derails down the playfield to a crash at the flippers, the hexes close one by one, then green spreads from the roots | S: *"Skyrail network lost."* for a perfect, then *"All lines are now closed."* | Every line DELAYED, then roots tear up the track |
 
 #### Apex Terraces — the climb, gold
 
@@ -747,7 +747,7 @@ These are the biggest moments in the game. Each has a long intro, music synced t
 |---|---|---|---|
 | **Helix Vaults** | A fill rises from the flippers up the playfield with a moving surface; the arc ramp LEDs are the gauge. Super jackpot: a wave crashes over everything from the top down | Gates grinding open; rushing water. O: *"Open the gates."* S: *"Flood barriers… engaged. Engaged. Engaged."* At high water, S: *"Shoot the ramps."* | The gates open; a water-level gauge |
 | **Caldera Generator** | GI off; everything is dark except the roots and lit shots. Each hit kills a section. Super jackpot: one second of total darkness, then the roots explode with light from the spinner outward | A descending power-down whine and a clunk for each section; the Steward fragments, with S: *"System 67 invalid."* at 3 of 6 dark. O: *"Darkness."* | The city grid, with sectors going black one by one |
-| **Halcyon Vents** | A green noise field climbs the playfield and up into the backbox speaker LEDs. Collects at the ramps send growth up into the backbox | Giant trunks creaking, a deep roar of wind high above the city. O: *"Higher."* | The forest canopy spreads across the skyline |
+| **Halcyon Vents** | A green noise field climbs the playfield and up into the backbox speaker LEDs. Collects at the ramps send growth up into the backbox | Giant trunks creaking, a deep roar of wind high above the city. S: *"Ventilation disabled."* O: *"Higher."* | The forest canopy spreads across the skyline |
 
 Their intros light the playfield as the plate plays:
 

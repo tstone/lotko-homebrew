@@ -206,8 +206,7 @@ impl Mode {
   pub fn start_lines(&self) -> &'static [Callout] {
     match self {
       Self::MeridianBasins => &[Callout::CropContaminationDetected],
-      // stand-in until it has its own (TODO.md)
-      Self::CargoQuay => &[Callout::BiologicalContaminantIdentified],
+      Self::CargoQuay => &[Callout::UnregisteredCargoDetected],
       Self::HydroCore => &[Callout::CoolantCoreDropping],
       Self::NimbusPromenade => &[Callout::PromenadeClosed, Callout::WalkwaysWillBeSealed],
       Self::SkyrailStation => &[Callout::SkyrailServiceSuspended, Callout::ClearThePlatform],
@@ -216,7 +215,7 @@ impl Mode {
       Self::HelixVaults => &[Callout::ContainmentNominal],
       Self::CalderaGenerator => &[Callout::OakDarkness],
       Self::Groundswell => &[Callout::SeismicEventDetected, Callout::OakRise],
-      Self::HalcyonVents => &[Callout::OakHigher],
+      Self::HalcyonVents => &[Callout::VentilationDisabled, Callout::OakHigher],
     }
   }
 
@@ -224,8 +223,7 @@ impl Mode {
   pub fn completion_lines(&self) -> &'static [Callout] {
     match self {
       Self::MeridianBasins => &[Callout::MeridianBasinsUninhabitable, Callout::OakOurs],
-      // the Steward's line is still to record (TODO.md)
-      Self::CargoQuay => &[Callout::OakFall],
+      Self::CargoQuay => &[Callout::ShuttingDownCargoReceival, Callout::OakFall],
       Self::HydroCore => &[Callout::CoreOffline, Callout::OakDrink],
       Self::NimbusPromenade => &[
         Callout::AccessToUpperCityRestricted,

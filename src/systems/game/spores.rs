@@ -97,7 +97,11 @@ impl SporesSystem {
       log::info!("Spores: burst ready");
       self.ready_scene = Some(ScenePlayer::started(Self::ready_scene(), ctx));
       ctx.play_sfx(sounds::ARP_HIT1);
-      ctx.say(Callout::BiologicalContaminantIdentified);
+      ctx.say(if self.required == FIRST_CHARGE {
+        Callout::BiologicalContaminantIdentified
+      } else {
+        Callout::AdditionalContaminant
+      });
       ctx.say(Callout::OakReady);
     }
   }

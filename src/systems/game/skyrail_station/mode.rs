@@ -223,7 +223,7 @@ impl SkyrailStationMode {
     self.train_scene.stop(ctx);
     if self.perfect {
       ctx.add_points(perfect_bonus());
-      ctx.say(Callout::SkyrailUnavailable);
+      ctx.say(Callout::SkyrailNetworkLost);
     }
     self.run.complete(Self::complete_scene(station), ctx);
   }

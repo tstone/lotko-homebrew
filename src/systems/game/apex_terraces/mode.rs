@@ -133,7 +133,11 @@ impl ApexTerracesMode {
     }
 
     ctx.play_sfx(sounds::IMPACT_DIRT);
-    ctx.say(Callout::WarningStructuralConcern);
+    ctx.say(if Callout::now_and_then() {
+      Callout::LePriceDropping
+    } else {
+      Callout::WarningStructuralConcern
+    });
     self.run.progress(self.terraces);
     self.summit_timer = Some(ctx.timers.start(SummitMissed, SUMMIT_TIME.once()));
     self.show_setup(ctx);

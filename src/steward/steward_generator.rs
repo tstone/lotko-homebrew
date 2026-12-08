@@ -5,9 +5,9 @@ use frontbox_gfx::scene::{GeneratorFrame, GeneratorSetting, ImageGenerator};
 /// The Steward, as the scene image generator `steward`
 ///
 /// It's the city's design language made into an object: a polished pillar with rounded ends, seen straight on, with a
-/// silver ring around a vent in its top and one red slit down its middle. The image is [`Self::WIDTH`] by
-/// [`Self::HEIGHT`] pixels, sized for a DMD 32 pixels tall, and clear around the pillar, so a scene puts whatever it
-/// likes behind it.
+/// silver ring around a vent in its top and one red slit from below the ring down to its base. The image is
+/// [`Self::WIDTH`] by [`Self::HEIGHT`] pixels, sized for a DMD 32 pixels tall. The pillar has a black outline, so it
+/// stands out from whatever a scene puts behind it, and the image is clear beyond that.
 ///
 /// The red is what a scene moves. `speech` is how hard it's speaking, from 0 (silent) to 1: a scene has it follow the
 /// loudness of the Steward's line with an external envelope, and the slit brightens and spills red over the shell
@@ -60,6 +60,9 @@ impl ImageGenerator for StewardGenerator {
         if let Some(color) = pillar.color(at) {
           sum += color;
           covered += 1.0;
+        } else if Pillar::outside(at) < Pillar::OUTLINE {
+          // the outline adds black
+          covered += 1.0;
         }
       }
       if covered == 0.0 {
@@ -92,20 +95,23 @@ impl Pillar {
   const CENTER_X: f32 = 16.0;
 
   /// Half of how wide it is
-  const HALF_WIDTH: f32 = 6.5;
+  const HALF_WIDTH: f32 = 8.0;
+
+  /// How wide the black line around it is
+  const OUTLINE: f32 = 1.0;
 
   /// The y of its top and bottom
   const TOP: f32 = 1.2;
   const BOTTOM: f32 = 31.0;
 
   /// The radius its ends are rounded off with
-  const CORNER: f32 = 2.4;
+  const CORNER: f32 = 3.2;
 
   /// The middle of the top's face, an ellipse seen nearly edge on
   const CAP: Vec2 = Vec2::new(Self::CENTER_X, 3.2);
 
   /// Half of how wide and tall the top's face is
-  const CAP_RADII: Vec2 = Vec2::new(5.4, 1.4);
+  const CAP_RADII: Vec2 = Vec2::new(6.6, 1.4);
 
   /// Where the band around its top meets the shell, in the middle
   const BAND: f32 = 5.8;
@@ -120,8 +126,20 @@ impl Pillar {
     }
   }
 
+  /// How far `at` is outside its outline, in pixels: 0 or less inside it
+  fn outside(at: Vec2) -> f32 {
+    // a rectangle with its corners rounded off
+    let half = Vec2::new(Self::HALF_WIDTH, (Self::BOTTOM - Self::TOP) / 2.0) - Self::CORNER;
+    let middle = Vec2::new(Self::CENTER_X, (Self::TOP + Self::BOTTOM) / 2.0);
+    let beyond = ((at - middle).abs() - half).max(Vec2::ZERO);
+    beyond.length() - Self::CORNER
+  }
+
   /// Its color at `at`, in pixels from the image's top left. `None` outside it.
   fn color(&self, at: Vec2) -> Option<Vec3> {
+    if Self::outside(at) > 0.0 {
+      return None;
+    }
     let across = (at.x - Self::CENTER_X) / Self::HALF_WIDTH;
     // how far into a rounded end it is, up (-1) or down (1), 0 along its straight side
     let end = if at.y < Self::TOP + Self::CORNER {
@@ -131,10 +149,6 @@ impl Pillar {
     } else {
       0.0
     };
-    let side = ((at.x - Self::CENTER_X).abs() - (Self::HALF_WIDTH - Self::CORNER)).max(0.0) / Self::CORNER;
-    if end * end + side * side > 1.0 {
-      return None;
-    }
     // facing across, and up or down where the ends round off
     let normal = Vec2::new(across, end * 0.8);
 
@@ -226,9 +240,9 @@ impl Pillar {
 struct Slit;
 
 impl Slit {
-  /// Where its rounded ends are centered
+  /// Where its rounded top is centered, and where it runs down to: the pillar's base, which cuts it off
   const TOP: Vec2 = Vec2::new(Pillar::CENTER_X, 9.0);
-  const BOTTOM: Vec2 = Vec2::new(Pillar::CENTER_X, 27.6);
+  const BOTTOM: Vec2 = Vec2::new(Pillar::CENTER_X, Pillar::BOTTOM + 1.0);
 
   /// Half of how wide it is
   const RADIUS: f32 = 0.9;
@@ -337,10 +351,19 @@ mod tests {
       (image.width(), image.height()),
       (StewardGenerator::WIDTH, StewardGenerator::HEIGHT)
     );
-    for (x, y) in [(0, 0), (31, 0), (6, 16), (25, 16), (16, 31), (8, 2)] {
+    for (x, y) in [(0, 0), (31, 0), (5, 16), (26, 16), (6, 0)] {
       assert_eq!(image.get_pixel(x, y)[3], 0, "at ({x}, {y})");
     }
     assert_eq!(image.get_pixel(16, 14)[3], 255);
+    // the black outline just outside the shell
+    assert_eq!(image.get_pixel(7, 16).0, [0, 0, 0, 255]);
+  }
+
+  #[test]
+  fn its_slit_runs_down_to_its_base() {
+    let image = drawn(1.0, 0.0);
+    let [red, green, ..] = image.get_pixel(16, 30).0;
+    assert!(red > 150 && green < 80, "{red}, {green}");
   }
 
   #[test]

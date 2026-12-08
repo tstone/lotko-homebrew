@@ -121,16 +121,15 @@ async fn main() {
     app.system(SceneSystem::new());
     app.system(LayeredLightManager::new());
     app.system(SoundSystem::new("Sound Blaster"));
-    let mut music = MusicSystem::new();
-    // who a track is by, over the quest strip
+    app.system(MusicSystem::new());
+    // who a track is by, over the quest strip, a few seconds into it during a game
     if let Some(scene) = completing_dmd_scene(
       app.resources(),
       "dmd/now_playing.scene",
       NOW_PLAYING_DMD_LAYER,
     ) {
-      music = music.track_started_scene(scene);
+      app.system(TrackCreditSystem::new(scene));
     }
-    app.system(music);
     app.system(credits());
     app.system(
       CoinDoorSystem::new(coin_door::OPEN_SWITCH.name).menu_buttons(MenuButtonSwitches {
@@ -174,7 +173,6 @@ async fn main() {
     app.system(DmdMetricsReportScreenSystem::new());
     app.system(
       AttractSystem::new(vec![
-        AttractScreen::Scene("attract/intro.scene"),
         AttractScreen::Scene("attract/neon_blue.scene"),
         AttractScreen::Scene("attract/spore.scene"),
         AttractScreen::LastScore(0),
@@ -326,7 +324,10 @@ async fn main() {
         systems![
           BasicPoints::new(),
           // operation
-          BallSaveSystem::new().scene(ball_save_scene),
+          // a ball in an outlane is saved there, with the next served while it's still rolling to the trough
+          BallSaveSystem::new()
+            .early_drain_switches(left_outlane::SWITCH.q().or(right_outlane::SWITCH.q()))
+            .scene(ball_save_scene),
           ExtraBallSystem::new(),
           PlayfieldIllumination::new(),
           SkillshotManager::new(),

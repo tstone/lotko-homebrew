@@ -5,12 +5,14 @@ mod flavor_panel;
 #[cfg(test)]
 pub mod preview;
 mod quest_cards;
+mod track_credit_system;
 mod turn_end_score_system;
 
 pub use dmd_quest_status_system::*;
 pub use dmd_screen::*;
 pub use dmd_status_pages_system::*;
 pub use flavor_panel::*;
+pub use track_credit_system::*;
 pub use turn_end_score_system::*;
 
 use frontbox_core::prelude::*;

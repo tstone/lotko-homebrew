@@ -64,11 +64,6 @@ impl SpeakingScene {
         timing: (duration: {duration}, cycle: Once),
         layers: [
           Display(display: "Dmd", layer: (
-            name: "Backing",
-            fill: (base: Solid(Fixed(0, 0, 0, 255))),
-            region: (transform: [Translate({slide})], base: Rect(width: Fixed(32.0), height: Fixed(32.0))),
-          )),
-          Display(display: "Dmd", layer: (
             name: "Steward",
             fill: (base: External(
               generator: "{generator}",

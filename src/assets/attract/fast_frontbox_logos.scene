@@ -105,10 +105,10 @@ Scene(
             )),
           ],
           base: Circle(
-            radius: Fixed(1.8),
+            radius: Fixed(4.0),
           ),
           adjust: [
-            Feather(width: Fixed(1.0)),
+            Feather(width: Fixed(1.5)),
           ],
         ),
       ),

@@ -226,6 +226,9 @@ no insert on the city map, which has six.
 - **Completing a district earns a persistent perk** for the rest of the game (see Perks).
 - **Starting modes:** lit shots (white hex centers) light the left scoop. A shot into the scoop, from the arc ramp or
   the front, opens the mode select menu. Multiball places qualify the same way as districts.
+- **Lighting the scoop is a moment:** the playfield dims and rings in the color of the first mode on offer collapse
+  into the scoop, which flashes as they land, with a woosh and S: *"Access to city restricted."*
+- **While the menu is up** the playfield goes dark, with white chevrons climbing it toward the DMD.
 - Qualifying gets harder each time (e.g. 2, 3, 4… lit shots).
 - Each player has their own map state.
 
@@ -569,6 +572,9 @@ These already exist through `BallSaveSystem`:
 - At the start of each ball.
 - At the start of each multiball, mini-wizard included (`MULTIBALL_BALL_SAVE`, 12s).
 - New: a short save (about 8s) when a district mode starts, since the scoop eject is a common drain.
+
+A ball that rolls into either outlane while a save is running is saved there: the next ball is served while it's still
+on its way to the trough, and its drain, when it comes, is already saved.
 
 ### Outlane saves: roots catch the ball
 

@@ -1,0 +1,166 @@
+// The left scoop lights: the playfield dims, and rings in the color of the mode it opens collapse into the scoop from
+// across the playfield, which flashes as they land
+Scene(
+  version: 2,
+  params: {
+    "color": Color(255, 255, 255, 255),
+    // the left scoop, on the playfield
+    "scoop": Vec2(1.675, 25.596),
+  },
+  timing: (
+    duration: 1.6,
+    cycle: Once,
+  ),
+  layers: [
+    Lights(
+      lights: Tag("Playfield"),
+      z: 40,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Dim",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (at: 0.0, value: 0.0),
+                (at: 0.15, value: 0.85, curve: EaseOut),
+                (at: 1.1, value: 0.85),
+                (at: 1.6, value: 0.0, curve: EaseIn),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 41,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Outer ring",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 0)),
+        ),
+        region: (
+          transform: [
+            Translate(Param("scoop")),
+          ],
+          base: Circle(
+            radius: Keyframes(
+              keys: [
+                (at: 0.0, value: 34.0),
+                (at: 0.85, value: 0.5, curve: EaseIn),
+              ],
+              cycle: Once,
+            ),
+          ),
+          adjust: [
+            Stroke(
+              width: Fixed(3.0),
+              fill: (
+                base: Solid(Param("color")),
+                adjust: [
+                  Opacity(Keyframes(
+                    keys: [
+                      (at: 0.0, value: 1.0),
+                      (at: 0.85, value: 1.0),
+                      (at: 0.9, value: 0.0),
+                    ],
+                    cycle: Once,
+                  )),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 41,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Inner ring",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 0)),
+        ),
+        region: (
+          transform: [
+            Translate(Param("scoop")),
+          ],
+          base: Circle(
+            radius: Keyframes(
+              keys: [
+                (at: 0.0, value: 34.0),
+                (at: 0.2, value: 34.0),
+                (at: 0.95, value: 0.5, curve: EaseIn),
+              ],
+              cycle: Once,
+            ),
+          ),
+          adjust: [
+            Stroke(
+              width: Fixed(2.0),
+              fill: (
+                base: Solid(Fixed(255, 255, 255, 255)),
+                adjust: [
+                  Opacity(Keyframes(
+                    keys: [
+                      (at: 0.0, value: 0.0),
+                      (at: 0.2, value: 0.0),
+                      (at: 0.25, value: 0.8),
+                      (at: 0.95, value: 0.8),
+                      (at: 1.0, value: 0.0),
+                    ],
+                    cycle: Once,
+                  )),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 42,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Landing",
+        fill: (
+          base: Solid(Param("color")),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (at: 0.0, value: 0.0),
+                (at: 0.9, value: 0.0),
+                (at: 0.95, value: 1.0),
+                (at: 1.6, value: 0.0, curve: EaseIn),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Param("scoop")),
+          ],
+          base: Circle(
+            radius: Keyframes(
+              keys: [
+                (at: 0.9, value: 2.0),
+                (at: 1.3, value: 6.0, curve: EaseOut),
+              ],
+              cycle: Once,
+            ),
+          ),
+          adjust: [
+            Feather(width: Fixed(2.0)),
+          ],
+        ),
+      ),
+    ),
+  ],
+)

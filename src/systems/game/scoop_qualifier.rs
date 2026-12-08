@@ -7,14 +7,15 @@ use frontbox_sound::SoundSystemExt;
 
 use crate::hardware::main_shot::{MainShot, MainShotHit};
 use crate::systems::game::{self, Mode, ModeManager};
-use crate::systems::sounds;
+use crate::systems::{Callout, SayExt, sounds};
 
 /// Z of the lit shots' hex centers
 const LIT_SHOT_Z: i8 = 10;
 
 /// Lights the left scoop (DESIGN.md, Starting modes). All 6 main shots start lit, in white on their hex centers. A hit
 /// shot goes out and counts, and enough of them light the scoop. Each time gets harder: 2, then 3, then 4 hits.
-/// A mini-wizard lights the scoop just by being reached.
+/// A mini-wizard lights the scoop just by being reached. The hit that lights it is a moment: rings in the color of the
+/// mode it opens collapse into the scoop across a dimmed playfield, and the Steward warns of it.
 ///
 /// Stops while a mode runs, so a lit scoop waits for the mode to end. Belongs in the player template.
 #[derive(Clone)]
@@ -61,26 +62,41 @@ impl ScoopQualifier {
   /// Count something other than a main shot as a lit shot, e.g. a Surveillance set
   pub fn add_lit_shot(&mut self, ctx: &ServiceContext) {
     let ctx = &ctx.for_system(self.handle);
+    let was_qualified = self.count.is_qualified();
     if self.count.add_hit() {
-      self.on_hit(ctx);
+      self.on_hit(was_qualified, ctx);
     }
   }
 
   fn on_shot_hit(&mut self, shot: MainShot, ctx: &SystemContext) {
+    let was_qualified = self.count.is_qualified();
     if self.count.hit_shot(shot) {
-      self.on_hit(ctx);
+      self.on_hit(was_qualified, ctx);
     }
   }
 
-  fn on_hit(&mut self, ctx: &SystemContext) {
+  fn on_hit(&mut self, was_qualified: bool, ctx: &SystemContext) {
     ctx.add_points(game::points::EXCL_QUAL_HIT);
     self.hit_scene.restart(ctx);
-    ctx.play_sfx(if self.count.is_qualified() {
-      sounds::ARP_HIT1
+    if self.count.is_qualified() && !was_qualified {
+      self.show_qualified(ctx);
     } else {
-      sounds::rnd_lane_hit()
-    });
+      ctx.play_sfx(sounds::rnd_lane_hit());
+    }
     self.render_shots(ctx);
+  }
+
+  /// The scoop has just lit: rings in the color of the mode it opens rush into it, and the Steward warns of it
+  fn show_qualified(&self, ctx: &SystemContext) {
+    let color = {
+      let mode_manager = ctx.systems.expect::<ModeManager>();
+      let rows = self.menu_rows(&mode_manager, ctx.balls_in_play());
+      rows.first().map_or(Rgba::white(), |mode| mode.color())
+    };
+    ctx.play_scene(&completing_scene!("startable/scoop_qualified.scene").variable("color", color));
+    ctx.play_sfx(sounds::ARP_HIT1);
+    ctx.play_sfx(sounds::WOOSH_LIGHT);
+    ctx.say(Callout::AccessToCityRestricted);
   }
 
   /// White on what's lit, nothing on what isn't
@@ -216,6 +232,11 @@ impl QualifyCount {
 #[cfg(test)]
 mod tests {
   use super::*;
+
+  #[test]
+  fn the_qualified_scene_opens_and_completes() {
+    completing_scene!("startable/scoop_qualified.scene");
+  }
 
   #[test]
   fn a_hit_shot_goes_out_and_counts_once() {

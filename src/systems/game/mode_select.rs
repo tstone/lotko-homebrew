@@ -1,4 +1,5 @@
 use frontbox_core::prelude::*;
+use frontbox_scene::prelude::*;
 use frontbox_pinball::{
   BallManagerExt, PlayerEntry, ScoopBallEntered, ScoopEntry, ScoopSystem, ScoreExt, TurnPhase,
 };
@@ -26,7 +27,8 @@ const SINGLE_OPTION_TIME: Duration = Duration::from_millis(1500);
 /// 3. The ball goes, and the chosen mode's start phase takes it from there.
 ///
 /// In the menu the flippers move the selection, and both flippers, action, or start choose. A timeout takes the highlighted
-/// row, and a single option shows briefly and starts. Belongs in the player template.
+/// row, and a single option shows briefly and starts. While it's up the playfield goes dark, with chevrons climbing it
+/// toward the DMD. Belongs in the player template.
 #[derive(Clone)]
 pub struct ModeSelectSystem {
   state: State,
@@ -35,6 +37,8 @@ pub struct ModeSelectSystem {
   pending_move: Option<bool>,
   /// Each mode's menu screen is a page, which the flippers turn between
   carousel: Carousel,
+  /// The playfield's lights while the menu is up
+  lights: Option<ScenePlayer>,
 }
 
 impl ModeSelectSystem {
@@ -44,6 +48,7 @@ impl ModeSelectSystem {
       timeout_timer: None,
       pending_move: None,
       carousel: Carousel::new().z(MENU_DMD_LAYER),
+      lights: None,
     }
   }
 
@@ -89,6 +94,7 @@ impl ModeSelectSystem {
       self.timeout_timer = Some(ctx.timers.start(MenuTimedOut, timeout.once()));
       self.state = State::Menu { rows, selected: 0 };
       self.show_selection(None, ctx);
+      self.lights = Some(ScenePlayer::started(scene!("mode_select/menu.scene"), ctx));
     }
   }
 
@@ -141,6 +147,9 @@ impl ModeSelectSystem {
     if matches!(self.state, State::Menu { .. }) {
       ctx.systems.expect::<ModeManager>().hide_menu(ctx.into());
       self.carousel.clear(ctx);
+    }
+    if let Some(mut lights) = self.lights.take() {
+      lights.stop(ctx);
     }
     self.pending_move = None;
     self.state = State::Idle;
@@ -272,6 +281,11 @@ struct MenuTimedOut;
 #[cfg(test)]
 mod tests {
   use super::*;
+
+  #[test]
+  fn the_menu_lights_scene_opens() {
+    scene!("mode_select/menu.scene");
+  }
 
   #[test]
   fn the_selection_wraps_around_both_ways() {

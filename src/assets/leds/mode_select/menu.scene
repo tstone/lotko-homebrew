@@ -1,0 +1,55 @@
+// While the mode select menu is up: the playfield goes dark over everything else lit on it, and chevrons climb it
+// toward the DMD, so a player looks up
+Scene(
+  version: 2,
+  // one chevron's climb to where the next one up was, which repeats seamlessly
+  timing: (
+    duration: 1.0,
+    cycle: Forever,
+  ),
+  layers: [
+    Lights(
+      lights: Tag("Playfield"),
+      z: 60,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Dark",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 61,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Chevrons",
+        fill: (
+          base: Solid(Fixed(230, 240, 255, 255)),
+        ),
+        region: (
+          // a column of them 13" apart, each moving up into the place of the one above
+          transform: [
+            Translate(Keyframes(
+              keys: [
+                (at: 0.0, value: (10.125, 35.5)),
+                (at: 1.0, value: (10.125, 22.5)),
+              ],
+              cycle: Once,
+            )),
+            Repeat(Fixed(0.0, 13.0)),
+          ],
+          base: Chevron(
+            width: Fixed(13.0),
+            height: Fixed(5.5),
+            notch: Fixed(0.55),
+          ),
+          adjust: [
+            Feather(width: Fixed(1.0)),
+          ],
+        ),
+      ),
+    ),
+  ],
+)

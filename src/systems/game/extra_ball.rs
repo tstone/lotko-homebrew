@@ -55,7 +55,7 @@ impl ExtraBallSystem {
       screen_timer: None,
       collecting: false,
       handle: SystemHandle::default(),
-      screen: DmdScreen::new("dmd/announcement.scene", ANNOUNCEMENT_DMD_LAYER),
+      screen: DmdScreen::new("dmd/extra_ball.scene", ANNOUNCEMENT_DMD_LAYER),
     }
   }
 
@@ -68,7 +68,7 @@ impl ExtraBallSystem {
     self.sources_used.push(source);
     self.lit += 1;
     log::info!("Extra ball lit by {:?}, {} lit", source, self.lit);
-    self.show("EXTRA BALL LIT", ctx);
+    self.show("EXTRA BALL", "LIT AT THE SCOOP", ctx);
     ctx.say(Callout::UnregisteredResident);
     self.update_lit_scene(ctx);
     true
@@ -91,7 +91,7 @@ impl ExtraBallSystem {
     match ctx.grant_extra_ball() {
       ExtraBallAward::ExtraBall => {
         log::info!("Extra ball collected");
-        self.show("EXTRA BALL", ctx);
+        self.show("EXTRA BALL", "COLLECTED", ctx);
         ctx.say(Callout::OakExtraBall);
         self.update_shoot_again(ctx);
       }
@@ -100,7 +100,7 @@ impl ExtraBallSystem {
           "Extra ball collected past the limit, {} points instead",
           points
         );
-        self.show(&NumberFormat::Grouped.write(points as i64), ctx);
+        self.show(&NumberFormat::Grouped.write(points as i64), "MAX EXTRA BALLS", ctx);
       }
       ExtraBallAward::Nothing => {
         log::info!("Extra ball collected past the limit, nothing given");
@@ -126,9 +126,10 @@ impl ExtraBallSystem {
     }
   }
 
-  fn show(&mut self, label: &str, ctx: &SystemContext) {
+  /// Shows `headline` large, with `detail` under it
+  fn show(&mut self, headline: &str, detail: &str, ctx: &SystemContext) {
     self.screen.show(
-      [("text", label.into()), ("color", Rgba::white().into())],
+      [("headline", headline.into()), ("detail", detail.into())],
       ctx,
     );
     if let Some(timer) = self.screen_timer.take() {
@@ -164,7 +165,7 @@ impl System for ExtraBallSystem {
       self.update_shoot_again(ctx);
       self.update_lit_scene(ctx);
       if routine.reason == TurnStartReason::ExtraBall {
-        self.show("SHOOT AGAIN", ctx);
+        self.show("SHOOT AGAIN", "EXTRA BALL", ctx);
         ctx.say(Callout::OakShootAgain);
       }
     } else if event.is::<ScreenShown>() {

@@ -166,4 +166,19 @@ mod tests {
       assert!(planes.contains(&"Playfield") && planes.contains(&"Backbox"), "{name}");
     }
   }
+
+  #[test]
+  fn the_extra_ball_leaderboard_and_tier_one_completion_scenes_open() {
+    let mut resources = Resources::new(concat!(env!("CARGO_MANIFEST_DIR"), "/src/assets"));
+    frontbox_display::add_bundle(&mut resources);
+    for name in [
+      "dmd/extra_ball.scene",
+      "attract/leaderboard.scene",
+      "frontbox/128x32/attract/leaderboard.scene",
+      "leds/meridian_basins/completion.scene",
+      "leds/cargo_quay/completion.scene",
+    ] {
+      Scene::open(&resources, name).unwrap();
+    }
+  }
 }

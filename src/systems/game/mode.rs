@@ -201,21 +201,6 @@ impl Mode {
     })
   }
 
-  /// The scene that plays as the mode is completed, for the places that have one so far: the start plate shaken by
-  /// what the forest does to the place, fading into its completion plate, the same view overrun (design/art/), with the
-  /// playfield's takeover. Until the completion plate is made, only its lights play.
-  pub fn completion(&self) -> Option<PlaceScene> {
-    let place = match self {
-      Self::MeridianBasins => "meridian_basins",
-      Self::CargoQuay => "cargo_quay",
-      _ => return None,
-    };
-    Some(PlaceScene {
-      scene: format!("dmd/completion/{place}.scene"),
-      plate: format!("dmd/intro/{place}_completion"),
-    })
-  }
-
   /// What's said as the mode starts, in order. The ball waits in the scoop for the last of them. A mini-wizard is the
   /// forest's, so the Oaks have their say.
   pub fn start_lines(&self) -> &'static [Callout] {
@@ -434,17 +419,6 @@ mod tests {
           .any(|layer| matches!(layer, frontbox_scene::SceneLayer::Lights(_))),
         "{} lights nothing",
         intro.scene
-      );
-    }
-    // a completion plays its lights alone until its plate is made, and all of it after
-    for mode in modes {
-      let Some(completion) = mode.completion() else {
-        continue;
-      };
-      assert!(
-        crate::systems::dmd::place_scene(&resources, &completion, 0).is_some(),
-        "{}",
-        completion.scene
       );
     }
     // the plates played over play, as Heartwood multiball and the Sentinels start

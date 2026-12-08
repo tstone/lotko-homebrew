@@ -1,0 +1,158 @@
+Scene(
+  version: 2,
+  // the extra ball's moments: lit, collected, shoot again, and points at the limit. The headline in the save
+  // turquoise (DESIGN.md's colors), which the shoot again LED and ball save share, and a line under it in amber.
+  variables: {
+    "headline": Text("EXTRA BALL"),
+    "detail": Text("LIT AT THE SCOOP"),
+  },
+  // held after it opens, until ExtraBallSystem takes it off
+  timing: (
+    duration: 2.0,
+    cycle: Once,
+    end: Hold,
+  ),
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+      ),
+    ),
+    // a turquoise glow from the middle, bright as it opens and settling
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Glow",
+        fill: (
+          base: Gradient(
+            stops: [
+              (at: Fixed(0.0), color: Fixed(23, 207, 168, 255)),
+              (at: Fixed(1.0), color: Fixed(23, 207, 168, 0)),
+            ],
+            style: Radial,
+          ),
+          adjust: [
+            Opacity(Keyframes(keys: [(at: 0.0, value: 0.8), (at: 0.5, value: 0.3, curve: EaseOut)], cycle: Once)),
+          ],
+        ),
+      ),
+    ),
+    // lines along the top and bottom edges, fading out toward the sides
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Top edge",
+        fill: (
+          base: Gradient(
+            stops: [
+              (at: Fixed(0.0), color: Fixed(23, 207, 168, 0)),
+              (at: Fixed(0.5), color: Fixed(23, 207, 168, 255)),
+              (at: Fixed(1.0), color: Fixed(23, 207, 168, 0)),
+            ],
+            style: Linear,
+          ),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(64.0, 0.5)),
+          ],
+          base: Rect(width: Fixed(128.0), height: Fixed(1.0)),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Bottom edge",
+        fill: (
+          base: Gradient(
+            stops: [
+              (at: Fixed(0.0), color: Fixed(23, 207, 168, 0)),
+              (at: Fixed(0.5), color: Fixed(23, 207, 168, 255)),
+              (at: Fixed(1.0), color: Fixed(23, 207, 168, 0)),
+            ],
+            style: Linear,
+          ),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(64.0, 31.5)),
+          ],
+          base: Rect(width: Fixed(128.0), height: Fixed(1.0)),
+        ),
+      ),
+    ),
+    // white at the top of the letters to turquoise at the bottom, flashing bright as it opens
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Headline",
+        fill: (
+          transform: [
+            Rotate(
+              degrees: Fixed(90.0),
+              anchor: Fixed(0.0, 0.0),
+            ),
+          ],
+          base: Gradient(
+            stops: [
+              (at: Fixed(0.2), color: Fixed(255, 255, 255, 255)),
+              (at: Fixed(0.85), color: Fixed(23, 207, 168, 255)),
+            ],
+            style: Linear,
+          ),
+          adjust: [
+            Brightness(Keyframes(keys: [(at: 0.0, value: 2.0), (at: 0.35, value: 1.0, curve: EaseOut)], cycle: Once)),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(64.0, 12.0)),
+          ],
+          base: Text(
+            text: Variable("headline"),
+            font: "frontbox/fonts/TenFatGuys.ttf",
+            size: Fixed(16.0),
+            width: Fixed(124.0),
+            height: Fixed(16.0),
+            align: Center,
+            vertical_align: Middle,
+            kerning: Fixed(0.0),
+            leading: Fixed(0.0),
+            overflow: Scroll,
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Detail",
+        fill: (
+          base: Solid(Fixed(252, 200, 0, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(64.0, 25.5)),
+          ],
+          base: Text(
+            text: Variable("detail"),
+            font: "frontbox/fonts/DMDSmall.ttf",
+            size: Fixed(16.0),
+            width: Fixed(124.0),
+            height: Fixed(7.0),
+            align: Center,
+            vertical_align: Middle,
+            kerning: Fixed(0.0),
+            leading: Fixed(0.0),
+            overflow: Scroll,
+          ),
+        ),
+      ),
+    ),
+  ],
+)

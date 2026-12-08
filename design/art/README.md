@@ -33,8 +33,9 @@ and opens a GIF of the scene as the panel shows it. The game finds the plate by 
 
 The completion shot goes the same way, as the shot `completion`: import the overrun images with
 `scripts/midjourney-import.sh {place} completion`, then `scripts/plate.sh make {place} completion {n}`. It writes
-`{place}_completion.png` and, for a place with a completion scene (`src/assets/dmd/completion/{place}.scene`, named by
-`Mode::completion`), frames of it playing. Until that plate is made, the scene plays only its playfield lights.
+`{place}_completion.png`, and frames of the place's completion scene (`src/assets/dmd/completion/{place}.scene`)
+playing, for a place that has one. Tier 1's places have none: they complete with the ball in play, where a scene goes
+unseen.
 
 The place's page in the mode select menu (`src/assets/dmd/mode_select/{place}.scene`) shows the plate behind its name,
 held where the intro starts. Choosing it hands the page to the intro unchanged: the intro starts on the same frame and

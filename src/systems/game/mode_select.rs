@@ -8,6 +8,7 @@ use frontbox_widgets::{CarouselPage, Carousel, Side};
 
 use crate::hardware::cabinet::{self, action_button, start_button};
 use crate::hardware::lower_scoop::Lower;
+use crate::hardware::{left_flipper, right_flipper, upper_flipper};
 use crate::systems::dmd::MENU_DMD_LAYER;
 use crate::systems::game::{
   self, ExtraBallCollected, ExtraBallSystem, Mode, ModeManager, ScoopQualifier,
@@ -28,7 +29,7 @@ const SINGLE_OPTION_TIME: Duration = Duration::from_millis(1500);
 ///
 /// In the menu the flippers move the selection, and both flippers, action, or start choose. A timeout takes the highlighted
 /// row, and a single option shows briefly and starts. While it's up the playfield goes dark, with chevrons climbing it
-/// toward the DMD. Belongs in the player template.
+/// toward the DMD, and the flipper coils are off so the buttons only work the menu. Belongs in the player template.
 #[derive(Clone)]
 pub struct ModeSelectSystem {
   state: State,
@@ -95,6 +96,7 @@ impl ModeSelectSystem {
       self.state = State::Menu { rows, selected: 0 };
       self.show_selection(None, ctx);
       self.lights = Some(ScenePlayer::started(scene!("mode_select/menu.scene"), ctx));
+      set_flipper_coils(false, ctx);
     }
   }
 
@@ -150,6 +152,10 @@ impl ModeSelectSystem {
     }
     if let Some(mut lights) = self.lights.take() {
       lights.stop(ctx);
+      // back on for the turn, unless it's ended (a tilt): `PlayfieldDrivers` has them off then
+      if ctx.states.is(TurnPhase::Active) {
+        set_flipper_coils(true, ctx);
+      }
     }
     self.pending_move = None;
     self.state = State::Idle;
@@ -252,6 +258,24 @@ impl System for ModeSelectSystem {
   fn on_deactivate(&mut self, ctx: &SystemContext) {
     // the scoop clears its own holds at the end of the turn
     self.close_menu(ctx);
+  }
+}
+
+/// Turns the flipper coils on or off. In the menu the buttons only move the selection, so the flippers don't fire.
+fn set_flipper_coils(on: bool, ctx: &SystemContext) {
+  for coil in [
+    &left_flipper::MAIN_COIL,
+    &left_flipper::HOLD_COIL,
+    &right_flipper::MAIN_COIL,
+    &right_flipper::HOLD_COIL,
+    &upper_flipper::MAIN_COIL,
+    &upper_flipper::HOLD_COIL,
+  ] {
+    if on {
+      ctx.drivers.activate(coil.name, ActivationMode::Automatic);
+    } else {
+      ctx.drivers.deactivate(coil.name, DeactivationMode::Disabled);
+    }
   }
 }
 

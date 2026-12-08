@@ -171,7 +171,8 @@ impl MeridianBasinsMode {
       log::info!("MeridianBasins: complete");
       ctx.timers.cancel(self.wither_timer.take());
       self.progress_scene.stop(ctx);
-      self.run.complete_place(ctx);
+      // the playfield's takeover only: the ball's in play, so a DMD scene would go unseen
+      self.run.complete(completing_scene!("meridian_basins/completion.scene"), ctx);
       return;
     }
     self.restart_wither_timer(ctx);

@@ -181,15 +181,6 @@ impl ModeRun {
     self.complete_playing(Some(&scene), ctx);
   }
 
-  /// [`ModeRun::complete`] with the place's completion scene (see [`Mode::completion`]), for a place that has one
-  pub fn complete_place(&self, ctx: &SystemContext) {
-    let scene = self
-      .mode
-      .completion()
-      .and_then(|completion| place_scene(&ctx.resources, &completion, ANNOUNCEMENT_DMD_LAYER));
-    self.complete_playing(scene.as_ref(), ctx);
-  }
-
   fn complete_playing(&self, scene: Option<&PlayableScene<Completes>>, ctx: &SystemContext) {
     ctx.add_points(points::mode_completion(self.mode));
     ctx.play_sfx(sounds::city_hit(1.0));

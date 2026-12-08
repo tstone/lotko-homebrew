@@ -149,7 +149,8 @@ impl CargoQuayMode {
     log::info!("CargoQuay: complete");
     self.run.score_hit(1, ctx);
     self.release_ramp(ctx);
-    self.run.complete_place(ctx);
+    // the playfield's takeover only: the ball's in play, so a DMD scene would go unseen
+    self.run.complete(completing_scene!("cargo_quay/completion.scene"), ctx);
   }
 
   /// A container lights its hex center, and a stack the whole hex. Once both are loaded, the crane and the bolt under

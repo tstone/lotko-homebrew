@@ -143,3 +143,25 @@ pub fn play_announcement(name: &str, ctx: &SystemContext) {
     ctx.play_scene(&scene);
   }
 }
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+
+  /// The jukebox's song scenes are lotko's own, under the bundled names, so they can light the playfield and speakers
+  #[test]
+  fn the_jukebox_song_scenes_light_the_playfield_and_speakers() {
+    let mut resources = Resources::new(concat!(env!("CARGO_MANIFEST_DIR"), "/src/assets"));
+    frontbox_display::add_bundle(&mut resources);
+    for name in ["beats", "equalizer", "pulse"] {
+      let name = format!("frontbox/128x32/jukebox/{name}.scene");
+      let scene = Scene::open(&resources, &name).unwrap();
+      let planes: Vec<_> = scene
+        .layers
+        .iter()
+        .filter_map(|layer| layer.as_lights()?.surface.plane())
+        .collect();
+      assert!(planes.contains(&"Playfield") && planes.contains(&"Backbox"), "{name}");
+    }
+  }
+}

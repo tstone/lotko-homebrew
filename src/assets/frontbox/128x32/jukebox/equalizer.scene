@@ -1,0 +1,569 @@
+Scene(
+  version: 2,
+  variables: {
+    "title": Text("Wonder"),
+    "artist": Text("INZO"),
+  },
+  modulators: {
+    "Bar": (
+      waveform: (
+        attack: Reverse(EaseOut),
+      ),
+      rate: 1.0,
+      beats: 4.0,
+    ),
+  },
+  timing: (
+    duration: 2.0,
+    cycle: Forever,
+    tempo: 120.0,
+    aligned_to_beats: true,
+  ),
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Floor",
+        fill: (
+          base: Solid(Fixed(255, 255, 255, 255)),
+          adjust: [
+            Opacity(Modulated(
+              modulator: "Bar",
+              spread: Float(0.25, 1.0),
+              phase: Fixed(0.0),
+            )),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(64.0, 31.5)),
+          ],
+          base: Rect(
+            width: Fixed(128.0),
+            height: Fixed(1.0),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Kick",
+        fill: (
+          base: Solid(Fixed(255, 40, 120, 255)),
+        ),
+        region: (
+          transform: [
+            Mirror(
+              center: Fixed(5.0, 0.0),
+              rotation: Fixed(0.0),
+            ),
+            Translate(ExternalEnvelope(
+              source: Music(
+                analysis: Band(Kick),
+              ),
+              spread: Vec2(
+                x: (59.0, 59.0),
+                y: (30.5, 19.0),
+              ),
+              attack: 0.02,
+              release: 0.25,
+            )),
+          ],
+          base: Rect(
+            width: Fixed(8.0),
+            height: ExternalEnvelope(
+              source: Music(
+                analysis: Band(Kick),
+              ),
+              spread: Float(1.0, 24.0),
+              attack: 0.02,
+              release: 0.25,
+            ),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Bass",
+        fill: (
+          base: Solid(Fixed(240, 60, 200, 255)),
+        ),
+        region: (
+          transform: [
+            Mirror(
+              center: Fixed(15.0, 0.0),
+              rotation: Fixed(0.0),
+            ),
+            Translate(ExternalEnvelope(
+              source: Music(
+                analysis: Band(Bass),
+              ),
+              spread: Vec2(
+                x: (49.0, 49.0),
+                y: (30.5, 19.0),
+              ),
+              attack: 0.02,
+              release: 0.25,
+            )),
+          ],
+          base: Rect(
+            width: Fixed(8.0),
+            height: ExternalEnvelope(
+              source: Music(
+                analysis: Band(Bass),
+              ),
+              spread: Float(1.0, 24.0),
+              attack: 0.02,
+              release: 0.25,
+            ),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "LowMid",
+        fill: (
+          base: Solid(Fixed(170, 80, 255, 255)),
+        ),
+        region: (
+          transform: [
+            Mirror(
+              center: Fixed(25.0, 0.0),
+              rotation: Fixed(0.0),
+            ),
+            Translate(ExternalEnvelope(
+              source: Music(
+                analysis: Band(LowMid),
+              ),
+              spread: Vec2(
+                x: (39.0, 39.0),
+                y: (30.5, 19.0),
+              ),
+              attack: 0.02,
+              release: 0.25,
+            )),
+          ],
+          base: Rect(
+            width: Fixed(8.0),
+            height: ExternalEnvelope(
+              source: Music(
+                analysis: Band(LowMid),
+              ),
+              spread: Float(1.0, 24.0),
+              attack: 0.02,
+              release: 0.25,
+            ),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Snare",
+        fill: (
+          base: Solid(Fixed(90, 120, 255, 255)),
+        ),
+        region: (
+          transform: [
+            Mirror(
+              center: Fixed(35.0, 0.0),
+              rotation: Fixed(0.0),
+            ),
+            Translate(ExternalEnvelope(
+              source: Music(
+                analysis: Band(Snare),
+              ),
+              spread: Vec2(
+                x: (29.0, 29.0),
+                y: (30.5, 19.0),
+              ),
+              attack: 0.02,
+              release: 0.25,
+            )),
+          ],
+          base: Rect(
+            width: Fixed(8.0),
+            height: ExternalEnvelope(
+              source: Music(
+                analysis: Band(Snare),
+              ),
+              spread: Float(1.0, 24.0),
+              attack: 0.02,
+              release: 0.25,
+            ),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Presence",
+        fill: (
+          base: Solid(Fixed(40, 190, 240, 255)),
+        ),
+        region: (
+          transform: [
+            Mirror(
+              center: Fixed(45.0, 0.0),
+              rotation: Fixed(0.0),
+            ),
+            Translate(ExternalEnvelope(
+              source: Music(
+                analysis: Band(Presence),
+              ),
+              spread: Vec2(
+                x: (19.0, 19.0),
+                y: (30.5, 19.0),
+              ),
+              attack: 0.02,
+              release: 0.25,
+            )),
+          ],
+          base: Rect(
+            width: Fixed(8.0),
+            height: ExternalEnvelope(
+              source: Music(
+                analysis: Band(Presence),
+              ),
+              spread: Float(1.0, 24.0),
+              attack: 0.02,
+              release: 0.25,
+            ),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Hats",
+        fill: (
+          base: Solid(Fixed(60, 240, 200, 255)),
+        ),
+        region: (
+          transform: [
+            Mirror(
+              center: Fixed(55.0, 0.0),
+              rotation: Fixed(0.0),
+            ),
+            Translate(ExternalEnvelope(
+              source: Music(
+                analysis: Band(Hats),
+              ),
+              spread: Vec2(
+                x: (9.0, 9.0),
+                y: (30.5, 19.0),
+              ),
+              attack: 0.02,
+              release: 0.25,
+            )),
+          ],
+          base: Rect(
+            width: Fixed(8.0),
+            height: ExternalEnvelope(
+              source: Music(
+                analysis: Band(Hats),
+              ),
+              spread: Float(1.0, 24.0),
+              attack: 0.02,
+              release: 0.25,
+            ),
+          ),
+        ),
+      ),
+    ),
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Title",
+        fill: (
+          base: Solid(Fixed(255, 255, 255, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(64.0, 3.5)),
+          ],
+          base: Text(
+            text: Variable("title"),
+            font: "frontbox/fonts/DMDSmall.ttf",
+            size: Fixed(16.0),
+            width: Fixed(124.0),
+            height: Fixed(7.0),
+            align: Center,
+            vertical_align: Middle,
+            kerning: Fixed(0.0),
+            leading: Fixed(0.0),
+            overflow: Ellipsis,
+          ),
+        ),
+      ),
+    ),
+    // ---- lights: lotko's playfield and speaker rings, which the bundled equalizer.scene can't know
+    Lights(
+      lights: Tag("Playfield"),
+      z: 10,
+      surface: Area("Playfield"),
+      layer: (
+        name: "floor",
+        fill: (
+          base: Solid(Fixed(255, 255, 255, 255)),
+          adjust: [Opacity(Modulated(modulator: "Bar", spread: Float(0.25, 1.0), phase: Fixed(0.0)))],
+        ),
+        region: (
+          transform: [Translate(Fixed(10.125, 44.0))],
+          base: Rect(width: Fixed(22.25), height: Fixed(2.0)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 10,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Kick left",
+        fill: (
+          base: Solid(Fixed(255, 40, 120, 255)),
+        ),
+        region: (
+          transform: [Translate(ExternalEnvelope(source: Music(analysis: Band(Kick)), spread: Vec2(x: (9.2813, 9.2813), y: (44.5, 25.0)), attack: 0.02, release: 0.25))],
+          base: Rect(width: Fixed(1.6875), height: ExternalEnvelope(source: Music(analysis: Band(Kick)), spread: Float(1.0, 40.0), attack: 0.02, release: 0.25)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 10,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Kick right",
+        fill: (
+          base: Solid(Fixed(255, 40, 120, 255)),
+        ),
+        region: (
+          transform: [Translate(ExternalEnvelope(source: Music(analysis: Band(Kick)), spread: Vec2(x: (10.9688, 10.9688), y: (44.5, 25.0)), attack: 0.02, release: 0.25))],
+          base: Rect(width: Fixed(1.6875), height: ExternalEnvelope(source: Music(analysis: Band(Kick)), spread: Float(1.0, 40.0), attack: 0.02, release: 0.25)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 10,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Bass left",
+        fill: (
+          base: Solid(Fixed(240, 60, 200, 255)),
+        ),
+        region: (
+          transform: [Translate(ExternalEnvelope(source: Music(analysis: Band(Bass)), spread: Vec2(x: (7.5938, 7.5938), y: (44.5, 25.0)), attack: 0.02, release: 0.25))],
+          base: Rect(width: Fixed(1.6875), height: ExternalEnvelope(source: Music(analysis: Band(Bass)), spread: Float(1.0, 40.0), attack: 0.02, release: 0.25)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 10,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Bass right",
+        fill: (
+          base: Solid(Fixed(240, 60, 200, 255)),
+        ),
+        region: (
+          transform: [Translate(ExternalEnvelope(source: Music(analysis: Band(Bass)), spread: Vec2(x: (12.6563, 12.6563), y: (44.5, 25.0)), attack: 0.02, release: 0.25))],
+          base: Rect(width: Fixed(1.6875), height: ExternalEnvelope(source: Music(analysis: Band(Bass)), spread: Float(1.0, 40.0), attack: 0.02, release: 0.25)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 10,
+      surface: Area("Playfield"),
+      layer: (
+        name: "LowMid left",
+        fill: (
+          base: Solid(Fixed(170, 80, 255, 255)),
+        ),
+        region: (
+          transform: [Translate(ExternalEnvelope(source: Music(analysis: Band(LowMid)), spread: Vec2(x: (5.9063, 5.9063), y: (44.5, 25.0)), attack: 0.02, release: 0.25))],
+          base: Rect(width: Fixed(1.6875), height: ExternalEnvelope(source: Music(analysis: Band(LowMid)), spread: Float(1.0, 40.0), attack: 0.02, release: 0.25)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 10,
+      surface: Area("Playfield"),
+      layer: (
+        name: "LowMid right",
+        fill: (
+          base: Solid(Fixed(170, 80, 255, 255)),
+        ),
+        region: (
+          transform: [Translate(ExternalEnvelope(source: Music(analysis: Band(LowMid)), spread: Vec2(x: (14.3438, 14.3438), y: (44.5, 25.0)), attack: 0.02, release: 0.25))],
+          base: Rect(width: Fixed(1.6875), height: ExternalEnvelope(source: Music(analysis: Band(LowMid)), spread: Float(1.0, 40.0), attack: 0.02, release: 0.25)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 10,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Snare left",
+        fill: (
+          base: Solid(Fixed(90, 120, 255, 255)),
+        ),
+        region: (
+          transform: [Translate(ExternalEnvelope(source: Music(analysis: Band(Snare)), spread: Vec2(x: (4.2188, 4.2188), y: (44.5, 25.0)), attack: 0.02, release: 0.25))],
+          base: Rect(width: Fixed(1.6875), height: ExternalEnvelope(source: Music(analysis: Band(Snare)), spread: Float(1.0, 40.0), attack: 0.02, release: 0.25)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 10,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Snare right",
+        fill: (
+          base: Solid(Fixed(90, 120, 255, 255)),
+        ),
+        region: (
+          transform: [Translate(ExternalEnvelope(source: Music(analysis: Band(Snare)), spread: Vec2(x: (16.0313, 16.0313), y: (44.5, 25.0)), attack: 0.02, release: 0.25))],
+          base: Rect(width: Fixed(1.6875), height: ExternalEnvelope(source: Music(analysis: Band(Snare)), spread: Float(1.0, 40.0), attack: 0.02, release: 0.25)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 10,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Presence left",
+        fill: (
+          base: Solid(Fixed(40, 190, 240, 255)),
+        ),
+        region: (
+          transform: [Translate(ExternalEnvelope(source: Music(analysis: Band(Presence)), spread: Vec2(x: (2.5313, 2.5313), y: (44.5, 25.0)), attack: 0.02, release: 0.25))],
+          base: Rect(width: Fixed(1.6875), height: ExternalEnvelope(source: Music(analysis: Band(Presence)), spread: Float(1.0, 40.0), attack: 0.02, release: 0.25)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 10,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Presence right",
+        fill: (
+          base: Solid(Fixed(40, 190, 240, 255)),
+        ),
+        region: (
+          transform: [Translate(ExternalEnvelope(source: Music(analysis: Band(Presence)), spread: Vec2(x: (17.7188, 17.7188), y: (44.5, 25.0)), attack: 0.02, release: 0.25))],
+          base: Rect(width: Fixed(1.6875), height: ExternalEnvelope(source: Music(analysis: Band(Presence)), spread: Float(1.0, 40.0), attack: 0.02, release: 0.25)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 10,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Hats left",
+        fill: (
+          base: Solid(Fixed(60, 240, 200, 255)),
+        ),
+        region: (
+          transform: [Translate(ExternalEnvelope(source: Music(analysis: Band(Hats)), spread: Vec2(x: (0.8438, 0.8438), y: (44.5, 25.0)), attack: 0.02, release: 0.25))],
+          base: Rect(width: Fixed(1.6875), height: ExternalEnvelope(source: Music(analysis: Band(Hats)), spread: Float(1.0, 40.0), attack: 0.02, release: 0.25)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 10,
+      surface: Area("Playfield"),
+      layer: (
+        name: "Hats right",
+        fill: (
+          base: Solid(Fixed(60, 240, 200, 255)),
+        ),
+        region: (
+          transform: [Translate(ExternalEnvelope(source: Music(analysis: Band(Hats)), spread: Vec2(x: (19.4063, 19.4063), y: (44.5, 25.0)), attack: 0.02, release: 0.25))],
+          base: Rect(width: Fixed(1.6875), height: ExternalEnvelope(source: Music(analysis: Band(Hats)), spread: Float(1.0, 40.0), attack: 0.02, release: 0.25)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Speaker"),
+      z: 10,
+      surface: Area("Backbox"),
+      layer: (
+        name: "speaker bass left",
+        fill: (
+          base: Solid(Fixed(240, 60, 200, 255)),
+          adjust: [Opacity(ExternalEnvelope(source: Music(analysis: Band(Bass)), spread: Float(0.1, 0.6), attack: 0.02, release: 0.25))],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Speaker"),
+      z: 10,
+      surface: Area("Backbox"),
+      layer: (
+        name: "speaker bass right",
+        fill: (
+          base: Solid(Fixed(240, 60, 200, 255)),
+          adjust: [Opacity(ExternalEnvelope(source: Music(analysis: Band(Bass)), spread: Float(0.1, 0.6), attack: 0.02, release: 0.25))],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Speaker"),
+      z: 10,
+      surface: Area("Backbox"),
+      layer: (
+        name: "speaker kick left",
+        fill: (
+          base: Solid(Fixed(255, 40, 120, 255)),
+        ),
+        region: (
+          transform: [Translate(Fixed(4.0, 4.0))],
+          base: Circle(radius: ExternalEnvelope(source: Music(analysis: Band(Kick)), spread: Float(0.5, 4.0), attack: 0.02, release: 0.25)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Speaker"),
+      z: 10,
+      surface: Area("Backbox"),
+      layer: (
+        name: "speaker kick right",
+        fill: (
+          base: Solid(Fixed(255, 40, 120, 255)),
+        ),
+        region: (
+          transform: [Translate(Fixed(23.25, 4.0))],
+          base: Circle(radius: ExternalEnvelope(source: Music(analysis: Band(Kick)), spread: Float(0.5, 4.0), attack: 0.02, release: 0.25)),
+        ),
+      ),
+    ),
+  ],
+)

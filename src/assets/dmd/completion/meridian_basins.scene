@@ -1,10 +1,160 @@
 Scene(
   version: 2,
   timing: (
-    duration: 3.2,
+    duration: 5.0,
     cycle: Once,
   ),
   layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+      ),
+    ),
+    // the basins as the intro left them, on its last frame, as the grow lights fail
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Start plate",
+        fill: (
+          transform: [
+            Translate(Fixed(0.0, 0.046875)),
+          ],
+          base: Image(
+            name: "dmd/intro/meridian_basins_start.gif",
+            frame: Fixed(79.0),
+            size: Native,
+          ),
+          adjust: [
+            Brightness(Keyframes(
+              keys: [
+                (at: 0, value: 1),
+                (at: 0.15, value: 0.55),
+                (at: 0.25, value: 1),
+                (at: 0.4, value: 0.35),
+                (at: 0.5, value: 0.9),
+                (at: 0.7, value: 0.25),
+                (at: 0.85, value: 0.5),
+                (at: 1.1, value: 0.2, curve: EaseIn),
+              ],
+              cycle: Once,
+            )),
+            Opacity(Keyframes(
+              keys: [
+                (at: 0, value: 1),
+                (at: 1.2, value: 1),
+                (at: 2.6, value: 0, curve: EaseInOut),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+      ),
+    ),
+    // the Steward's camera at the end of the row, where the intro left it, stuttering out
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Steward light",
+        fill: (
+          base: Solid(Keyframes(
+            keys: [
+              (at: 0, value: (255, 40, 30, 255)),
+              (at: 0.3, value: (255, 40, 30, 255)),
+              (at: 0.31, value: (255, 40, 30, 0)),
+              (at: 0.5, value: (255, 40, 30, 0)),
+              (at: 0.51, value: (255, 40, 30, 200)),
+              (at: 0.65, value: (255, 40, 30, 200)),
+              (at: 0.66, value: (255, 40, 30, 0)),
+              (at: 0.9, value: (255, 40, 30, 0)),
+              (at: 0.91, value: (255, 40, 30, 90)),
+              (at: 0.97, value: (255, 40, 30, 90)),
+              (at: 0.98, value: (255, 40, 30, 0)),
+            ],
+            cycle: Once,
+          )),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(103.5, 14.5)),
+          ],
+          base: Circle(
+            radius: Fixed(1.0),
+          ),
+        ),
+      ),
+    ),
+    // the same view taken, coming up as the forest's light does
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Completion plate",
+        fill: (
+          transform: [
+            Translate(Fixed(0.0, 0.046875)),
+          ],
+          base: Image(
+            name: "dmd/intro/meridian_basins_completion.png",
+            size: Native,
+          ),
+          adjust: [
+            Brightness(Keyframes(
+              keys: [
+                (at: 0, value: 0.6),
+                (at: 1.2, value: 0.6),
+                (at: 3.8, value: 1, curve: EaseOut),
+              ],
+              cycle: Once,
+            )),
+            Opacity(Keyframes(
+              keys: [
+                (at: 0, value: 0),
+                (at: 1.2, value: 0),
+                (at: 2.6, value: 1, curve: EaseInOut),
+                (at: 4.5, value: 1),
+                (at: 5, value: 0, curve: EaseIn),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+      ),
+    ),
+    // the Steward's camera in the completion plate, out: Midjourney left it lit, and it went out at the start
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Dead camera",
+        fill: (
+          base: Solid(Fixed(12, 40, 38, 255)),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (at: 0.0, value: 0.0),
+                (at: 1.2, value: 0.0),
+                (at: 2.6, value: 1.0, curve: EaseInOut),
+                (at: 4.5, value: 1.0),
+                (at: 5.0, value: 0.0, curve: EaseIn),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(108.0, 10.5)),
+          ],
+          base: Rect(
+            width: Fixed(4.0),
+            height: Fixed(3.0),
+          ),
+        ),
+      ),
+    ),
+    // ---- the playfield: bursts of the forest all over it
     Lights(
       lights: Tag("Playfield"),
       z: 30,

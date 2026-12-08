@@ -206,6 +206,7 @@ impl Mode {
   /// playfield's takeover. Until the completion plate is made, only its lights play.
   pub fn completion(&self) -> Option<PlaceScene> {
     let place = match self {
+      Self::MeridianBasins => "meridian_basins",
       Self::CargoQuay => "cargo_quay",
       _ => return None,
     };

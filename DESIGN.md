@@ -638,7 +638,7 @@ The hydroponic farms. The forest's seeds take root in the sterile basins and spr
 | Attention | Flashing hexes are the shots to hit; bloomed hexes are dark | — | — |
 | Bloom | Green energy bursts from the shot, and the hexes on either side start flashing | A swell of growth | — |
 | Wither | The last bloomed hex goes back to flashing, and the hexes it spread to go dark | — (TODO) | — |
-| Completion | 7 to 10 bursts all over the playfield | The swell builds; S: *"Meridian Basins uninhabitable."* O: *"Ours."* | Roots wrap the rows of plants |
+| Completion | 7 to 10 bursts all over the playfield | The swell builds; S: *"Meridian Basins uninhabitable."* O: *"Ours."* | The grow lights fail and the Steward's camera stutters out, then the same rows fade in taken, the roots through them, as the forest's light comes up |
 
 #### Cargo Quay — the crane, orange
 

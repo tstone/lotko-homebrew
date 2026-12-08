@@ -79,9 +79,6 @@ impl MeridianBasinsMode {
     completing_scene!("meridian_basins/bloom.scene").variable("origin", shot.origin())
   }
 
-  fn complete_scene() -> PlayableScene<Completes> {
-    completing_scene!("meridian_basins/complete.scene")
-  }
 
   /// A seed, or next to a bloom, and not bloomed itself
   fn is_lit(&self, shot: MainShot) -> bool {
@@ -174,7 +171,7 @@ impl MeridianBasinsMode {
       log::info!("MeridianBasins: complete");
       ctx.timers.cancel(self.wither_timer.take());
       self.progress_scene.stop(ctx);
-      self.run.complete(Self::complete_scene(), ctx);
+      self.run.complete_place(ctx);
       return;
     }
     self.restart_wither_timer(ctx);
@@ -398,6 +395,5 @@ mod tests {
   fn the_scenes_load() {
     MeridianBasinsMode::progress_scene(REQUIRED_HITS as usize);
     MeridianBasinsMode::bloom_scene(MainShot::DomeRamp);
-    MeridianBasinsMode::complete_scene();
   }
 }

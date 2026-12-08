@@ -66,7 +66,10 @@ The farms have no obvious background sound, so there's no bed under the mode. Th
 The DMD shows the scores while the mode runs. It only plays an animation at the start and the completion, a few seconds each.
 
 - **Start:** rows of plants fade in, the farm's neat crops in their basins. Plays with the pressure release and the Steward's line.
-- **Completion:** roots wrap around those same rows of plants. Plays with the completion swell and the forest's line.
+- **Completion** (`dmd/completion/meridian_basins.scene`, with the playfield's bursts): the grow lights fail and the
+  Steward's camera stutters out, then the start plate fades into the completion plate, the same rows taken, as the
+  forest's light comes up. Quiet, with no impact. Until `meridian_basins_completion.png` is made, only its playfield
+  lights play.
 
 ## Scene
 

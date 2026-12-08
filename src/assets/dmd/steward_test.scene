@@ -40,8 +40,8 @@ Scene(
               keys: [
                 (at: 0.0, value: (-16.0, 16.0)),
                 (at: 0.2, value: (-16.0, 16.0)),
-                (at: 0.45, value: (16.0, 16.0), curve: EaseOut),
-                (at: 3.45, value: (16.0, 16.0)),
+                (at: 0.45, value: (10.0, 16.0), curve: EaseOut),
+                (at: 3.45, value: (10.0, 16.0)),
                 (at: 3.7, value: (-16.0, 16.0), curve: EaseIn),
               ],
               cycle: Once,

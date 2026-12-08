@@ -16,6 +16,10 @@ impl SpeakingScene {
   /// Seconds the Steward takes to slide out or back
   const SLIDE: f32 = 0.2;
 
+  /// Where the middle of its image stops once it's out: its body against the DMD's left edge, so it covers little of
+  /// what's behind it, and the cables on its left run off the edge as if it's plugged in there
+  const OUT_X: f32 = 10.0;
+
   /// Seconds after it's said the last word that it starts to slide back
   const LINGER: f32 = 0.15;
 
@@ -46,11 +50,12 @@ impl SpeakingScene {
     }
     let leaves = at + Self::LINGER;
     let duration = leaves + Self::SLIDE;
-    // out from the left with its middle at x 16, and back
+    // out from the left with its middle at `OUT_X`, and back
     let slide = format!(
-      "Keyframes(keys: [(at: 0.0, value: (-16.0, 16.0)), (at: {out}, value: (16.0, 16.0), curve: EaseOut), \
-       (at: {leaves}, value: (16.0, 16.0)), (at: {duration}, value: (-16.0, 16.0), curve: EaseIn)], cycle: Once)",
+      "Keyframes(keys: [(at: 0.0, value: (-16.0, 16.0)), (at: {out}, value: ({x}, 16.0), curve: EaseOut), \
+       (at: {leaves}, value: ({x}, 16.0)), (at: {duration}, value: (-16.0, 16.0), curve: EaseIn)], cycle: Once)",
       out = Self::SLIDE,
+      x = Self::OUT_X,
     );
     // the voice's dropouts: a noise that's mostly high with short dips, as many a second as the breakdown has
     let dips = (duration * breakdown.dips_a_second).ceil().max(1.0) as usize;

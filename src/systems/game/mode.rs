@@ -176,9 +176,10 @@ impl Mode {
     }
   }
 
-  /// The DMD scene that introduces the mode while the ball waits in the scoop, and the plate it plays: the place's
-  /// start background, made by `examples/plate.rs` (see design/art/). The scene plays through and completes, and the
-  /// ball waits for it too. A mode whose plate isn't made yet skips it.
+  /// The scene that introduces the mode while the ball waits in the scoop, and the plate it plays: the place's start
+  /// background, made by `examples/plate.rs` (see design/art/). It lights the playfield for the place too, as DESIGN.md's
+  /// start rows describe. The scene plays through and completes, and the ball waits for it. A mode whose plate isn't
+  /// made yet skips it.
   pub fn intro(&self) -> Option<Intro> {
     let (scene, plate) = match self {
       Self::MeridianBasins => ("meridian_basins.scene", "meridian_basins_start"),
@@ -408,6 +409,16 @@ mod tests {
         );
       }
       frontbox_scene::Scene::open(&resources, mode.menu_scene()).unwrap();
+      // the intro is the start's only light show, so each place has its own
+      let scene = frontbox_scene::Scene::open(&resources, &intro.scene).unwrap();
+      assert!(
+        scene
+          .layers
+          .iter()
+          .any(|layer| matches!(layer, frontbox_scene::SceneLayer::Lights(_))),
+        "{} lights nothing",
+        intro.scene
+      );
     }
     // the plates played over play, as Heartwood multiball and the Sentinels start
     for scene in ["dmd/intro/heartwood.scene", "dmd/intro/sentinels.scene"] {

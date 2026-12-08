@@ -124,5 +124,54 @@ Scene(
         ),
       ),
     ),
+    // ---- playfield lights, in place of the generic start flash (DESIGN.md, District modes)
+    Lights(
+      lights: Tag("Playfield"),
+      z: 30,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("platform"),
+        fill: (
+          base: Solid(Fixed(0, 139, 232, 255)),
+          adjust: [Opacity(Keyframes(keys: [(at: 0.0, value: 0.0), (at: 0.2, value: 0.25, curve: EaseOut), (at: 1.6, value: 0.25), (at: 1.7, value: 0.5), (at: 3.3, value: 0.4), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        region: (
+          transform: [Translate(Fixed(10.125, 15.9))],
+          base: Rect(width: Fixed(21.25), height: Fixed(1.2)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 31,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("train"),
+        fill: (
+          base: Gradient(stops: [(at: Fixed(0.0), color: Fixed(0, 40, 120, 255)), (at: Fixed(0.8), color: Fixed(0, 139, 232, 255)), (at: Fixed(1.0), color: Fixed(220, 235, 255, 255))], style: Linear),
+          adjust: [Opacity(Keyframes(keys: [(at: 0.0, value: 1.0), (at: 3.3, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        region: (
+          transform: [Translate(Keyframes(keys: [(at: 0.0, value: (-8.0, 12.5)), (at: 0.2, value: (-8.0, 12.5)), (at: 1.6, value: (10.125, 12.5), curve: EaseOut)], cycle: Once))],
+          base: Rect(width: Fixed(11.0), height: Fixed(4.0)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 32,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("doors"),
+        fill: (
+          base: Solid(Fixed(220, 235, 255, 255)),
+          adjust: [Opacity(Keyframes(keys: [(at: 0.0, value: 0.0), (at: 1.75, value: 0.0), (at: 1.76, value: 1.0), (at: 1.9, value: 0.3, curve: EaseOut), (at: 2.1, value: 1.0), (at: 2.25, value: 0.3, curve: EaseOut), (at: 2.45, value: 1.0), (at: 3.0, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        region: (
+          transform: [Translate(Fixed(10.125, 12.5))],
+          base: Rect(width: Fixed(11.0), height: Fixed(4.0)),
+        ),
+      ),
+    ),
   ],
 )

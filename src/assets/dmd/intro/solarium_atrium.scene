@@ -124,5 +124,56 @@ Scene(
         ),
       ),
     ),
+    // ---- playfield lights, in place of the generic start flash (DESIGN.md, District modes)
+    Lights(
+      lights: Tag("Playfield"),
+      z: 29,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("the dome"),
+        fill: (
+          base: Gradient(stops: [(at: Fixed(0.0), color: Fixed(174, 111, 232, 255)), (at: Fixed(1.0), color: Fixed(174, 111, 232, 0))], style: Radial),
+          adjust: [Opacity(Keyframes(keys: [(at: 0.0, value: 0.0), (at: 0.4, value: 0.0), (at: 1.4, value: 0.6), (at: 3.3, value: 0.6), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        region: (
+          transform: [Translate(Fixed(10.125, 6.0))],
+          base: Rect(width: Fixed(32.4), height: Fixed(26.0)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 30,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("sunlight"),
+        fill: (
+          transform: [Rotate(Fixed(90.0))],
+          base: Gradient(stops: [(at: Fixed(0.0), color: Fixed(255, 255, 255, 0)), (at: Fixed(0.6), color: Fixed(174, 111, 232, 255)), (at: Fixed(0.85), color: Fixed(240, 230, 255, 255)), (at: Fixed(1.0), color: Fixed(255, 255, 255, 0))], style: Linear),
+          adjust: [Opacity(Keyframes(keys: [(at: 0.0, value: 1.0), (at: 3.4, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        region: (
+          transform: [Translate(Keyframes(keys: [(at: 0.0, value: (10.125, -10.0)), (at: 1.6, value: (10.125, 55.0), curve: EaseInOut)], cycle: Once))],
+          base: Rect(width: Fixed(22.25), height: Fixed(16.0)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 31,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("vine"),
+        fill: (
+          base: Solid(Fixed(100, 180, 0, 255)),
+          adjust: [Opacity(Visit(traversal: "vine", from: 0.0, to: 0.9, smooth_in: 1.0, hold: 1.0, smooth_out: Some(6.0), curve_in: EaseOut, curve_out: Linear, overlap: Max))],
+        ),
+        graph: (
+          traversals: [
+            (name: "vine", from: Nearest(Fixed(13.869, 18.161)), algorithm: ShortestPath(to: Nearest(Fixed(7.125, 3.0)), wander: Fixed(1.5)), speed: Duration(Some(1.4)), start: 2.0),
+          ],
+        ),
+      ),
+    ),
   ],
 )

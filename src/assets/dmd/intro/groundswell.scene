@@ -138,5 +138,35 @@ Scene(
         ),
       ),
     ),
+    // ---- playfield lights, in place of the generic start flash (DESIGN.md, District modes)
+    Lights(
+      lights: Tag("Playfield"),
+      z: 30,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("quake"),
+        fill: (
+          base: Noise(style: Ridged, scale: Fixed(0.4), octaves: 2, evolution: Keyframes(keys: [(at: 0.0, value: 0.0), (at: 2.4, value: 14.0)], cycle: Once), seed: 3, stops: [(at: Fixed(0.3), color: Fixed(0, 0, 0, 255)), (at: Fixed(0.8), color: Fixed(0, 116, 95, 255)), (at: Fixed(1.0), color: Fixed(180, 255, 220, 255))]),
+          adjust: [Brightness(Keyframes(keys: [(at: 0.0, value: 1.4), (at: 0.13, value: 0.2), (at: 0.27, value: 1.4), (at: 0.4, value: 0.3), (at: 0.53, value: 1.2), (at: 0.67, value: 0.2), (at: 0.8, value: 1.4), (at: 0.93, value: 0.4), (at: 1.07, value: 1.4), (at: 1.2, value: 0.2), (at: 1.33, value: 1.3), (at: 1.6, value: 0.6), (at: 2.4, value: 1.0)], cycle: Once)), Opacity(Keyframes(keys: [(at: 0.0, value: 1.0), (at: 2.2, value: 1.0), (at: 2.6, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 31,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("heave"),
+        fill: (
+          base: Solid(Fixed(100, 180, 0, 255)),
+          adjust: [Opacity(Visit(traversal: "heave", from: 0.0, to: 1.0, smooth_in: 1.0, hold: 1.0, smooth_out: Some(8.0), curve_in: EaseOut, curve_out: Linear, overlap: Max))],
+        ),
+        graph: (
+          traversals: [
+            (name: "heave", from: Nearest(Fixed(13.869, 18.161)), algorithm: Dijkstra(wander: Fixed(0.3)), speed: Duration(Some(1.2)), start: 2.2),
+          ],
+        ),
+      ),
+    ),
   ],
 )

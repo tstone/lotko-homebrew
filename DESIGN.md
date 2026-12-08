@@ -634,7 +634,7 @@ The hydroponic farms. The forest's seeds take root in the sterile basins and spr
 
 | Phase | LEDs | Sound / callouts | DMD |
 |---|---|---|---|
-| Start | The mode's start scene in yellow, then 2 seeded hexes flash yellow | Air pressure release; S: *"Crop contamination detected."* | Rows of plants fade in |
+| Start | Grow lights strike on in olive rows from the flippers up, each with a flicker, then breathe together. Then 2 seeded hexes flash yellow | Air pressure release; S: *"Crop contamination detected."* | Rows of plants fade in |
 | Attention | Flashing hexes are the shots to hit; bloomed hexes are dark | — | — |
 | Bloom | Green energy bursts from the shot, and the hexes on either side start flashing | A swell of growth | — |
 | Wither | The last bloomed hex goes back to flashing, and the hexes it spread to go dark | — (TODO) | — |
@@ -646,7 +646,7 @@ The river freight terminal. The forest pushes the city's containers onto the cra
 
 | Phase | LEDs | Sound / callouts | DMD |
 |---|---|---|---|
-| Start | The mode's start scene in orange, then the 2 containers light | S: stand-in *"Biological contaminant identified."* (TODO) | The gantry crane over the stacked containers (TODO) |
+| Start | A white gantry crane runs across the quay, stopping over three stacks, each lighting orange as it's set down. Then the 2 containers light | S: stand-in *"Biological contaminant identified."* (TODO) | The gantry crane over the stacked containers (TODO) |
 | Attention | A container lights its hex center, a stack its whole hex | — | — |
 | Push | The container slides to the next hex, with a short tail; the map shows the pushes | A heavy latch (stand-in for a metal clang) | — |
 | Crane ready | The lift ramp goes up, and its hex and the bolt under it flash | A motor (stand-in for the crane's whine) | — |
@@ -670,7 +670,7 @@ A boardwalk of open-air pavilions high among the clouds. The main shots are the 
 
 | Phase | LEDs | Sound / callouts | DMD |
 |---|---|---|---|
-| Start | Magenta runs out from the center of the playfield along every main shot, lighting the walkways | S: *"The Promenade is closed for maintenance. Walkways will be sealed shortly."* | A map of walkways between pavilion lanterns |
+| Start | Magenta runs out from the center of the playfield along every main shot, lighting the walkways. Then a red line comes down from the top and the walkways turn red from their far ends in: sealed | S: *"The Promenade is closed for maintenance. Walkways will be sealed shortly."* | A map of walkways between pavilion lanterns |
 | Attention | Open walkways glow magenta and weakened ones plum, each with a slow shimmer. Before a block, the target shot flickers red for a moment, then stays red like a shutter coming down | Faint wind chimes; a metal latch on each block. S: *"Walkway four… sealed."* | Shutters drop over walkways |
 | Hit | Weaken: a plum flash and the shot goes plum. Close: growth bursts from the shot's center into its hex, then it goes dark. Blocked: a red flash | A thick wooden thump + the boardwalk splintering; a blocked shot is an error buzz and S: *"Restricted area."* | Roots knot across the walkway |
 | Intensity | A magenta haze (noise field) drifts over the shots that are still open. Seals come faster. 75%: the backbox speaker LEDs pulse with the music | The chimes detune; seals sound more frantic | Clouds roll in |
@@ -682,7 +682,7 @@ The elevated train hub.
 
 | Phase | LEDs | Sound / callouts | DMD |
 |---|---|---|---|
-| Start | The mode's start scene in blue | S: *"Skyrail service is suspended. Clear the platform."* | A train pulls into the station |
+| Start | A blue train runs in under the skyline and eases to a stop at the platform, and its doors flash white | S: *"Skyrail service is suspended. Clear the platform."* | A train pulls into the station |
 | Announced | The station's hex flashes blue; the flashers swap like crossing lights, faster as departure nears | Crossing bells (TODO) | Departures board: next station and a countdown |
 | Travelling | A comet with a fading tail runs along the hexes to the station, easing in and out | Train rushing past (stand-in: `woosh-light`) | — |
 | Arrived | The comet fades out as its tail catches up; the station's hex is solid blue | Brakes and a chime (stand-in: `latch-double`) | — |
@@ -695,7 +695,7 @@ The luxury tower district with its manicured terraced gardens. The Steward's sho
 
 | Phase | LEDs | Sound / callouts | DMD |
 |---|---|---|---|
-| Start | Gold bands step up the playfield, terrace by terrace, ending on the first lit shot | S: *"Residents of the Apex: please keep off the terraces."* | Terraced towers in gold |
+| Start | Gold bands step up the playfield, terrace by terrace, each narrower than the last | S: *"Residents of the Apex: please keep off the terraces."* | Terraced towers in gold |
 | Attention | The setup shot glows gold (the pass lane arrow or the lift ramp's hex). While a climb is open, the arc ramp's hex glows gold and the arc's LEDs run down as the timer | Clean, expensive chimes | One terrace, with the climb's time |
 | Hit | A terrace taken: the arc flashes green. A summit floods the subway gold | Stone cracking and soil spilling. S: *"Terrace three: structural concern."* | The hedges swell, then the terrace bursts |
 | Intensity | Terrace bands rise faster. 75%: the backbox goes gold | The chimes go out of tune | The towers sway |
@@ -707,7 +707,7 @@ The glass dome at the top of the city. A vine crawls across the glass.
 
 | Phase | LEDs | Sound / callouts | DMD |
 |---|---|---|---|
-| Start | A lavender sweep from the top down, then a vine grows from the roots to the first shot | S: *"Atrium integrity: excellent. There is nothing on the glass."* | The dome from below, in clear light |
+| Start | A lavender sweep from the top down under a glow at the dome, then a vine grows from the roots toward the glass | S: *"Atrium integrity: excellent. There is nothing on the glass."* | The dome from below, in clear light |
 | Attention | The vine's head (the lit shot) glows lavender with a green trail. | Slow glass stress groans | The vine's head moves across the dome |
 | Hit | A white shatter flash radiates from the shot; the vine speeds up | Glass cracking; louder each hit | A crack spreads |
 | Intensity | Cracks build up: white points flicker across the playfield. 75%: GI shifts to a warm purple-white like sunlight through broken glass | Groans become creaks; S stutters: *"There is nothing on the… glass."* | The dome is crazed with cracks |
@@ -722,6 +722,13 @@ These are the biggest moments in the game. Each has a long intro, music synced t
 | **Helix Vaults** | A fill rises from the flippers up the playfield with a moving surface; the arc ramp LEDs are the gauge. Super jackpot: a wave crashes over everything from the top down | Gates grinding open; rushing water. O: *"Open the gates."* S: *"Flood barriers… engaged. Engaged. Engaged."* At high water, S: *"Shoot the ramps."* | The gates open; a water-level gauge |
 | **Caldera Generator** | GI off; everything is dark except the roots and lit shots. Each hit kills a section. Super jackpot: one second of total darkness, then the roots explode with light from the spinner outward | A descending power-down whine and a clunk for each section; the Steward fragments, with S: *"System 67 invalid."* at 3 of 6 dark. O: *"Darkness."* | The city grid, with sectors going black one by one |
 | **Halcyon Vents** | A green noise field climbs the playfield and up into the backbox speaker LEDs. Collects at the ramps send growth up into the backbox | Giant trunks creaking, a deep roar of wind high above the city. O: *"Higher."* | The forest canopy spreads across the skyline |
+
+Their intros light the playfield as the plate plays:
+
+- **Helix Vaults:** the vats fill from the flippers up, chartreuse and bubbling, with a bright surface.
+- **Caldera Generator:** coral heat churns over the playfield, then the city cuts out a third at a time from the top,
+  until only the roots glow.
+- **Halcyon Vents:** the turbine at the spinner spins up in sky blue as clean vapor rises over the playfield.
 
 ### Side quests
 

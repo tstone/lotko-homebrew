@@ -123,5 +123,225 @@ Scene(
         ),
       ),
     ),
+    // ---- playfield lights, in place of the generic start flash (DESIGN.md, District modes)
+    Lights(
+      lights: Tag("Playfield"),
+      z: 30,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("walkway to the leftOrbit"),
+        fill: (
+          base: Solid(Fixed(173, 0, 112, 255)),
+          adjust: [Opacity(Visit(traversal: "leftOrbit", from: 0.0, to: 1.0, smooth_in: 0.5, hold: 0.0, curve_in: EaseOut, curve_out: Linear, overlap: Max)), Opacity(Keyframes(keys: [(at: 0.0, value: 1.0), (at: 3.4, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        graph: (
+          traversals: [
+            (name: "leftOrbit", from: Nearest(Fixed(10.125, 20.0)), algorithm: ShortestPath(to: Nearest(Fixed(3.507, 25.016)), wander: Fixed(0.0)), speed: Duration(Some(0.8)), start: 0.2),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 30,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("walkway to the domeRamp"),
+        fill: (
+          base: Solid(Fixed(173, 0, 112, 255)),
+          adjust: [Opacity(Visit(traversal: "domeRamp", from: 0.0, to: 1.0, smooth_in: 0.5, hold: 0.0, curve_in: EaseOut, curve_out: Linear, overlap: Max)), Opacity(Keyframes(keys: [(at: 0.0, value: 1.0), (at: 3.4, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        graph: (
+          traversals: [
+            (name: "domeRamp", from: Nearest(Fixed(10.125, 20.0)), algorithm: ShortestPath(to: Nearest(Fixed(5.813, 23.201)), wander: Fixed(0.0)), speed: Duration(Some(0.8)), start: 0.2),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 30,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("walkway to the arcRamp"),
+        fill: (
+          base: Solid(Fixed(173, 0, 112, 255)),
+          adjust: [Opacity(Visit(traversal: "arcRamp", from: 0.0, to: 1.0, smooth_in: 0.5, hold: 0.0, curve_in: EaseOut, curve_out: Linear, overlap: Max)), Opacity(Keyframes(keys: [(at: 0.0, value: 1.0), (at: 3.4, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        graph: (
+          traversals: [
+            (name: "arcRamp", from: Nearest(Fixed(10.125, 20.0)), algorithm: ShortestPath(to: Nearest(Fixed(8.336, 10.633)), wander: Fixed(0.0)), speed: Duration(Some(0.8)), start: 0.2),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 30,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("walkway to the centerOrbit"),
+        fill: (
+          base: Solid(Fixed(173, 0, 112, 255)),
+          adjust: [Opacity(Visit(traversal: "centerOrbit", from: 0.0, to: 1.0, smooth_in: 0.5, hold: 0.0, curve_in: EaseOut, curve_out: Linear, overlap: Max)), Opacity(Keyframes(keys: [(at: 0.0, value: 1.0), (at: 3.4, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        graph: (
+          traversals: [
+            (name: "centerOrbit", from: Nearest(Fixed(10.125, 20.0)), algorithm: ShortestPath(to: Nearest(Fixed(11.772, 10.203)), wander: Fixed(0.0)), speed: Duration(Some(0.8)), start: 0.2),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 30,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("walkway to the liftRamp"),
+        fill: (
+          base: Solid(Fixed(173, 0, 112, 255)),
+          adjust: [Opacity(Visit(traversal: "liftRamp", from: 0.0, to: 1.0, smooth_in: 0.5, hold: 0.0, curve_in: EaseOut, curve_out: Linear, overlap: Max)), Opacity(Keyframes(keys: [(at: 0.0, value: 1.0), (at: 3.4, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        graph: (
+          traversals: [
+            (name: "liftRamp", from: Nearest(Fixed(10.125, 20.0)), algorithm: ShortestPath(to: Nearest(Fixed(13.5, 14.068)), wander: Fixed(0.0)), speed: Duration(Some(0.8)), start: 0.2),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 30,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("walkway to the rightOrbit"),
+        fill: (
+          base: Solid(Fixed(173, 0, 112, 255)),
+          adjust: [Opacity(Visit(traversal: "rightOrbit", from: 0.0, to: 1.0, smooth_in: 0.5, hold: 0.0, curve_in: EaseOut, curve_out: Linear, overlap: Max)), Opacity(Keyframes(keys: [(at: 0.0, value: 1.0), (at: 3.4, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        graph: (
+          traversals: [
+            (name: "rightOrbit", from: Nearest(Fixed(10.125, 20.0)), algorithm: ShortestPath(to: Nearest(Fixed(18.031, 15.394)), wander: Fixed(0.0)), speed: Duration(Some(0.8)), start: 0.2),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 31,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("walkway to the leftOrbit sealed"),
+        fill: (
+          base: Solid(Fixed(255, 0, 0, 255)),
+          adjust: [Opacity(Visit(traversal: "leftOrbit", from: 0.0, to: 1.0, smooth_in: 0.2, hold: 0.0, curve_in: EaseOut, curve_out: Linear, overlap: Max)), Opacity(Keyframes(keys: [(at: 0.0, value: 1.0), (at: 3.4, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        graph: (
+          traversals: [
+            (name: "leftOrbit", from: Nearest(Fixed(10.125, 20.0)), algorithm: ShortestPath(to: Nearest(Fixed(3.507, 25.016)), wander: Fixed(0.0)), speed: Duration(Some(0.6)), start: 2.0, reverse: true),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 31,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("walkway to the domeRamp sealed"),
+        fill: (
+          base: Solid(Fixed(255, 0, 0, 255)),
+          adjust: [Opacity(Visit(traversal: "domeRamp", from: 0.0, to: 1.0, smooth_in: 0.2, hold: 0.0, curve_in: EaseOut, curve_out: Linear, overlap: Max)), Opacity(Keyframes(keys: [(at: 0.0, value: 1.0), (at: 3.4, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        graph: (
+          traversals: [
+            (name: "domeRamp", from: Nearest(Fixed(10.125, 20.0)), algorithm: ShortestPath(to: Nearest(Fixed(5.813, 23.201)), wander: Fixed(0.0)), speed: Duration(Some(0.6)), start: 2.0, reverse: true),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 31,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("walkway to the arcRamp sealed"),
+        fill: (
+          base: Solid(Fixed(255, 0, 0, 255)),
+          adjust: [Opacity(Visit(traversal: "arcRamp", from: 0.0, to: 1.0, smooth_in: 0.2, hold: 0.0, curve_in: EaseOut, curve_out: Linear, overlap: Max)), Opacity(Keyframes(keys: [(at: 0.0, value: 1.0), (at: 3.4, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        graph: (
+          traversals: [
+            (name: "arcRamp", from: Nearest(Fixed(10.125, 20.0)), algorithm: ShortestPath(to: Nearest(Fixed(8.336, 10.633)), wander: Fixed(0.0)), speed: Duration(Some(0.6)), start: 2.0, reverse: true),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 31,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("walkway to the centerOrbit sealed"),
+        fill: (
+          base: Solid(Fixed(255, 0, 0, 255)),
+          adjust: [Opacity(Visit(traversal: "centerOrbit", from: 0.0, to: 1.0, smooth_in: 0.2, hold: 0.0, curve_in: EaseOut, curve_out: Linear, overlap: Max)), Opacity(Keyframes(keys: [(at: 0.0, value: 1.0), (at: 3.4, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        graph: (
+          traversals: [
+            (name: "centerOrbit", from: Nearest(Fixed(10.125, 20.0)), algorithm: ShortestPath(to: Nearest(Fixed(11.772, 10.203)), wander: Fixed(0.0)), speed: Duration(Some(0.6)), start: 2.0, reverse: true),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 31,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("walkway to the liftRamp sealed"),
+        fill: (
+          base: Solid(Fixed(255, 0, 0, 255)),
+          adjust: [Opacity(Visit(traversal: "liftRamp", from: 0.0, to: 1.0, smooth_in: 0.2, hold: 0.0, curve_in: EaseOut, curve_out: Linear, overlap: Max)), Opacity(Keyframes(keys: [(at: 0.0, value: 1.0), (at: 3.4, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        graph: (
+          traversals: [
+            (name: "liftRamp", from: Nearest(Fixed(10.125, 20.0)), algorithm: ShortestPath(to: Nearest(Fixed(13.5, 14.068)), wander: Fixed(0.0)), speed: Duration(Some(0.6)), start: 2.0, reverse: true),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 31,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("walkway to the rightOrbit sealed"),
+        fill: (
+          base: Solid(Fixed(255, 0, 0, 255)),
+          adjust: [Opacity(Visit(traversal: "rightOrbit", from: 0.0, to: 1.0, smooth_in: 0.2, hold: 0.0, curve_in: EaseOut, curve_out: Linear, overlap: Max)), Opacity(Keyframes(keys: [(at: 0.0, value: 1.0), (at: 3.4, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        graph: (
+          traversals: [
+            (name: "rightOrbit", from: Nearest(Fixed(10.125, 20.0)), algorithm: ShortestPath(to: Nearest(Fixed(18.031, 15.394)), wander: Fixed(0.0)), speed: Duration(Some(0.6)), start: 2.0, reverse: true),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 32,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("shutters"),
+        fill: (
+          base: Solid(Fixed(255, 0, 0, 255)),
+        ),
+        region: (
+          transform: [Translate(Keyframes(keys: [(at: 0.0, value: (10.125, -2.0)), (at: 1.9, value: (10.125, -2.0)), (at: 2.6, value: (10.125, 47.0), curve: EaseIn)], cycle: Once))],
+          base: Rect(width: Fixed(22.25), height: Fixed(1.2)),
+        ),
+      ),
+    ),
   ],
 )

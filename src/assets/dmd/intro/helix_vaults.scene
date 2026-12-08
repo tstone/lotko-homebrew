@@ -124,5 +124,39 @@ Scene(
         ),
       ),
     ),
+    // ---- playfield lights, in place of the generic start flash (DESIGN.md, District modes)
+    Lights(
+      lights: Tag("Playfield"),
+      z: 30,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("the medium"),
+        fill: (
+          transform: [Translate(Keyframes(keys: [(at: 0.0, value: (0.0, 0.0)), (at: 4.0, value: (0.0, -12.0))], cycle: Once))],
+          base: Noise(scale: Fixed(0.35), octaves: 2, evolution: Keyframes(keys: [(at: 0.0, value: 0.0), (at: 4.0, value: 3.0)], cycle: Once), seed: 11, stops: [(at: Fixed(0.0), color: Fixed(40, 70, 0, 255)), (at: Fixed(0.6), color: Fixed(170, 255, 0, 255)), (at: Fixed(1.0), color: Fixed(235, 255, 190, 255))]),
+          adjust: [Opacity(Keyframes(keys: [(at: 0.0, value: 1.0), (at: 3.3, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        region: (
+          transform: [Translate(Keyframes(keys: [(at: 0.0, value: (10.125, 67.0)), (at: 0.2, value: (10.125, 67.0)), (at: 2.4, value: (10.125, 43.0), curve: EaseOut)], cycle: Once))],
+          base: Rect(width: Fixed(22.25), height: Fixed(44.0)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 31,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("the surface"),
+        fill: (
+          base: Solid(Fixed(235, 255, 190, 255)),
+          adjust: [Opacity(Keyframes(keys: [(at: 0.0, value: 0.0), (at: 0.2, value: 0.9), (at: 3.3, value: 0.9), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        region: (
+          transform: [Translate(Keyframes(keys: [(at: 0.0, value: (10.125, 45.6)), (at: 0.2, value: (10.125, 45.6)), (at: 2.4, value: (10.125, 21.6), curve: EaseOut)], cycle: Once))],
+          base: Rect(width: Fixed(22.25), height: Fixed(1.2)),
+        ),
+      ),
+    ),
   ],
 )

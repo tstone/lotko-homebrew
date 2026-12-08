@@ -30,10 +30,10 @@ pub struct ModeRun {
   required: u8,
   /// The highest intensity stage reached
   stage: u8,
-  /// The intro, while it's playing with the ball held in the scoop
-  intro: Option<ScenePlayer>,
-  /// The mode's DMD intro, for one that has it, playing alongside `intro`
-  dmd_intro: Option<ScenePlayer<Completes>>,
+  /// The ball is held in the scoop for the start
+  holding: bool,
+  /// The mode's intro, on the DMD and the playfield, while it plays
+  intro: Option<ScenePlayer<Completes>>,
   /// The start line the intro is still waiting on, by key
   intro_line: Option<&'static str>,
   /// The ball was let go and hasn't left the scoop yet
@@ -46,8 +46,8 @@ impl ModeRun {
       mode,
       required,
       stage: 0,
+      holding: false,
       intro: None,
-      dmd_intro: None,
       intro_line: None,
       awaiting_eject: false,
     }
@@ -80,13 +80,8 @@ impl ModeRun {
       ctx.say(*line);
     }
     self.intro_line = self.mode.start_lines().last().map(|line| line.key());
-    let mut intro =
-      ScenePlayer::new(scene!("startable/hit.scene").variable("color", self.mode.color()));
-    intro.start(ctx);
-    if let Some(mut previous) = self.intro.replace(intro) {
-      previous.stop(ctx);
-    }
-    let dmd_intro = self
+    self.holding = true;
+    let intro = self
       .mode
       .intro()
       .filter(|intro| {
@@ -94,25 +89,24 @@ impl ModeRun {
       })
       .and_then(|intro| completing_dmd_scene(&ctx.resources, &intro.scene, ANNOUNCEMENT_DMD_LAYER))
       .map(|scene| ScenePlayer::started(scene, ctx));
-    if let Some(mut previous) = std::mem::replace(&mut self.dmd_intro, dmd_intro) {
+    if let Some(mut previous) = std::mem::replace(&mut self.intro, intro) {
       previous.stop(ctx);
     }
   }
 
-  /// Plays the intro until it, the DMD intro and the start lines are all done, then lets the ball go. Returns whether
-  /// the mode is still starting.
+  /// Holds the ball until the intro and the start lines are done, then lets it go. Returns whether the mode is still
+  /// starting.
   pub fn apply(&mut self, ctx: &SystemContext) -> bool {
-    let Some(intro) = self.intro.as_mut() else {
+    if !self.holding {
       return false;
-    };
-    let dmd_complete = self
-      .dmd_intro
+    }
+    let intro_complete = self
+      .intro
       .as_ref()
-      .is_none_or(|dmd_intro| dmd_intro.is_complete(ctx));
-    if intro.is_complete(ctx) && dmd_complete && self.intro_line.is_none() {
-      intro.stop(ctx);
-      self.intro = None;
-      self.stop_dmd_intro(ctx);
+      .is_none_or(|intro| intro.is_complete(ctx));
+    if intro_complete && self.intro_line.is_none() {
+      self.holding = false;
+      self.stop_intro(ctx);
       self.awaiting_eject = true;
       self.release_ball(ctx);
       return false;
@@ -123,7 +117,7 @@ impl ModeRun {
   /// The intro is playing or the ball hasn't left the scoop yet. False once the mode is in play, including right after
   /// [`ModeRun::begin`] for a district picking up again in play.
   pub fn is_starting(&self) -> bool {
-    self.intro.is_some() || self.awaiting_eject
+    self.holding || self.awaiting_eject
   }
 
   pub fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
@@ -135,9 +129,9 @@ impl ModeRun {
     }
   }
 
-  fn stop_dmd_intro(&mut self, ctx: &SystemContext) {
-    if let Some(mut dmd_intro) = self.dmd_intro.take() {
-      dmd_intro.stop(ctx);
+  fn stop_intro(&mut self, ctx: &SystemContext) {
+    if let Some(mut intro) = self.intro.take() {
+      intro.stop(ctx);
     }
   }
 
@@ -149,11 +143,10 @@ impl ModeRun {
 
   /// The mode has stopped running part way through, e.g. the turn ended during the intro
   pub fn interrupt(&mut self, ctx: &SystemContext) {
-    if let Some(mut intro) = self.intro.take() {
-      intro.stop(ctx);
+    if std::mem::take(&mut self.holding) {
       self.release_ball(ctx);
     }
-    self.stop_dmd_intro(ctx);
+    self.stop_intro(ctx);
     self.intro_line = None;
     self.awaiting_eject = false;
   }

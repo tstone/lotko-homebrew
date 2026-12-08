@@ -124,5 +124,35 @@ Scene(
         ),
       ),
     ),
+    // ---- playfield lights, in place of the generic start flash (DESIGN.md, District modes)
+    Lights(
+      lights: Tag("Playfield"),
+      z: 30,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("vapor"),
+        fill: (
+          transform: [Translate(Keyframes(keys: [(at: 0.0, value: (0.0, 0.0)), (at: 4.0, value: (0.0, -18.0))], cycle: Once))],
+          base: Noise(scale: Fixed(0.6), octaves: 2, evolution: Keyframes(keys: [(at: 0.0, value: 0.0), (at: 4.0, value: 1.0)], cycle: Once), seed: 5, stops: [(at: Fixed(0.2), color: Fixed(0, 175, 231, 0)), (at: Fixed(0.7), color: Fixed(0, 175, 231, 160)), (at: Fixed(1.0), color: Fixed(220, 245, 255, 255))]),
+          adjust: [Opacity(Keyframes(keys: [(at: 0.0, value: 0.0), (at: 0.1, value: 0.0), (at: 0.9, value: 1.0), (at: 3.3, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 31,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("turbine"),
+        fill: (
+          base: Solid(Fixed(0, 175, 231, 255)),
+          adjust: [Opacity(Keyframes(keys: [(at: 0.0, value: 0.0), (at: 0.0, value: 0.0), (at: 0.2, value: 1.0), (at: 3.3, value: 1.0), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+        region: (
+          transform: [Rotate(Keyframes(keys: [(at: 0.0, value: 0.0), (at: 1.5, value: 160.0, curve: EaseIn), (at: 4.0, value: 1300.0)], cycle: Once)), Translate(Fixed(13.869, 18.161))],
+          base: Star(radius: Fixed(16.0), legs: Fixed(3.0), leg_width: Fixed(0.35)),
+        ),
+      ),
+    ),
   ],
 )

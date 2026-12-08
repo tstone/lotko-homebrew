@@ -123,5 +123,86 @@ Scene(
         ),
       ),
     ),
+    // ---- playfield lights, in place of the generic start flash (DESIGN.md, District modes)
+    Lights(
+      lights: Tag("Playfield"),
+      z: 30,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("pressure"),
+        fill: (
+          base: Solid(Fixed(0, 214, 231, 255)),
+          adjust: [Opacity(Keyframes(keys: [(at: 0.0, value: 0.0), (at: 0.15, value: 0.35), (at: 0.5, value: 0.1, curve: EaseOut), (at: 1.2, value: 0.25, curve: EaseInOut), (at: 1.9, value: 0.08, curve: EaseInOut), (at: 2.6, value: 0.18, curve: EaseInOut), (at: 3.9, value: 0.0, curve: EaseIn)], cycle: Once))],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 31,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("coolant, pipe 1"),
+        fill: (
+          base: Solid(Fixed(0, 214, 231, 255)),
+          adjust: [Opacity(Visit(traversal: "pipe 1", from: 0.0, to: 1.0, smooth_in: 0.5, hold: 1.0, smooth_out: Some(4.0), curve_in: EaseOut, curve_out: Linear, overlap: Max))],
+        ),
+        graph: (
+          traversals: [
+            (name: "pipe 1", from: Nearest(Fixed(13.5, 14.068)), algorithm: ShortestPath(to: Nearest(Fixed(8.336, 10.633)), wander: Fixed(0.0)), speed: Duration(Some(0.55)), start: 0.4),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 31,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("coolant, pipe 2"),
+        fill: (
+          base: Solid(Fixed(0, 214, 231, 255)),
+          adjust: [Opacity(Visit(traversal: "pipe 2", from: 0.0, to: 1.0, smooth_in: 0.5, hold: 1.0, smooth_out: Some(4.0), curve_in: EaseOut, curve_out: Linear, overlap: Max))],
+        ),
+        graph: (
+          traversals: [
+            (name: "pipe 2", from: Nearest(Fixed(8.336, 10.633)), algorithm: ShortestPath(to: Nearest(Fixed(3.507, 25.016)), wander: Fixed(0.0)), speed: Duration(Some(0.55)), start: 1.0),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 31,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("coolant, pipe 3"),
+        fill: (
+          base: Solid(Fixed(0, 214, 231, 255)),
+          adjust: [Opacity(Visit(traversal: "pipe 3", from: 0.0, to: 1.0, smooth_in: 0.5, hold: 1.0, smooth_out: Some(4.0), curve_in: EaseOut, curve_out: Linear, overlap: Max))],
+        ),
+        graph: (
+          traversals: [
+            (name: "pipe 3", from: Nearest(Fixed(3.507, 25.016)), algorithm: ShortestPath(to: Nearest(Fixed(11.772, 10.203)), wander: Fixed(0.0)), speed: Duration(Some(0.55)), start: 1.6),
+          ],
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Playfield"),
+      z: 31,
+      surface: Area("Playfield"),
+      layer: (
+        name: Some("coolant, pipe 4"),
+        fill: (
+          base: Solid(Fixed(0, 214, 231, 255)),
+          adjust: [Opacity(Visit(traversal: "pipe 4", from: 0.0, to: 1.0, smooth_in: 0.5, hold: 1.0, smooth_out: Some(4.0), curve_in: EaseOut, curve_out: Linear, overlap: Max))],
+        ),
+        graph: (
+          traversals: [
+            (name: "pipe 4", from: Nearest(Fixed(11.772, 10.203)), algorithm: ShortestPath(to: Nearest(Fixed(5.813, 23.201)), wander: Fixed(0.0)), speed: Duration(Some(0.55)), start: 2.2),
+          ],
+        ),
+      ),
+    ),
   ],
 )

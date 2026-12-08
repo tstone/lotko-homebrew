@@ -855,6 +855,7 @@ default entry but Low Score Champ's. They're shown in this order, after the high
 | Spore Champ | Most spores applied in a game |
 | Loop Champ | Most times around one loop without leaving it |
 | Spinner Champ | Most center spinner spins in a game |
+| Wamps Champion | Most ramps made in a game: dome, arc and lift (up or down) |
 | Blind Spot | Most camera sets blinded in a game |
 | Bonus Champ | Biggest end-of-ball bonus |
 | Stayin' Alive | Longest ball, from in play to the turn ending (`BallTimeSystem`) |

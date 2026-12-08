@@ -81,6 +81,10 @@ pub static LOOP_CHAMPION: LazyLock<Leaderboard<u32>> =
 pub static SPINNER_CHAMPION: LazyLock<Leaderboard<u32>> =
   LazyLock::new(|| Leaderboard::highest("Spinner Champ", 1).key("spinner_champion"));
 
+/// The most ramps made in a game (`RampCountSystem`)
+pub static WAMPS_CHAMPION: LazyLock<Leaderboard<u32>> =
+  LazyLock::new(|| Leaderboard::highest("Wamps Champion", 1).key("wamps_champion"));
+
 /// The most sets of cameras blinded in a game
 pub static BLIND_SPOT: LazyLock<Leaderboard<u32>> =
   LazyLock::new(|| Leaderboard::highest("Blind Spot", 1).key("blind_spot"));
@@ -98,6 +102,7 @@ pub fn system(path: &str) -> LeaderboardsSystem {
     .board(&SPORE_CHAMPION)
     .board(&LOOP_CHAMPION)
     .board(&SPINNER_CHAMPION)
+    .board(&WAMPS_CHAMPION)
     .board(&BLIND_SPOT)
     .board(&BONUS_CHAMPION)
     .board(&STAYIN_ALIVE)

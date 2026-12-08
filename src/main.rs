@@ -340,6 +340,7 @@ async fn main() {
           SpeakerRingsSystem,
           SporesSystem::new(),
           CenterSpinnerScoring::new(),
+          RampCountSystem::new(),
           BonusSystem::new(),
           TurnEndScoreSystem::new(),
           ScoopQualifier::new(),

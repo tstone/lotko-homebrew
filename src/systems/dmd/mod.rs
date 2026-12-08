@@ -15,6 +15,9 @@ pub use turn_end_score_system::*;
 
 use frontbox_core::prelude::*;
 use frontbox_scene::prelude::*;
+use frontbox_scene::{Images, Scenes};
+
+use crate::systems::game::PlaceScene;
 
 /// The DMD layer for the attract mode and game score screens
 pub const BASE_DMD_LAYER: i8 = 0;
@@ -80,6 +83,42 @@ pub fn completing_dmd_scene(
   let scene = dmd_scene(resources, name, z, vec![])?;
   PlayableScene::completing(scene.scene().clone())
     .inspect_err(|error| log::error!("{name} can't be played: {error}"))
+    .ok()
+}
+
+/// A place's scene (see [`PlaceScene`]) through once, with its display layers at `z`. Until its plate is made, only its
+/// lights and sounds play, so a place lights the playfield before it has its art. `None`, and logged, when it doesn't
+/// open or doesn't complete.
+pub fn place_scene(
+  resources: &Resources,
+  place: &PlaceScene,
+  z: i8,
+) -> Option<PlayableScene<Completes>> {
+  let plate_made = place
+    .plate_names()
+    .iter()
+    .any(|plate| resources.find::<Images>(plate).is_ok());
+  if plate_made {
+    return completing_dmd_scene(resources, &place.scene, z);
+  }
+  // read without its assets, as the plate it names isn't there
+  let read = resources
+    .get::<Scenes>(&place.scene)
+    .map_err(|error| error.to_string())
+    .and_then(|source| Scene::load(&source).map_err(|error| error.to_string()))
+    .and_then(|mut scene| {
+      scene.layers.retain(|layer| !matches!(layer, SceneLayer::Display(_)));
+      scene.with_assets(resources).map_err(|error| error.to_string())
+    });
+  let scene = match read {
+    Ok(scene) => scene,
+    Err(error) => {
+      log::error!("Couldn't open {}: {error}", place.scene);
+      return None;
+    }
+  };
+  PlayableScene::completing(scene)
+    .inspect_err(|error| log::error!("{} can't be played: {error}", place.scene))
     .ok()
 }
 

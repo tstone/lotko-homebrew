@@ -38,7 +38,7 @@ All in `assets/leds/cargo_quay/`.
 - **Push** (`push.scene`): the container slides from one hex to the next with a short tail. The city map shows the
   pushes so far.
 - **Crane ready:** the lift ramp goes up, and its hex center and the bolt under it flash orange.
-- **Completion** (`complete.scene`): a white flash and an orange shockwave from the crane, then green spreads over the
+- **Completion** (in `dmd/completion/cargo_quay.scene`, with the display): a white flash and an orange shockwave from the crane, then green spreads over the
   playfield from it.
 
 ## Sound
@@ -56,7 +56,9 @@ Oaks' `oak/fall`. Cargo Quay needs its own Steward lines for both.
 ## Display
 
 - **Start:** the gantry cranes over the stacks of containers.
-- **Completion:** a stack falling.
+- **Completion** (`dmd/completion/cargo_quay.scene`): the start plate shakes with a white flash as the stack hits
+  the water, then fades into the completion plate, and the camera tilts up from the wreck to the crane. Until
+  `cargo_quay_completion.png` is made, only its playfield lights play.
 
 ## Scene
 

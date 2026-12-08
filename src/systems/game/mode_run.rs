@@ -1,11 +1,10 @@
 use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
 use frontbox_pinball::{BallSaveExt, ScoopEjected, ScoopSystem, ScoreExt};
-use frontbox_scene::Images;
 use frontbox_sound::{CalloutCompleted, MusicSystemExt, SoundSystemExt};
 
 use crate::hardware::lower_scoop::Lower;
-use crate::systems::dmd::{ANNOUNCEMENT_DMD_LAYER, completing_dmd_scene};
+use crate::systems::dmd::{ANNOUNCEMENT_DMD_LAYER, place_scene};
 use crate::systems::game::{Mode, ModeManager, points};
 use crate::systems::{SayExt, sounds};
 
@@ -84,10 +83,7 @@ impl ModeRun {
     let intro = self
       .mode
       .intro()
-      .filter(|intro| {
-        intro.plate_names().iter().any(|plate| ctx.resources.find::<Images>(plate).is_ok())
-      })
-      .and_then(|intro| completing_dmd_scene(&ctx.resources, &intro.scene, ANNOUNCEMENT_DMD_LAYER))
+      .and_then(|intro| place_scene(&ctx.resources, &intro, ANNOUNCEMENT_DMD_LAYER))
       .map(|scene| ScenePlayer::started(scene, ctx));
     if let Some(mut previous) = std::mem::replace(&mut self.intro, intro) {
       previous.stop(ctx);
@@ -182,12 +178,27 @@ impl ModeRun {
   /// The completion phase: the mode ends here, and the takeover plays on without it, so a drain during `scene` can't
   /// take the completion back. It's worth its step's completion value.
   pub fn complete(&self, scene: PlayableScene<Completes>, ctx: &SystemContext) {
+    self.complete_playing(Some(&scene), ctx);
+  }
+
+  /// [`ModeRun::complete`] with the place's completion scene (see [`Mode::completion`]), for a place that has one
+  pub fn complete_place(&self, ctx: &SystemContext) {
+    let scene = self
+      .mode
+      .completion()
+      .and_then(|completion| place_scene(&ctx.resources, &completion, ANNOUNCEMENT_DMD_LAYER));
+    self.complete_playing(scene.as_ref(), ctx);
+  }
+
+  fn complete_playing(&self, scene: Option<&PlayableScene<Completes>>, ctx: &SystemContext) {
     ctx.add_points(points::mode_completion(self.mode));
     ctx.play_sfx(sounds::city_hit(1.0));
     for line in self.mode.completion_lines() {
       ctx.say(*line);
     }
-    ctx.play_scene(&scene);
+    if let Some(scene) = scene {
+      ctx.play_scene(scene);
+    }
     ctx
       .systems
       .expect::<ModeManager>()

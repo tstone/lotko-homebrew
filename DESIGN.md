@@ -650,7 +650,7 @@ The river freight terminal. The forest pushes the city's containers onto the cra
 | Attention | A container lights its hex center, a stack its whole hex | — | — |
 | Push | The container slides to the next hex, with a short tail; the map shows the pushes | A heavy latch (stand-in for a metal clang) | — |
 | Crane ready | The lift ramp goes up, and its hex and the bolt under it flash | A motor (stand-in for the crane's whine) | — |
-| Completion | A white flash and an orange shockwave from the crane, then green spreads over the playfield | O: *"Fall."* (the Steward's line is TODO) | A stack falling (TODO) |
+| Completion | A white flash and an orange shockwave from the crane, then green spreads over the playfield | O: *"Fall."* (the Steward's line is TODO) | The quay shakes with a white flash as the stack hits the water, then fades into the same view overrun, and the camera tilts up from the wreck to the crane in the roots |
 
 #### Hydro Core — coolant combo, timed, cyan
 

@@ -1,10 +1,112 @@
 Scene(
   version: 2,
   timing: (
-    duration: 3.6,
+    duration: 5.0,
     cycle: Once,
   ),
   layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Background",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+      ),
+    ),
+    // the quay as the intro left it, shaken as the stack falls, then fading into the same view overrun
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Start plate",
+        fill: (
+          transform: [
+            Translate(Keyframes(
+              keys: [
+                (at: 0.0, value: (0.0, -0.171875)),
+                (at: 0.07, value: (0.0078, -0.140625)),
+                (at: 0.13, value: (-0.0078, -0.203125)),
+                (at: 0.2, value: (0.0078, -0.15625)),
+                (at: 0.27, value: (0.0, -0.1875)),
+                (at: 0.4, value: (0.0, -0.164)),
+                (at: 0.55, value: (0.0, -0.171875), curve: EaseOut),
+              ],
+              cycle: Once,
+            )),
+          ],
+          base: Image(
+            name: "dmd/intro/cargo_quay_start.png",
+            size: Native,
+          ),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (at: 0.0, value: 1.0),
+                (at: 1.2, value: 1.0),
+                (at: 2.2, value: 0.0, curve: EaseInOut),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+      ),
+    ),
+    // the same camera, from the wreck in the water up to the crane in the roots
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Completion plate",
+        fill: (
+          transform: [
+            Translate(Keyframes(
+              keys: [
+                (at: 0.0, value: (0.0, -0.171875)),
+                (at: 1.6, value: (0.0, -0.171875)),
+                (at: 4.4, value: (0.0, 0.171875), curve: EaseInOut),
+              ],
+              cycle: Once,
+            )),
+          ],
+          base: Image(
+            name: "dmd/intro/cargo_quay_completion.png",
+            size: Native,
+          ),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (at: 0.0, value: 0.0),
+                (at: 1.2, value: 0.0),
+                (at: 2.2, value: 1.0, curve: EaseInOut),
+                (at: 4.5, value: 1.0),
+                (at: 5.0, value: 0.0, curve: EaseIn),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+      ),
+    ),
+    // the impact, with the playfield's white flash
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Flash",
+        fill: (
+          base: Solid(Fixed(241, 237, 213, 255)),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (at: 0.0, value: 0.9),
+                (at: 0.1, value: 0.9),
+                (at: 0.4, value: 0.0, curve: EaseIn),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+      ),
+    ),
+    // ---- the playfield: the flash and the shockwave from the crane, then the forest takes over
     Lights(
       lights: Tag("Playfield"),
       z: 30,

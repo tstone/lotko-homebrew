@@ -209,6 +209,21 @@ fn make(place: &str, shot: &str, index: u32) -> Result<(), String> {
       .collect();
     save(&stacked(&frames), &preview)?;
     println!("Frames of {scene_name} at 0.5s, 1.5s, 3.0s and 3.6s, top to bottom.");
+  } else if shot == "completion" && assets().join(format!("dmd/completion/{file_stem}.scene")).is_file() {
+    let scene_name = format!("dmd/completion/{file_stem}.scene");
+    let resources = resources();
+    let scene =
+      Scene::open(&resources, &scene_name).map_err(|error| format!("{scene_name}: {error}"))?;
+    // the impact, the start plate fading, the overrun plate, and the camera on its way up
+    let times = [0.2, 1.0, 1.7, 2.6, 4.2];
+    let frames: Vec<RgbaImage> = times
+      .into_iter()
+      .map(|time| {
+        panel(&on_black(&scene.draw(WIDTH, HEIGHT, time, 0, &Variables::new(), None)))
+      })
+      .collect();
+    save(&stacked(&frames), &preview)?;
+    println!("Frames of {scene_name} at 0.2s, 1.0s, 1.7s, 2.6s and 4.2s, top to bottom.");
   } else {
     save(&panel(&plate), &preview)?;
     println!("No intro scene plays it, so this is the whole plate.");

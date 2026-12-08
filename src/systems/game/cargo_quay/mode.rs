@@ -57,9 +57,6 @@ impl CargoQuayMode {
       .variable("to", to.origin())
   }
 
-  fn complete_scene() -> PlayableScene<Completes> {
-    completing_scene!("cargo_quay/complete.scene")
-  }
 
   fn progress_scene(pushes: u8) -> PlayableScene<Completes> {
     city_map::mode_progress_scene(*MODE_COLOR, pushes as f32 / PUSHES as f32)
@@ -152,7 +149,7 @@ impl CargoQuayMode {
     log::info!("CargoQuay: complete");
     self.run.score_hit(1, ctx);
     self.release_ramp(ctx);
-    self.run.complete(Self::complete_scene(), ctx);
+    self.run.complete_place(ctx);
   }
 
   /// A container lights its hex center, and a stack the whole hex. Once both are loaded, the crane and the bolt under
@@ -313,7 +310,6 @@ mod tests {
   #[test]
   fn the_scenes_load() {
     CargoQuayMode::push_scene(MainShot::LeftOrbit, MainShot::DomeRamp);
-    CargoQuayMode::complete_scene();
     CargoQuayMode::progress_scene(PUSHES);
   }
 }

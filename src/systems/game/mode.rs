@@ -178,9 +178,9 @@ impl Mode {
 
   /// The scene that introduces the mode while the ball waits in the scoop, and the plate it plays: the place's start
   /// background, made by `examples/plate.rs` (see design/art/). It lights the playfield for the place too, as DESIGN.md's
-  /// start rows describe. The scene plays through and completes, and the ball waits for it. A mode whose plate isn't
-  /// made yet skips it.
-  pub fn intro(&self) -> Option<Intro> {
+  /// start rows describe. The scene plays through and completes, and the ball waits for it. Until its plate is made,
+  /// only its lights play.
+  pub fn intro(&self) -> Option<PlaceScene> {
     let (scene, plate) = match self {
       Self::MeridianBasins => ("meridian_basins.scene", "meridian_basins_start"),
       Self::CargoQuay => ("cargo_quay.scene", "cargo_quay_start"),
@@ -195,9 +195,23 @@ impl Mode {
       // not a place on the map, but the ground splitting under the city
       Self::Groundswell => ("groundswell.scene", "groundswell_start"),
     };
-    Some(Intro {
+    Some(PlaceScene {
       scene: format!("dmd/intro/{scene}"),
       plate: format!("dmd/intro/{plate}"),
+    })
+  }
+
+  /// The scene that plays as the mode is completed, for the places that have one so far: the start plate shaken by
+  /// what the forest does to the place, fading into its completion plate, the same view overrun (design/art/), with the
+  /// playfield's takeover. Until the completion plate is made, only its lights play.
+  pub fn completion(&self) -> Option<PlaceScene> {
+    let place = match self {
+      Self::CargoQuay => "cargo_quay",
+      _ => return None,
+    };
+    Some(PlaceScene {
+      scene: format!("dmd/completion/{place}.scene"),
+      plate: format!("dmd/intro/{place}_completion"),
     })
   }
 
@@ -259,14 +273,15 @@ impl Mode {
   }
 }
 
-/// A mode's DMD intro: the scene, and the plate it plays, by their resource names
-pub struct Intro {
+/// A scene that plays a place's plate, as a mode starts or is completed: the scene, and the plate, by their resource
+/// names
+pub struct PlaceScene {
   pub scene: String,
   /// Without its extension: a still plate is a PNG, and a moving one a GIF
   pub plate: String,
 }
 
-impl Intro {
+impl PlaceScene {
   /// The names the plate can have, still or moving
   pub fn plate_names(&self) -> [String; 2] {
     ["png", "gif"].map(|extension| format!("{}.{extension}", self.plate))
@@ -418,6 +433,17 @@ mod tests {
           .any(|layer| matches!(layer, frontbox_scene::SceneLayer::Lights(_))),
         "{} lights nothing",
         intro.scene
+      );
+    }
+    // a completion plays its lights alone until its plate is made, and all of it after
+    for mode in modes {
+      let Some(completion) = mode.completion() else {
+        continue;
+      };
+      assert!(
+        crate::systems::dmd::place_scene(&resources, &completion, 0).is_some(),
+        "{}",
+        completion.scene
       );
     }
     // the plates played over play, as Heartwood multiball and the Sentinels start

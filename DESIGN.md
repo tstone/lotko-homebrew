@@ -493,10 +493,8 @@ Shots that return the ball to a flipper start or continue a route:
 | Express line | Lift ramp → arc ramp | Ends in the subway and the back of the scoop |
 | Roundabout | Right orbit → right orbit | Repeat the orbit off the left flipper |
 | Ring road | Right orbit → lift ramp | |
-| Underpass | Arc ramp → lift ramp | Through the subway and scoop eject, to the left flipper |
 | Cloverleaf | Dome ramp → lift ramp → dome ramp | 3 shots |
-| Grand tour | Dome ramp → right orbit → lift ramp | 3 shots |
-| **Gridlock** | Make all 8 routes | Big award |
+| **Gridlock** | Make all 6 routes | Big award |
 
 - Each shot after the first must come within about 4s of the one before. Time in the scoop doesn't count, so the
   window starts again when the scoop ejects.
@@ -776,7 +774,7 @@ change.
 |---|---|---|---|
 | Combo in progress | A path flow runs along the shot just made toward the flipper it fed, and the hex rings of the shots that would continue a route pulse pink | A rising engine note per shot | — |
 | Route made | Pink light races along the whole route in order, shot to shot, then fades | Car horn and a tire screech. S: *"Traffic advisory: unregistered vehicle on the Interchange."* | Route name over a road map, with the path drawn in green |
-| Gridlock | All 8 routes light at once, then every main shot goes to a stalled red and pulses before going pink | A city-wide horn jam. S: *"All routes… gridlocked."* O: *"Stay."* | A traffic map with every road in green |
+| Gridlock | All 6 routes light at once, then every main shot goes to a stalled red and pulses before going pink | A city-wide horn jam. S: *"All routes… gridlocked."* O: *"Stay."* | A traffic map with every road in green |
 
 ### Multiballs
 

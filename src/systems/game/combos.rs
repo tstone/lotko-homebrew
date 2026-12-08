@@ -17,7 +17,7 @@ const WINDOW: Duration = Duration::from_secs(4);
 /// Routes a player makes before the next shots stop pulsing, as by then they know how combos work
 const HINTED_ROUTES: usize = 2;
 
-/// Traffic routes (DESIGN.md, Combos): 2 and 3 shot routes made in a row, each paying once a game. Making all 8 is
+/// Traffic routes (DESIGN.md, Combos): 2 and 3 shot routes made in a row, each paying once a game. Making all 6 is
 /// Gridlock.
 ///
 /// Each shot must come within [`WINDOW`] of the last, except that time in the left scoop doesn't count. A lift ramp
@@ -180,21 +180,17 @@ enum Route {
   ExpressLine,
   Roundabout,
   RingRoad,
-  Underpass,
   Cloverleaf,
-  GrandTour,
 }
 
 impl Route {
-  const ALL: [Route; 8] = [
+  const ALL: [Route; 6] = [
     Self::Interchange,
     Self::ReturnTrip,
     Self::ExpressLine,
     Self::Roundabout,
     Self::RingRoad,
-    Self::Underpass,
     Self::Cloverleaf,
-    Self::GrandTour,
   ];
 
   fn shots(self) -> &'static [MainShot] {
@@ -205,9 +201,7 @@ impl Route {
       Self::ExpressLine => &[LiftRamp, ArcRamp],
       Self::Roundabout => &[RightOrbit, RightOrbit],
       Self::RingRoad => &[RightOrbit, LiftRamp],
-      Self::Underpass => &[ArcRamp, LiftRamp],
       Self::Cloverleaf => &[DomeRamp, LiftRamp, DomeRamp],
-      Self::GrandTour => &[DomeRamp, RightOrbit, LiftRamp],
     }
   }
 
@@ -324,16 +318,6 @@ mod tests {
   fn a_three_shot_route_pays_the_two_shot_routes_inside_it() {
     let mut routes = Routes::new();
     routes.shot(DomeRamp);
-    routes.shot(RightOrbit);
-    let made = routes.shot(LiftRamp);
-    assert!(made.contains(&Route::GrandTour));
-    assert!(made.contains(&Route::RingRoad));
-  }
-
-  #[test]
-  fn cloverleaf_also_makes_both_ramp_routes() {
-    let mut routes = Routes::new();
-    routes.shot(DomeRamp);
     assert_eq!(routes.shot(LiftRamp), vec![Route::Interchange]);
     let made = routes.shot(DomeRamp);
     assert!(made.contains(&Route::Cloverleaf));
@@ -345,7 +329,7 @@ mod tests {
     let mut routes = Routes::new();
     assert!(routes.next_shots().is_empty());
     routes.shot(DomeRamp);
-    assert_eq!(routes.next_shots(), vec![LiftRamp, RightOrbit]);
+    assert_eq!(routes.next_shots(), vec![LiftRamp]);
     routes.shot(LiftRamp);
     // Interchange is made, and Cloverleaf, Express Line and Return Trip go on from the lift ramp
     assert_eq!(routes.next_shots(), vec![DomeRamp, ArcRamp]);

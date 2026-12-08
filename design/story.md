@@ -26,7 +26,7 @@ The places the forest takes, and the order it climbs, are in [city/](city/README
 - **The Heartwood.** The heart of the oak, glowing through its bark.
 - **The spores.** Engineered biospores, the forest's way into the concrete.
 - **The subway.** Runs beneath the city. When the Hydro Core falls, the forest floods in through it.
-- **The roads.** The city's traffic network: the Interchange, the Express line, the Ring road, the Roundabout, the Underpass, the Cloverleaf and others. The forest is learning its routes, and the Steward logs each of its moves as a traffic violation by an unregistered vehicle. If the forest takes them all, the city is gridlocked.
+- **The roads.** The city's traffic network: the Interchange, the Express line, the Ring road, the Roundabout, the Cloverleaf and others. The forest is learning its routes, and the Steward logs each of its moves as a traffic violation by an unregistered vehicle. If the forest takes them all, the city is gridlocked.
 - **The cameras.** The Steward's eyes. The forest can blind them.
 - **The Sentinels.** The city's drones, sent out when the Steward has seen enough.
 - **The ground.** The forest can split the ground beneath the city in an earthquake strong enough to topple towers.

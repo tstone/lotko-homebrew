@@ -438,6 +438,12 @@ A takeover mode: the city's drones are the drop targets.
   points. These came from when the drones were a side quest, and need
   revisiting now that they're a punishment (see design/steward/sentinels.md).
 
+### Drop sweep
+
+- The whole drop bank down within a second of the first target is a sweep: a flat 3,000,000, on top of whatever the
+  clear does (a drone down, a foundation broken). The DMD sweeps across to the award in gold and the playfield bursts
+  gold from the bank, with S: *"Three million."* (`dmd/drop_sweep.scene`).
+
 ### Heartwood (captive ball)
 
 - Captive ball hits charge the heart; the bolts show the charge, beating from 1.4s down to 0.5s as it charges.

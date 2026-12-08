@@ -3,7 +3,8 @@ use frontbox_lighting::prelude::*;
 use frontbox_pinball::{ScoreExt, TurnPhase};
 use frontbox_sound::{MusicPriority, MusicSystemExt, SoundSystemExt};
 
-use crate::hardware::drop_bank::{self, DropBankCleared, DropBankSystem, DropBankTargetHit};
+use crate::hardware::drop_bank::{self, Bank};
+use frontbox_pinball::{DropBankCleared, DropBankSystem, DropTargetHit};
 use crate::hardware::lift_ramp::LiftRampSystem;
 use crate::systems::dmd::{clear_flavor_art, play_announcement, show_flavor_art};
 use crate::systems::game::side_quests::{LockLit, SentinelsDispatched};
@@ -83,8 +84,8 @@ impl SentinelsSystem {
     {
       ctx
         .systems
-        .expect::<DropBankSystem>()
-        .raise_targets(ctx.into());
+        .expect::<DropBankSystem<Bank>>()
+        .reset(ctx.into());
     }
     self.render(ctx);
   }
@@ -220,13 +221,13 @@ impl System for SentinelsSystem {
       self.dispatch(ctx);
       return;
     }
-    if event.is::<DropBankCleared>() {
+    if event.is::<DropBankCleared<Bank>>() {
       if self.running {
         self.drone_down(ctx);
       } else {
         ctx.add_points(points::BANK_CLEAR_UNDEPLOYED);
       }
-    } else if event.is::<DropBankTargetHit>() && !self.running {
+    } else if event.is::<DropTargetHit<Bank>>() && !self.running {
       ctx.add_points(points::DROP_TARGET_UNDEPLOYED);
     }
     if !self.running {

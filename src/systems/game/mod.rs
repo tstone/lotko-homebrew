@@ -138,6 +138,8 @@ mod points {
   pub static DROP_TARGET_UNDEPLOYED: u64 = 10_000;
   /// A bank clear while the Sentinels aren't out
   pub static BANK_CLEAR_UNDEPLOYED: u64 = 100_000;
+  /// The whole bank down within the sweep window, on top of the clear
+  pub static DROP_SWEEP: u64 = 3_000_000;
   /// 5 drones down
   pub static SENTINELS_FIRST_AWARD: u64 = 5_000_000;
   /// 15 drones down, until DESIGN.md settles what it is

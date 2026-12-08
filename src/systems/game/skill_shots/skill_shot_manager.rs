@@ -2,7 +2,7 @@ use frontbox_core::prelude::*;
 use frontbox_pinball::*;
 
 use crate::{
-  hardware::drop_bank::DropBankSystem,
+  hardware::drop_bank::Bank,
   systems::game::{DropBankSkillShot, LeftOutlaneSkillShot, LeftPopSkillShot},
 };
 
@@ -18,8 +18,8 @@ impl SkillshotManager {
 impl System for SkillshotManager {
   fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
     if event.is::<RoutineStarted<TurnStarting>>() {
-      if let Some(drop_bank) = ctx.systems.get::<DropBankSystem>() {
-        drop_bank.raise_targets(ctx.into());
+      if let Some(mut drop_bank) = ctx.systems.get::<DropBankSystem<Bank>>() {
+        drop_bank.reset(ctx.into());
       }
 
       // avoid any switch rattle from the ball entering the plunge lane

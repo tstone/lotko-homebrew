@@ -173,6 +173,7 @@ mod tests {
     frontbox_display::add_bundle(&mut resources);
     for name in [
       "dmd/extra_ball.scene",
+      "dmd/drop_sweep.scene",
       "attract/leaderboard.scene",
       "frontbox/128x32/attract/leaderboard.scene",
       "leds/meridian_basins/completion.scene",

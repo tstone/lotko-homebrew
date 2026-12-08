@@ -1,8 +1,10 @@
+mod drop_sweep;
 mod heartwood;
 mod sentinels;
 mod spread_roots;
 mod surveillance;
 
+pub use drop_sweep::*;
 pub use heartwood::*;
 pub use sentinels::*;
 pub use spread_roots::*;

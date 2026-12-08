@@ -5,7 +5,8 @@ use frontbox_pinball::{ScoreExt, TurnPhase};
 use frontbox_sound::SoundSystemExt;
 
 use crate::hardware::cabinet::action_button;
-use crate::hardware::drop_bank::{self, DropBankCleared, DropBankTargetHit};
+use crate::hardware::drop_bank::{self, Bank};
+use frontbox_pinball::{DropBankCleared, DropTargetHit};
 use crate::hardware::main_shot::{MainShot, MainShotHit};
 use crate::hardware::plunge_lane;
 use crate::leaderboards;
@@ -194,8 +195,9 @@ impl SpreadRootsSystem {
   }
 
   /// A drop target grows its orbit's ring, like a hit to that orbit
-  fn on_target_down(&mut self, target: u8, ctx: &SystemContext) {
-    let Some(orbit) = ORBITS.get(target as usize - 1).copied() else {
+  /// `target` from 0, as `DropTargetHit` names it
+  fn on_target_down(&mut self, target: usize, ctx: &SystemContext) {
+    let Some(orbit) = ORBITS.get(target).copied() else {
       return;
     };
     if Self::drops_taken(ctx) {
@@ -317,9 +319,9 @@ impl System for SpreadRootsSystem {
       } else if closed.switch.has_tag::<Playfield>() {
         self.on_playfield_switch();
       }
-    } else if let Some(DropBankTargetHit(target)) = event.downcast_ref::<DropBankTargetHit>() {
-      self.on_target_down(*target, ctx);
-    } else if event.is::<DropBankCleared>() {
+    } else if let Some(hit) = event.downcast_ref::<DropTargetHit<Bank>>() {
+      self.on_target_down(hit.target, ctx);
+    } else if event.is::<DropBankCleared<Bank>>() {
       self.on_bank_cleared(ctx);
     } else if event.is::<ModeSlotsChanged>() {
       self.render(ctx);

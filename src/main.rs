@@ -223,7 +223,8 @@ async fn main() {
     );
 
     // hardware ops
-    app.system(drop_bank::DropBankSystem::new());
+    app.system(drop_bank::system());
+    app.system(drop_bank::PaddleSystem);
     app.system(lower_scoop::system());
     app.system(lower_scoop::LowerScoopFeedback);
     app.system(dome_ramp::system());
@@ -273,7 +274,7 @@ async fn main() {
       ScoopSystem<lower_scoop::Lower>,
       ScoopSystem<rear_scoop::Rear>,
       lift_ramp::LiftRampSystem,
-      drop_bank::DropBankSystem,
+      DropBankSystem<drop_bank::Bank>,
     ]);
 
     app.system(
@@ -343,6 +344,7 @@ async fn main() {
           HeartwoodCharge::new(),
           SurveillanceSystem::new(),
           SentinelsSystem::new(),
+          DropSweepSystem,
           SpreadRootsSystem::new(),
           ComboSystem::new(),
           ArcStreakSystem::new(),

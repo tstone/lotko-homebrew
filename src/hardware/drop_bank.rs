@@ -2,7 +2,7 @@ use crate::hardware::colors;
 use crate::hardware::more_tags::DropBank;
 use crate::hardware::planes;
 use frontbox_core::prelude::*;
-use frontbox_pinball::BallSearching;
+use frontbox_pinball::DropBankSystem;
 use frontbox_pinball::tags::*;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -114,82 +114,25 @@ pub fn match_switch(switch: &Switch) -> Option<DropBankTarget> {
 /// How long a cleared bank stays down, so that it doesn't come up under the ball
 const CLEARED_RAISE_DELAY: Duration = Duration::from_millis(500);
 
+/// The bank's marker for `DropBankSystem` and its events (`DropTargetHit<Bank>`, `DropBankCleared<Bank>`,
+/// `DropBankSwept<Bank>`). A target is named by its place from 0: target 1 is 0.
+pub struct Bank;
+
+/// The bank, with its targets in order
+pub fn system() -> DropBankSystem<Bank> {
+  DropBankSystem::new([TARGET1.name, TARGET2.name, TARGET3.name], COIL.name).reset_delay(CLEARED_RAISE_DELAY)
+}
+
+/// The paddle behind the bank raises it when hit
 #[derive(Clone)]
-pub struct DropBankSystem {
-  handle: SystemHandle,
-  raise_timer: Option<u64>,
-}
+pub struct PaddleSystem;
 
-impl DropBankSystem {
-  pub fn new() -> Self {
-    Self {
-      handle: SystemHandle::default(),
-      raise_timer: None,
-    }
-  }
-
-  fn check_cleared(&mut self, ctx: &SystemContext) {
-    let all_down = [&TARGET1, &TARGET2, &TARGET3]
-      .iter()
-      .all(|target| ctx.switches.is_closed(target.name).unwrap_or(false));
-    if all_down && self.raise_timer.is_none() {
-      log::info!("Drop bank cleared");
-      ctx.emit(DropBankCleared);
-      self.raise_timer = Some(ctx.timers.start(RaiseBank, CLEARED_RAISE_DELAY.once()));
-    }
-  }
-
-  pub fn raise_targets(&self, ctx: &ServiceContext) {
-    ctx
-      .for_system(self.handle)
-      .drivers
-      .activate(COIL.name, ActivationMode::Tap);
-  }
-}
-
-impl System for DropBankSystem {
-  fn on_spawn(&mut self, ctx: &SystemContext) {
-    self.handle = ctx.handle();
-  }
-
-  fn on_routine(&mut self, routine: &dyn Event, ctx: &SystemContext) {
-    if routine.is::<BallSearching>() {
-      self.raise_targets(ctx.into());
-      ctx.routines.complete_step::<BallSearching>();
-    }
-  }
-
+impl System for PaddleSystem {
   fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
-    if let Some(event) = event.downcast_ref::<SwitchClosed>() {
-      if event.switch.name == TARGET1.name {
-        ctx.emit(DropBankTargetHit(1));
-        self.check_cleared(ctx);
-      } else if event.switch.name == TARGET2.name {
-        ctx.emit(DropBankTargetHit(2));
-        self.check_cleared(ctx);
-      } else if event.switch.name == TARGET3.name {
-        ctx.emit(DropBankTargetHit(3));
-        self.check_cleared(ctx);
-      } else if event.switch.name == PADDLE_SWITCH.name {
-        ctx.emit(DropBankPaddleHit);
-        self.raise_targets(ctx.into());
-      }
-    } else if event.is::<RaiseBank>() {
-      self.raise_timer = None;
-      self.raise_targets(ctx.into());
+    if let Some(event) = event.downcast_ref::<SwitchClosed>()
+      && event.switch.name == PADDLE_SWITCH.name
+    {
+      ctx.systems.expect::<DropBankSystem<Bank>>().reset(ctx.into());
     }
   }
 }
-
-#[derive(serde::Serialize, Event)]
-pub struct DropBankTargetHit(pub u8);
-
-#[derive(serde::Serialize, Event)]
-pub struct DropBankPaddleHit;
-
-/// All three targets are down. The bank raises itself shortly after.
-#[derive(serde::Serialize, Event)]
-pub struct DropBankCleared;
-
-#[derive(serde::Serialize, Event)]
-struct RaiseBank;

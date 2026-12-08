@@ -2,7 +2,8 @@ use frontbox_core::prelude::*;
 use frontbox_lighting::prelude::*;
 use frontbox_sound::SoundSystemExt;
 
-use crate::hardware::drop_bank::{self, DropBankCleared, DropBankTargetHit};
+use crate::hardware::drop_bank::{self, Bank};
+use frontbox_pinball::{DropBankCleared, DropTargetHit};
 use crate::hardware::lift_ramp::{self, LiftRampSystem};
 use crate::systems::game::mini_wizards::MiniWizardRun;
 use crate::systems::game::{Mode, ModeManager, RootLashed, flash_scene, glow_scene, points};
@@ -60,16 +61,17 @@ impl GroundswellMode {
     self.ramp_scene.stop(ctx);
   }
 
-  fn jackpot(&mut self, target: Option<u8>, ctx: &SystemContext) {
+  /// `target` is the drop target, from 0, for a jackpot from one
+  fn jackpot(&mut self, target: Option<usize>, ctx: &SystemContext) {
     log::info!("Groundswell: jackpot");
     self
       .wizard
       .score(points::GROUNDSWELL_JACKPOT * (self.clears as u64 + 1), ctx);
     ctx.play_sfx(sounds::LATCH_DOUBLE);
     let strip = match target {
-      Some(1) => Some(&drop_bank::TARGET1_LEDS),
-      Some(2) => Some(&drop_bank::TARGET2_LEDS),
-      Some(3) => Some(&drop_bank::TARGET3_LEDS),
+      Some(0) => Some(&drop_bank::TARGET1_LEDS),
+      Some(1) => Some(&drop_bank::TARGET2_LEDS),
+      Some(2) => Some(&drop_bank::TARGET3_LEDS),
       _ => None,
     };
     if let Some(strip) = strip {
@@ -141,9 +143,9 @@ impl System for GroundswellMode {
   fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
     self.wizard.on_event(event, ctx);
 
-    if let Some(DropBankTargetHit(target)) = event.downcast_ref::<DropBankTargetHit>() {
-      self.jackpot(Some(*target), ctx);
-    } else if event.is::<DropBankCleared>() {
+    if let Some(hit) = event.downcast_ref::<DropTargetHit<Bank>>() {
+      self.jackpot(Some(hit.target), ctx);
+    } else if event.is::<DropBankCleared<Bank>>() {
       self.cleared(ctx);
     } else if let Some(lash) = event.downcast_ref::<RootLashed>() {
       for _ in 0..lash.hits {

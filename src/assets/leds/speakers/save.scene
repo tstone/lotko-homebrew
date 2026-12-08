@@ -1,0 +1,32 @@
+Scene(
+  version: 2,
+  // A saved drain, on the speaker rings: two quick bursts of the saves' turquoise. Over the countdowns
+  // (src/systems/speaker_rings.rs).
+  timing: (
+    duration: 0.7,
+    cycle: Once,
+  ),
+  layers: [
+    Lights(
+      lights: Tag("Speaker"),
+      z: 8,
+      surface: Sequence,
+      layer: (
+        fill: (
+          base: Solid(Fixed(23, 207, 168, 255)),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (at: 0.0, value: 1.0),
+                (at: 0.25, value: 0.0, curve: EaseIn),
+                (at: 0.3, value: 1.0),
+                (at: 0.7, value: 0.0, curve: EaseIn),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+      ),
+    ),
+  ],
+)

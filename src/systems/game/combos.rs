@@ -9,6 +9,7 @@ use frontbox_sound::{SoundSystem, SoundSystemExt};
 use crate::hardware::lower_scoop::Lower;
 use crate::hardware::main_shot::{MainShot, MainShotHit};
 use crate::systems::game::{BlockedShots, COMBO_COLOR, flash_scene, points};
+use crate::systems::speaker_rings::RingCountdown;
 use crate::systems::{Callout, SayExt, sounds};
 
 /// How long after a shot the next one continues a route
@@ -27,7 +28,7 @@ const HINTED_ROUTES: usize = 2;
 /// isn't shown as a shot to make next.
 ///
 /// While the window is open, the hex rings of the shots that would make a route not yet made pulse pink, until the
-/// player has made [`HINTED_ROUTES`] routes. A route made flashes its shots pink, each flash dimmer than the last.
+/// player has made [`HINTED_ROUTES`] routes, and the speaker rings drain pink for as long as there's such a shot. A route made flashes its shots pink, each flash dimmer than the last.
 ///
 /// Belongs in the player template.
 #[derive(Clone)]
@@ -38,6 +39,8 @@ pub struct ComboSystem {
   in_scoop: bool,
   /// The pulse on the shots that continue a route
   next_scene: Option<ScenePlayer>,
+  /// The window draining on the speaker rings, while a shot would continue a route
+  rings: RingCountdown,
 }
 
 impl ComboSystem {
@@ -47,6 +50,7 @@ impl ComboSystem {
       window_timer: None,
       in_scoop: false,
       next_scene: None,
+      rings: RingCountdown::new(),
     }
   }
 
@@ -59,7 +63,7 @@ impl ComboSystem {
     }
 
     let made = self.routes.shot(hit.shot);
-    self.window_timer = Some(ctx.timers.start(WindowClosed, WINDOW.once()));
+    self.open_window(ctx);
     for route in made {
       self.pay(route, ctx);
     }
@@ -89,18 +93,33 @@ impl ComboSystem {
     ctx.play_scene(&route_scene(&LightQ::any(shots)));
   }
 
+  /// Opens the window for the next shot, draining the speaker rings if a shot would continue a route
+  fn open_window(&mut self, ctx: &SystemContext) {
+    self.window_timer = Some(ctx.timers.start(WindowClosed, WINDOW.once()));
+    if self.next_shots(ctx).is_empty() {
+      self.rings.stop(ctx);
+    } else {
+      self.rings.start(WINDOW, COMBO_COLOR, ctx);
+    }
+  }
+
+  /// The shots that would continue a route not made yet, less any the Steward has blocked
+  fn next_shots(&self, ctx: &SystemContext) -> Vec<MainShot> {
+    let blocked = ctx.states.get::<BlockedShots>().0;
+    self
+      .routes
+      .next_shots()
+      .into_iter()
+      .filter(|shot| !blocked.contains(shot))
+      .collect()
+  }
+
   /// Pulses the shots that continue the route while the window is open, or nothing
   fn show_next_shots(&mut self, ctx: &SystemContext) {
     if let Some(mut scene) = self.next_scene.take() {
       scene.stop(ctx);
     }
-    let blocked = ctx.states.get::<BlockedShots>().0;
-    let shots: Vec<MainShot> = self
-      .routes
-      .next_shots()
-      .into_iter()
-      .filter(|shot| !blocked.contains(shot))
-      .collect();
+    let shots = self.next_shots(ctx);
     if shots.is_empty() || !self.routes.hinting() || (self.window_timer.is_none() && !self.in_scoop)
     {
       return;
@@ -116,6 +135,7 @@ impl ComboSystem {
     if let Some(timer) = self.window_timer.take() {
       ctx.timers.cancel(timer);
     }
+    self.rings.stop(ctx);
   }
 }
 
@@ -147,6 +167,7 @@ impl System for ComboSystem {
       self.show_next_shots(ctx);
     } else if event.is::<WindowClosed>() {
       self.window_timer = None;
+      self.rings.stop(ctx);
       self.routes.break_route();
       self.show_next_shots(ctx);
     } else if event.is::<ScoopBallEntered<Lower>>() && self.window_timer.is_some() {
@@ -155,7 +176,7 @@ impl System for ComboSystem {
       self.in_scoop = true;
     } else if event.is::<ScoopEjected<Lower>>() && self.in_scoop {
       self.in_scoop = false;
-      self.window_timer = Some(ctx.timers.start(WindowClosed, WINDOW.once()));
+      self.open_window(ctx);
     }
   }
 }

@@ -28,6 +28,7 @@ use crate::menu::MENU;
 use crate::systems::dmd::*;
 use crate::systems::game::*;
 use crate::systems::non_game::*;
+use crate::systems::speaker_rings::SpeakerRingsSystem;
 
 /// The game type where everyone plays together, as the menu names it
 const CO_OP_GAME_TYPE: &str = "Co-op";
@@ -334,6 +335,7 @@ async fn main() {
           SkillshotManager::new(),
           // modes
           ModeManager::new(),
+          SpeakerRingsSystem,
           SporesSystem::new(),
           CenterSpinnerScoring::new(),
           BonusSystem::new(),

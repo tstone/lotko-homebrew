@@ -9,6 +9,7 @@ use crate::hardware::right_pass_lane::{self, RightPassLaneHit};
 use crate::systems::game::{
   Mode, ModeManager, ModeRun, RootLashed, SporesSystem, flash_scene, glow_scene, points,
 };
+use crate::systems::speaker_rings::RingCountdown;
 use crate::systems::{Callout, SayExt, sounds};
 
 /// Terraces to take to complete the mode, with the time each climb gives: less the higher it goes (start values)
@@ -32,6 +33,8 @@ pub struct ApexTerracesMode {
   terraces: u8,
   /// The open climb's timer, while the arc ramp is lit
   climb_timer: Option<u64>,
+  /// The open climb's time draining on the speaker rings
+  rings: RingCountdown,
   /// While set, the ball that took the last terrace can still reach the subway for the summit
   summit_timer: Option<u64>,
   /// The lit setup shot, or the arc ramp and its timer while a climb is open
@@ -45,6 +48,7 @@ impl ApexTerracesMode {
       run: ModeRun::new(Mode::ApexTerraces, CLIMB_TIMES.len() as u8),
       terraces: 0,
       climb_timer: None,
+      rings: RingCountdown::new(),
       summit_timer: None,
       target_scene: ScenePlayer::new(Self::setup_scene(Setup::PassLane)),
       climb_scene: None,
@@ -99,6 +103,7 @@ impl ApexTerracesMode {
     ctx.play_sfx(sounds::city_hit(0.3));
     ctx.play_scene(&flash_scene(self.setup().leds(), Rgba::white()));
     self.climb_timer = Some(ctx.timers.start(ClimbTimeUp, time.once()));
+    self.rings.start(time, Mode::ApexTerraces.color(), ctx);
     self.target_scene.replace_scene(Self::arc_scene(), ctx);
     if let Some(mut previous) = self
       .climb_scene
@@ -157,6 +162,7 @@ impl ApexTerracesMode {
     if let Some(timer) = self.climb_timer.take() {
       ctx.timers.cancel(timer);
     }
+    self.rings.stop(ctx);
     if let Some(mut scene) = self.climb_scene.take() {
       scene.stop(ctx);
     }

@@ -1,0 +1,41 @@
+Scene(
+  version: 2,
+  variables: {
+    "color": Color(255, 255, 255, 255),
+  },
+  // Time running out on one speaker ring: lit all the way round, going out from its bottom (the ring's first and last
+  // LEDs) toward its top. Played on each ring over the time, and stopped when the time ends some other way. Over the
+  // mode's color, under the moments and the Steward's voice (src/systems/speaker_rings.rs).
+  timing: (
+    duration: 1.0,
+    cycle: Once,
+    end: Hold,
+  ),
+  layers: [
+    Lights(
+      lights: Tag("Speaker"),
+      z: 5,
+      surface: Sequence,
+      layer: (
+        fill: (
+          base: Solid(Variable("color")),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(0.5, 0.0)),
+          ],
+          base: Rect(
+            width: Keyframes(
+              keys: [
+                (at: 0.0, value: 1.1),
+                (at: 1.0, value: 0.0),
+              ],
+              cycle: Once,
+            ),
+            height: Fixed(1.0),
+          ),
+        ),
+      ),
+    ),
+  ],
+)

@@ -1,0 +1,32 @@
+Scene(
+  version: 2,
+  // Whose turn it is, on the speaker rings: one white blink a cycle, played once for each player up to the one who's up
+  // (src/systems/speaker_rings.rs). Over the countdowns.
+  timing: (
+    duration: 0.45,
+    cycle: Once,
+  ),
+  layers: [
+    Lights(
+      lights: Tag("Speaker"),
+      z: 8,
+      surface: Sequence,
+      layer: (
+        fill: (
+          base: Solid(Fixed(255, 255, 255, 255)),
+          adjust: [
+            Opacity(Keyframes(
+              keys: [
+                (at: 0.0, value: 0.0),
+                (at: 0.04, value: 1.0),
+                (at: 0.2, value: 1.0),
+                (at: 0.3, value: 0.0, curve: EaseIn),
+              ],
+              cycle: Once,
+            )),
+          ],
+        ),
+      ),
+    ),
+  ],
+)

@@ -7,6 +7,7 @@ use frontbox_sound::SoundSystemExt;
 
 use crate::hardware::main_shot::{MainShot, MainShotHit};
 use crate::systems::game::{self, Mode, ModeManager, ModeRun, RootLashed, SporesSystem};
+use crate::systems::speaker_rings::RingCountdown;
 use crate::systems::{Callout, SayExt, sounds};
 
 /// The time for each shot after the first
@@ -37,6 +38,8 @@ pub struct HydroCoreMode {
   /// Failed attempts, each adding to the shot time
   combo_attempts: u16,
   timer_id: Option<u64>,
+  /// The shot's time draining on the speaker rings
+  rings: RingCountdown,
 }
 
 impl HydroCoreMode {
@@ -52,6 +55,7 @@ impl HydroCoreMode {
       combo_shots_seen: HashSet::new(),
       combo_attempts: 0,
       timer_id: None,
+      rings: RingCountdown::new(),
     }
   }
 
@@ -91,6 +95,7 @@ impl HydroCoreMode {
       ctx.timers.cancel(*timer_id);
       self.timer_id = None;
     }
+    self.rings.stop(ctx);
   }
 
   fn advance_combo(&mut self, shot: u8, ctx: &SystemContext) {
@@ -131,6 +136,7 @@ impl HydroCoreMode {
       );
       self.progress_scene = Some(ScenePlayer::started(Self::progress_scene(final_time), ctx));
       self.timer_id = Some(ctx.timers.start(ComboTimeUp, final_time.once()));
+      self.rings.start(final_time, Mode::HydroCore.color(), ctx);
     }
 
     self.current_combo_shot = shot;
@@ -196,6 +202,7 @@ impl System for HydroCoreMode {
   }
 
   fn on_deactivate(&mut self, ctx: &SystemContext) {
+    self.rings.stop(ctx);
     self.run.interrupt(ctx);
     ctx.deactivate_light_declarations();
   }

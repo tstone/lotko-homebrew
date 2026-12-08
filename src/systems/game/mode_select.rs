@@ -14,6 +14,7 @@ use crate::systems::game::{
   self, ExtraBallCollected, ExtraBallSystem, Mode, ModeManager, ScoopQualifier,
 };
 use crate::systems::sounds;
+use crate::systems::speaker_rings::RingCountdown;
 
 /// How long the menu waits before taking the highlighted row
 const MENU_TIMEOUT: Duration = Duration::from_secs(10);
@@ -32,7 +33,7 @@ const COUNTDOWN_SCENE: &str = "dmd/mode_select/countdown.scene";
 /// 3. The ball goes, and the chosen mode's start phase takes it from there.
 ///
 /// In the menu the flippers move the selection, and both flippers, action, or start choose. A timeout takes the highlighted
-/// row, with its last seconds counted down in the page's corner, and a single option shows briefly and starts: there's
+/// row, with its last seconds counted down in the page's corner and drained on the speaker rings, and a single option shows briefly and starts: there's
 /// nothing to move to, so the flippers do nothing. While it's up the playfield goes dark, with chevrons climbing it
 /// toward the DMD, and the flipper coils are off so the buttons only work the menu. Belongs in the player template.
 #[derive(Clone)]
@@ -44,6 +45,8 @@ pub struct ModeSelectSystem {
   seconds_left: u64,
   /// The countdown while it shows
   countdown: Option<ScenePlayer>,
+  /// The menu's time draining on the speaker rings
+  rings: RingCountdown,
   /// A flipper is down and moves the selection when it's let go, unless the other joins it to choose
   pending_move: Option<bool>,
   /// Each mode's menu screen is a page, which the flippers turn between
@@ -59,6 +62,7 @@ impl ModeSelectSystem {
       timeout_timer: None,
       seconds_left: 0,
       countdown: None,
+      rings: RingCountdown::new(),
       pending_move: None,
       carousel: Carousel::new().z(MENU_DMD_LAYER),
       lights: None,
@@ -136,6 +140,7 @@ impl ModeSelectSystem {
     let second = Timer::Forever(Duration::from_secs(1));
     self.timeout_timer = Some(ctx.timers.start(MenuSecondPassed, second));
     self.show_countdown(ctx);
+    self.rings.start(MENU_TIMEOUT, Rgba::white(), ctx);
   }
 
   fn on_second_passed(&mut self, ctx: &SystemContext) {
@@ -192,6 +197,7 @@ impl ModeSelectSystem {
     if let Some(mut countdown) = self.countdown.take() {
       countdown.stop(ctx);
     }
+    self.rings.stop(ctx);
     if matches!(self.state, State::Menu { .. }) {
       ctx.systems.expect::<ModeManager>().hide_menu(ctx.into());
       self.carousel.clear(ctx);

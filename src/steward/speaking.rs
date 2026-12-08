@@ -85,6 +85,27 @@ impl SpeakingScene {
             )),
             region: (transform: [Translate({slide})], base: Rect(width: Fixed(32.0), height: Fixed(32.0))),
           )),
+          // the speaker rings pulse red with the voice, over everything on them but a tilt warning
+          // (src/systems/speaker_rings.rs)
+          Lights(
+            lights: Tag("Speaker"),
+            z: 9,
+            surface: Sequence,
+            layer: (
+              name: "Speakers",
+              fill: (
+                base: Solid(Fixed(255, 0, 0, 255)),
+                adjust: [
+                  Opacity(ExternalEnvelope(
+                    source: Sound(layer: "Voice"),
+                    spread: Float(0.0, 1.0),
+                    attack: 0.02,
+                    release: 0.12,
+                  )),
+                ],
+              ),
+            ),
+          ),
           {voices}
         ],
       )"#,

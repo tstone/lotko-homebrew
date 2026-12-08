@@ -22,13 +22,28 @@ The moments around the places: attract, the start and end of a game and a ball, 
 
 ## Speaker rings
 
-Each backbox speaker has a ring of 25 LEDs, the one place a player looks up at besides the DMD.
+Each backbox speaker has a ring of 25 LEDs, the one place a player looks up at besides the DMD. The rings are dim, so
+what's on them is at full brightness, but for the mode's color under it all. From the bottom up
+(`src/systems/speaker_rings.rs`):
 
-- **Overgrowth gauge.** Between modes, both rings show the city's state for the current player: city white-blue, with green spreading in from the bottom as places are taken. Not built yet.
-- **Countdowns.** A ring drains for anything on a clock: the combo window, the menu timeout, Hydro's shot timer, the ball save and hurry-ups.
-- **Beat.** In multiballs the rings pulse with the kick drum.
+- **The running mode's color,** at half brightness: the mode's, the multiball's, or a mini-wizard's, as the playfield is
+  lit. Dark when nothing's running.
+- **Countdowns.** Both rings drain from the bottom up toward the top for anything on a clock: the mode select menu
+  (white), Hydro's shot timer and Apex's climb (in the mode's color, so a bright drain over its dim glow), and the combo
+  window while a shot would continue a route (pink). Still to do: the ball save, which needs `BallSaveSystem` to tell
+  its scene the time left, and hurry-ups.
+- **Moments.** A drain that ends the ball falls away down each ring in city white-blue. A saved drain bursts turquoise
+  twice. With more than one player, the rings blink once for each player up to the one who's up as their turn starts.
+- **The Steward's voice.** Both rings pulse red with each of its lines.
+- **Warnings.** Both flash red once for a tilt warning, over everything, and go dark with the GI on a tilt.
+
+Not built:
+
+- **Overgrowth gauge.** Between modes, both rings show the city's state for the current player: city white-blue, with
+  green spreading in from the bottom as places are taken.
+- **Beat.** In multiballs the rings pulse with the kick drum. Held back as it may fight the countdowns and the mode's
+  color.
 - **Left is city, right is forest.** For moments that are a fight, such as Groundswell's jackpots.
-- **Warnings.** Both flash red once for a tilt warning, and go dark with the GI on a tilt.
 
 ## Unused sounds
 

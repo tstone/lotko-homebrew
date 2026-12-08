@@ -1,0 +1,48 @@
+Scene(
+  version: 2,
+  // A drain that stands, on one speaker ring: the ring lights city white-blue, and the light falls away from its top
+  // down to its bottom (the ring's first and last LEDs) and out. Over the countdowns (src/systems/speaker_rings.rs).
+  timing: (
+    duration: 0.9,
+    cycle: Once,
+  ),
+  layers: [
+    Lights(
+      lights: Tag("Speaker"),
+      z: 8,
+      surface: Sequence,
+      layer: (
+        fill: (
+          base: Solid(Fixed(190, 215, 255, 255)),
+        ),
+      ),
+    ),
+    Lights(
+      lights: Tag("Speaker"),
+      z: 8,
+      surface: Sequence,
+      layer: (
+        name: "Falling",
+        fill: (
+          base: Solid(Fixed(0, 0, 0, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(0.5, 0.0)),
+          ],
+          base: Rect(
+            width: Keyframes(
+              keys: [
+                (at: 0.0, value: 0.0),
+                (at: 0.15, value: 0.0),
+                (at: 0.9, value: 1.1, curve: EaseIn),
+              ],
+              cycle: Once,
+            ),
+            height: Fixed(1.0),
+          ),
+        ),
+      ),
+    ),
+  ],
+)

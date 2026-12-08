@@ -9,7 +9,7 @@ use frontbox_widgets::{CarouselPage, Carousel, Side};
 use crate::hardware::cabinet::{self, action_button, start_button};
 use crate::hardware::lower_scoop::Lower;
 use crate::hardware::{left_flipper, right_flipper, upper_flipper};
-use crate::systems::dmd::MENU_DMD_LAYER;
+use crate::systems::dmd::{MENU_COUNTDOWN_DMD_LAYER, MENU_DMD_LAYER, dmd_scene};
 use crate::systems::game::{
   self, ExtraBallCollected, ExtraBallSystem, Mode, ModeManager, ScoopQualifier,
 };
@@ -19,6 +19,10 @@ use crate::systems::sounds;
 const MENU_TIMEOUT: Duration = Duration::from_secs(10);
 /// How long a menu of one option shows it for
 const SINGLE_OPTION_TIME: Duration = Duration::from_millis(1500);
+/// From how many seconds left the countdown to the timeout shows
+const COUNTDOWN_FROM: u64 = 10;
+/// The countdown, over the page
+const COUNTDOWN_SCENE: &str = "dmd/mode_select/countdown.scene";
 
 /// Decides what a ball in the left scoop does (DESIGN.md, Starting modes), in order:
 ///
@@ -28,12 +32,18 @@ const SINGLE_OPTION_TIME: Duration = Duration::from_millis(1500);
 /// 3. The ball goes, and the chosen mode's start phase takes it from there.
 ///
 /// In the menu the flippers move the selection, and both flippers, action, or start choose. A timeout takes the highlighted
-/// row, and a single option shows briefly and starts. While it's up the playfield goes dark, with chevrons climbing it
+/// row, with its last seconds counted down in the page's corner, and a single option shows briefly and starts: there's
+/// nothing to move to, so the flippers do nothing. While it's up the playfield goes dark, with chevrons climbing it
 /// toward the DMD, and the flipper coils are off so the buttons only work the menu. Belongs in the player template.
 #[derive(Clone)]
 pub struct ModeSelectSystem {
   state: State,
+  /// Counts the menu's seconds down, or times out a single option
   timeout_timer: Option<u64>,
+  /// Seconds before the menu takes the highlighted row
+  seconds_left: u64,
+  /// The countdown while it shows
+  countdown: Option<ScenePlayer>,
   /// A flipper is down and moves the selection when it's let go, unless the other joins it to choose
   pending_move: Option<bool>,
   /// Each mode's menu screen is a page, which the flippers turn between
@@ -47,6 +57,8 @@ impl ModeSelectSystem {
     Self {
       state: State::Idle,
       timeout_timer: None,
+      seconds_left: 0,
+      countdown: None,
       pending_move: None,
       carousel: Carousel::new().z(MENU_DMD_LAYER),
       lights: None,
@@ -87,12 +99,7 @@ impl ModeSelectSystem {
       self.release_ball(ctx);
     } else {
       self.hold_ball(ctx);
-      let timeout = if rows.len() == 1 {
-        SINGLE_OPTION_TIME
-      } else {
-        MENU_TIMEOUT
-      };
-      self.timeout_timer = Some(ctx.timers.start(MenuTimedOut, timeout.once()));
+      self.start_timeout(rows.len(), ctx);
       self.state = State::Menu { rows, selected: 0 };
       self.show_selection(None, ctx);
       self.lights = Some(ScenePlayer::started(scene!("mode_select/menu.scene"), ctx));
@@ -100,22 +107,60 @@ impl ModeSelectSystem {
     }
   }
 
-  /// Moves the highlight, and gives the player the full timeout again from here
+  /// Moves the highlight, and gives the player the full timeout again from here. With one option there's nothing to
+  /// move to, so it does nothing.
   fn move_selection(&mut self, ahead: bool, ctx: &SystemContext) {
-    if let State::Menu { rows, selected } = &mut self.state {
-      *selected = step(*selected, rows.len(), ahead);
-      ctx.play_sfx(sounds::COUNTING);
-      if let Some(timer) = self.timeout_timer.take() {
-        ctx.timers.cancel(timer);
+    let State::Menu { rows, selected } = &mut self.state else {
+      return;
+    };
+    let count = rows.len();
+    if count < 2 {
+      return;
+    }
+    *selected = step(*selected, count, ahead);
+    ctx.play_sfx(sounds::COUNTING);
+    self.start_timeout(count, ctx);
+    let from = if ahead { Side::Right } else { Side::Left };
+    self.show_selection(Some(from), ctx);
+  }
+
+  /// Starts the wait for a menu of `rows` over: a second at a time from the full timeout, or a single option's short
+  /// showing
+  fn start_timeout(&mut self, rows: usize, ctx: &SystemContext) {
+    ctx.timers.cancel(self.timeout_timer.take());
+    if rows == 1 {
+      self.timeout_timer = Some(ctx.timers.start(MenuTimedOut, SINGLE_OPTION_TIME.once()));
+      return;
+    }
+    self.seconds_left = MENU_TIMEOUT.as_secs();
+    let second = Timer::Forever(Duration::from_secs(1));
+    self.timeout_timer = Some(ctx.timers.start(MenuSecondPassed, second));
+    self.show_countdown(ctx);
+  }
+
+  fn on_second_passed(&mut self, ctx: &SystemContext) {
+    self.seconds_left = self.seconds_left.saturating_sub(1);
+    if self.seconds_left == 0 {
+      self.choose("the timeout", ctx);
+    } else {
+      self.show_countdown(ctx);
+    }
+  }
+
+  /// Shows the seconds left, once there are few enough
+  fn show_countdown(&mut self, ctx: &SystemContext) {
+    if self.seconds_left > COUNTDOWN_FROM {
+      return;
+    }
+    let seconds = self.seconds_left.to_string();
+    match &mut self.countdown {
+      Some(countdown) => countdown.set_variable("seconds", seconds.as_str(), ctx),
+      None => {
+        let variables = vec![("seconds".to_string(), Value::from(seconds.as_str()))];
+        self.countdown =
+          dmd_scene(&ctx.resources, COUNTDOWN_SCENE, MENU_COUNTDOWN_DMD_LAYER, variables)
+            .map(|scene| ScenePlayer::started(scene, ctx));
       }
-      let timeout = if rows.len() == 1 {
-        SINGLE_OPTION_TIME
-      } else {
-        MENU_TIMEOUT
-      };
-      self.timeout_timer = Some(ctx.timers.start(MenuTimedOut, timeout.once()));
-      let from = if ahead { Side::Right } else { Side::Left };
-      self.show_selection(Some(from), ctx);
     }
   }
 
@@ -143,8 +188,9 @@ impl ModeSelectSystem {
   }
 
   fn close_menu(&mut self, ctx: &SystemContext) {
-    if let Some(timer) = self.timeout_timer.take() {
-      ctx.timers.cancel(timer);
+    ctx.timers.cancel(self.timeout_timer.take());
+    if let Some(mut countdown) = self.countdown.take() {
+      countdown.stop(ctx);
     }
     if matches!(self.state, State::Menu { .. }) {
       ctx.systems.expect::<ModeManager>().hide_menu(ctx.into());
@@ -244,6 +290,8 @@ impl System for ModeSelectSystem {
     } else if event.is::<MenuTimedOut>() {
       self.timeout_timer = None;
       self.choose("the timeout", ctx);
+    } else if event.is::<MenuSecondPassed>() {
+      self.on_second_passed(ctx);
     } else if let Some(event) = event.downcast_ref::<SwitchClosed>()
       && matches!(self.state, State::Menu { .. })
     {
@@ -302,6 +350,10 @@ enum State {
 #[derive(serde::Serialize, Event)]
 struct MenuTimedOut;
 
+/// Sent to itself each second the menu of more than one option is up
+#[derive(serde::Serialize, Event)]
+struct MenuSecondPassed;
+
 #[cfg(test)]
 mod tests {
   use super::*;
@@ -309,6 +361,13 @@ mod tests {
   #[test]
   fn the_menu_lights_scene_opens() {
     scene!("mode_select/menu.scene");
+  }
+
+  #[test]
+  fn the_countdown_scene_opens() {
+    let mut resources = Resources::new(concat!(env!("CARGO_MANIFEST_DIR"), "/src/assets"));
+    frontbox_display::add_bundle(&mut resources);
+    assert!(dmd_scene(&resources, COUNTDOWN_SCENE, MENU_COUNTDOWN_DMD_LAYER, vec![]).is_some());
   }
 
   #[test]

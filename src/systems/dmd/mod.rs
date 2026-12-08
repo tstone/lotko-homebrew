@@ -42,8 +42,11 @@ pub const ANNOUNCEMENT_DMD_LAYER: i8 = 5;
 /// The DMD layer for the mode select menu, above everything else during play
 pub const MENU_DMD_LAYER: i8 = 6;
 
+/// The DMD layer for the mode select menu's countdown, over its pages as they turn
+pub const MENU_COUNTDOWN_DMD_LAYER: i8 = 7;
+
 /// The DMD layer for initials entry when a game ends, above whatever the game left up
-pub const INITIALS_ENTRY_DMD_LAYER: i8 = 7;
+pub const INITIALS_ENTRY_DMD_LAYER: i8 = 8;
 
 /// The scene `name` from the app's resources, with its display layers at `z` and `variables` set. `None`, and logged,
 /// when it doesn't open.

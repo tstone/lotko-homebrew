@@ -38,7 +38,7 @@ Scene(
             Translate(Fixed(64.0, 16.0)),
           ],
           base: Text(
-            text: Fixed("HELIX VAULTS"),
+            text: Fixed("HELIX\nVAULTS"),
             font: "frontbox/fonts/SirClive.ttf",
             size: Fixed(16.0),
             width: Fixed(112.0),

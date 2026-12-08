@@ -17,7 +17,9 @@ const LIT_SHOT_Z: i8 = 10;
 /// A mini-wizard lights the scoop just by being reached. The hit that lights it is a moment: rings in the color of the
 /// mode it opens collapse into the scoop across a dimmed playfield, and the Steward warns of it.
 ///
-/// Stops while a mode runs, so a lit scoop waits for the mode to end. Belongs in the player template.
+/// Stops while a mode runs, so a lit scoop waits for the mode to end, and while a multiball runs: the scoop starts
+/// nothing with more than one ball in play, and its white would hide the multiball's shots. What's been hit is kept for
+/// when it's back. Belongs in the player template.
 #[derive(Clone)]
 pub struct ScoopQualifier {
   count: QualifyCount,
@@ -150,6 +152,7 @@ impl System for ScoopQualifier {
     let mode_manager = ctx.systems.expect::<ModeManager>();
     ctx.states.is(TurnPhase::Active)
       && mode_manager.is_between_modes()
+      && mode_manager.current_multiball().is_none()
       && !mode_manager.available_modes().is_empty()
   }
 

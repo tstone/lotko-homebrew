@@ -228,8 +228,12 @@ no insert on the city map, which has six.
   the front, opens the mode select menu. Multiball places qualify the same way as districts.
 - **Lighting the scoop is a moment:** the playfield dims and rings in the color of the first mode on offer collapse
   into the scoop, which flashes as they land, with a woosh and S: *"Access to city restricted."*
-- **While the menu is up** the playfield goes dark, with white chevrons climbing it toward the DMD.
+- **While the menu is up** the playfield goes dark, with white chevrons climbing it toward the DMD. The DMD counts
+  down the seconds until it takes the highlighted mode, in the page's bottom right corner. A menu of one option
+  only shows it briefly, so it has no countdown, and the flippers can't turn it.
 - Qualifying gets harder each time (e.g. 2, 3, 4… lit shots).
+- Qualifying pauses during a multiball: the lit shots go out so the multiball's shots show, and come back with what
+  was hit once it ends. The scoop can't start a mode with more than one ball in play anyway.
 - Each player has their own map state.
 
 Open:

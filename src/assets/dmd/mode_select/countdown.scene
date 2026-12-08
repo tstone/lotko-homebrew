@@ -1,0 +1,42 @@
+Scene(
+  version: 2,
+  // The seconds left before the mode select menu takes the highlighted mode, in the page's bottom right corner, just
+  // inside the right arrow
+  variables: {
+    "seconds": Text("10"),
+  },
+  layers: [
+    Display(
+      display: "Dmd",
+      layer: (
+        name: "Seconds",
+        fill: (
+          base: Solid(Fixed(255, 255, 255, 255)),
+        ),
+        region: (
+          transform: [
+            Translate(Fixed(114.5, 28.0)),
+          ],
+          base: Text(
+            text: Variable("seconds"),
+            font: "frontbox/fonts/5x5PixelFont.ttf",
+            size: Fixed(16.0),
+            width: Fixed(13.0),
+            height: Fixed(6.0),
+            align: Right,
+            vertical_align: Bottom,
+          ),
+          adjust: [
+            Stroke(
+              width: Fixed(1.0),
+              align: Outside,
+              fill: (
+                base: Solid(Fixed(0, 0, 0, 255)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  ],
+)

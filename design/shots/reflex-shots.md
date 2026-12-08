@@ -1,10 +1,10 @@
 # Reflex shots
 
-**Status:** one built (ArcStreak). Room for more.
+**Status:** one built, now one of the loops (DESIGN.md, Loops). Room for more.
 
 A reflex shot is hit straight off an eject, before the player has time to trap the ball.
 
-## ArcStreak (today)
+## The arc ramp off the lower scoop (built)
 
 Hit the ball straight off the lower scoop's eject and up the arc ramp, within about 2 seconds of the eject. The arc ramp feeds the subway back to the scoop, so a good player can loop it.
 
@@ -14,7 +14,7 @@ Hit the ball straight off the lower scoop's eject and up the arc ramp, within ab
 | Second | 3,000,000 |
 | Each after | 5,000,000 |
 
-- The streak breaks when an eject goes by without a reflex shot, when the ball comes into the scoop any way but the subway, or when the ball ends.
+- It's one of the loops, so its streak breaks as theirs do (DESIGN.md, Loops): an eject going by without a reflex shot, the ball coming into the scoop through its front or touching a switch off the loop, or the ball ending.
 - It runs alongside modes and combos.
 
 ## More reflex shots

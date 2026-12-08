@@ -12,7 +12,7 @@ use crate::systems::game::{Mode, ModeManager, ModeRun, RootLashed, SporesSystem,
 use crate::systems::{Callout, SayExt, sounds};
 
 /// Stations to destroy to complete it
-const STATIONS: u8 = 4;
+const STATIONS: u8 = 6;
 
 /// How long a station flashes before the train leaves for it
 const ANNOUNCE: Duration = Duration::from_secs(3);
@@ -46,7 +46,7 @@ const DEBRIS_DROP: f32 = 10.0;
 /// and fades out once it's there, leaving the station lit. Destroying the station before the train gets there is worth
 /// double, and after, three quarters. Then the next station is picked, and the train leaves from the last one.
 ///
-/// Destroying four completes the mode, with a bonus if every one was destroyed before the train got there.
+/// Destroying [`STATIONS`] completes the mode, with a bonus if every one was destroyed before the train got there.
 pub struct SkyrailStationMode {
   run: ModeRun,
   /// Where the train leaves from: the last station

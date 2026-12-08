@@ -1,5 +1,4 @@
 mod apex_terraces;
-mod arc_streak;
 mod bonus;
 mod cargo_quay;
 mod center_spinner;
@@ -10,6 +9,7 @@ mod extra_ball;
 mod game_greeting;
 mod heartwood_multiball;
 mod hydro_core;
+mod loops;
 mod meridian_basins;
 mod mini_wizards;
 mod mode;
@@ -31,7 +31,6 @@ mod status_pages;
 mod tilt_presenter;
 
 pub use apex_terraces::*;
-pub use arc_streak::*;
 pub use bonus::*;
 pub use cargo_quay::*;
 pub use center_spinner::*;
@@ -42,6 +41,7 @@ pub use extra_ball::*;
 pub use game_greeting::*;
 pub use heartwood_multiball::*;
 pub use hydro_core::*;
+pub use loops::*;
 pub use meridian_basins::*;
 pub use mini_wizards::*;
 pub use mode::*;
@@ -151,6 +151,6 @@ mod points {
   /// A 3 shot route
   pub static COMBO_LONG: u64 = 2_500_000;
   pub static GRIDLOCK: u64 = 25_000_000;
-  /// ArcStreak reflex shots: the first, the second, and each after
-  pub static ARC_STREAK: [u64; 3] = [2_000_000, 3_000_000, 5_000_000];
+  /// Times around a loop without leaving it: the first, the second, and each after
+  pub static LOOP_AWARDS: [u64; 3] = [2_000_000, 3_000_000, 5_000_000];
 }

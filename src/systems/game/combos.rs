@@ -8,7 +8,7 @@ use frontbox_sound::{SoundSystem, SoundSystemExt};
 
 use crate::hardware::lower_scoop::Lower;
 use crate::hardware::main_shot::{MainShot, MainShotHit};
-use crate::systems::game::{COMBO_COLOR, flash_scene, points};
+use crate::systems::game::{BlockedShots, COMBO_COLOR, flash_scene, points};
 use crate::systems::{Callout, SayExt, sounds};
 
 /// How long after a shot the next one continues a route
@@ -22,6 +22,9 @@ const HINTED_ROUTES: usize = 2;
 ///
 /// Each shot must come within [`WINDOW`] of the last, except that time in the left scoop doesn't count. A lift ramp
 /// shot with the ramp up goes to the wireform, which breaks the route. Runs alongside modes and multiballs.
+///
+/// A shot the Steward has blocked ([`BlockedShots`], in Nimbus Promenade) can't be hit, so it breaks the route too, and
+/// isn't shown as a shot to make next.
 ///
 /// While the window is open, the hex rings of the shots that would make a route not yet made pulse pink, until the
 /// player has made [`HINTED_ROUTES`] routes. A route made flashes its shots pink, each flash dimmer than the last.
@@ -49,7 +52,7 @@ impl ComboSystem {
 
   fn on_shot(&mut self, hit: &MainShotHit, ctx: &SystemContext) {
     self.cancel_window(ctx);
-    if hit.ramp_up {
+    if hit.ramp_up || ctx.states.get::<BlockedShots>().0.contains(&hit.shot) {
       self.routes.break_route();
       self.show_next_shots(ctx);
       return;
@@ -91,7 +94,13 @@ impl ComboSystem {
     if let Some(mut scene) = self.next_scene.take() {
       scene.stop(ctx);
     }
-    let shots = self.routes.next_shots();
+    let blocked = ctx.states.get::<BlockedShots>().0;
+    let shots: Vec<MainShot> = self
+      .routes
+      .next_shots()
+      .into_iter()
+      .filter(|shot| !blocked.contains(shot))
+      .collect();
     if shots.is_empty() || !self.routes.hinting() || (self.window_timer.is_none() && !self.in_scoop)
     {
       return;
@@ -133,6 +142,9 @@ impl System for ComboSystem {
   fn on_event(&mut self, event: &dyn Event, ctx: &SystemContext) {
     if let Some(hit) = event.downcast_ref::<MainShotHit>() {
       self.on_shot(hit, ctx);
+    } else if event.is::<StateChanged<BlockedShots>>() {
+      // a block coming down or lifting changes the shots that go on
+      self.show_next_shots(ctx);
     } else if event.is::<WindowClosed>() {
       self.window_timer = None;
       self.routes.break_route();

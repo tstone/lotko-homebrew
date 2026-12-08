@@ -7,7 +7,8 @@ use rand::prelude::IndexedRandom;
 use crate::hardware::lower_scoop::Lower;
 use crate::hardware::main_shot::{MainShot, MainShotHit};
 use crate::systems::game::{
-  Mode, ModeManager, ModeRun, RootLashed, STEWARD_COLOR, SporesSystem, flash_scene, glow_scene,
+  BlockedShots, Mode, ModeManager, ModeRun, RootLashed, STEWARD_COLOR, SporesSystem, flash_scene,
+  glow_scene,
 };
 use crate::systems::{Callout, SayExt, sounds};
 
@@ -209,6 +210,7 @@ impl NimbusPromenadeMode {
           .timers
           .start(BlockLifted { shot }, BLOCK_DURATION.once()),
       );
+      self.publish_blocks(ctx);
       ctx.play_sfx(sounds::rnd_latch());
       // walkways are numbered in playfield order, and only the fourth has its line recorded
       if shot == MainShot::CenterOrbit {
@@ -223,8 +225,18 @@ impl NimbusPromenadeMode {
   fn lift_block(&mut self, shot: MainShot, ctx: &SystemContext) {
     log::info!("NimbusPromenade: {shot:?} unblocked");
     self.blocks[shot as usize] = None;
+    self.publish_blocks(ctx);
     ctx.undeclare_lights(shot.hex_center(), 0);
     self.refresh(ctx);
+  }
+
+  /// Sets [`BlockedShots`] to the shots blocked now. Called after anything that changes them.
+  fn publish_blocks(&self, ctx: &SystemContext) {
+    let blocked = MainShot::ALL
+      .into_iter()
+      .filter(|shot| self.is_blocked(*shot))
+      .collect();
+    ctx.states.set(BlockedShots(blocked));
   }
 
   /// Blocks come faster as walkways are closed
@@ -245,6 +257,7 @@ impl NimbusPromenadeMode {
         ctx.undeclare_lights(shot.hex_center(), 0);
       }
     }
+    self.publish_blocks(ctx);
   }
 
   fn stop_warning(&mut self, ctx: &SystemContext) {

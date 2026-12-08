@@ -21,8 +21,8 @@ The stations are the 6 main shots. The forest destroys them before the city's tr
   It fades out once it's there, and the station stays lit.
 - Hit the station to destroy it: double a mode hit before the train gets there, three quarters after. Then the next
   station is announced, and the train leaves from the one just destroyed.
-- Destroy 4 stations to complete the mode.
-- **Perfect:** destroy all 4 before the train gets there, for a bonus of half the completion on top of it, and the
+- Destroy 6 stations to complete the mode.
+- **Perfect:** destroy all 6 before the train gets there, for a bonus of half the completion on top of it, and the
   Steward's line.
 - Each hit of a Root Lash destroys a station at the rate it's at, so a lash's second hit beats the train to the next
   one.
@@ -84,5 +84,5 @@ The start and completion backgrounds, by [../art/environments.md](../art/environ
 
 ## Open questions
 
-- Whether 4 stations is too easy, and how long the announce and the trip should be once it's been played.
+- Whether 6 stations is right (4 played too easy), and how long the announce and the trip should be.
 - Whether the train should get faster with each station destroyed.

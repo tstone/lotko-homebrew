@@ -45,9 +45,9 @@ pub static DEEP_ROOTS: LazyLock<Leaderboard<u32>> =
 pub static SPORE_CHAMPION: LazyLock<Leaderboard<u32>> =
   LazyLock::new(|| Leaderboard::highest("Spore Champ", 1).key("spore_champion"));
 
-/// The longest run of reflex shots
-pub static ARC_STREAK_CHAMPION: LazyLock<Leaderboard<u32>> =
-  LazyLock::new(|| Leaderboard::highest("ArcStreak Champ", 1).key("arc_streak_champion"));
+/// The most times around one loop without leaving it. Kept under the key it had when only the reflex shot counted.
+pub static LOOP_CHAMPION: LazyLock<Leaderboard<u32>> =
+  LazyLock::new(|| Leaderboard::highest("Loop Champ", 1).key("arc_streak_champion"));
 
 /// The most sets of cameras blinded in a game
 pub static BLIND_SPOT: LazyLock<Leaderboard<u32>> =
@@ -63,7 +63,7 @@ pub fn system(path: &str) -> LeaderboardsSystem {
     .board(&HEARTWOOD_CHAMPION)
     .board(&DEEP_ROOTS)
     .board(&SPORE_CHAMPION)
-    .board(&ARC_STREAK_CHAMPION)
+    .board(&LOOP_CHAMPION)
     .board(&BLIND_SPOT)
 }
 

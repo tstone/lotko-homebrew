@@ -81,7 +81,7 @@ Until the palettes exist, the recorded SFX stand in like this:
 | `scan-heavy-stutter` | Surveillance set |
 | `woosh-light`, `latch-double` | Skyrail train leaving and stopping |
 | `error1` | Hitting a shot the Steward has blocked (Nimbus) |
-| `arp_hit1` | Burst ready, outlane lit, combo route made, ArcStreak reflex shot |
+| `arp_hit1` | Burst ready, outlane lit, combo route made, a loop made |
 | `cymbal-mid` | Each vertical spinner spin |
 
 `hum`, `motor1`–`5`, `scan-light2` and `scan-med` are loaded but unused.
@@ -270,6 +270,8 @@ orbit) plus the drops. The pops, pop targets and vertical spinner are left to th
   orbit, left orbit and right orbit, or dome ramp and arc ramp.
 - Hitting a container's shot pushes it one shot toward the crane. Containers pushed onto the same shot stack (the
   whole hex lights) and move together.
+- Until both are in, a crane shot pulls the container farthest out one shot closer. The orbits are the hardest shots,
+  and two layouts start a container on one, so a player is never stuck on them.
 - Once a mode, a hit has a 1 in 3 chance to push two shots instead. It's only rolled 2 or more shots from the crane.
 - Once both are in, the ramp goes up and the crane (the lift ramp's hex and the bolt under it) flashes. Shoot it to
   complete.
@@ -289,7 +291,8 @@ orbit) plus the drops. The pops, pop targets and vertical spinner are left to th
 - Destroying the station before the train gets there is worth double a mode hit, and after, three quarters. Then the
   next station is announced, and the train leaves from the one just destroyed.
 - Each hit of a Root Lash destroys a station, at the rate it's at.
-- Complete: 4 stations. Destroying all 4 before the train gets there is a perfect, worth half the completion again.
+- Complete: 6 stations (4 played too easy). Destroying all 6 before the train gets there is a perfect, worth half the
+  completion again.
   Single ball, no add-a-ball.
 
 **Nimbus Promenade: choke points.** The Steward is sealing the walkways between the pavilions to keep the forest out
@@ -502,20 +505,29 @@ Shots that return the ball to a flipper start or continue a route:
   and the combo breaks.
 - Combos run alongside modes and score in multiball too.
 
-## ArcStreak: reflex shots
+## Loops
 
-Hit the ball straight off the lower scoop's eject and up the arc ramp, within about 2s of the eject, for a reflex shot.
-The arc ramp feeds the subway back to the scoop, so a good player can loop it.
+Routes the ball can be sent around again and again (`src/systems/game/loops.rs`). Each loop keeps its own streak.
 
-| Reflex shot | Award | Callout |
+| Loop | Around | Allowed on the way |
+|---|---|---|
+| Reflex shot | Off the lower scoop's eject and up the arc ramp within 2s; the ramp feeds the subway back to the scoop | The subway and the scoop |
+| Arc ramp | Up the arc ramp, down its wireform to the right inlane, and up the ramp again | — |
+| Upper | From the upper flipper around the loop back to it, through the left orbit's upper switch twice with nothing between. A left orbit shot crosses that switch once on its way to the upper flipper | — |
+| Center | Up the center orbit and down the left orbit, again and again | The center spinner |
+
+| Time around | Award | Callout |
 |---|---|---|
 | First | 2,000,000 | S: *"Two million."* |
 | Second | 3,000,000 | S: *"Three million."* |
 | Each after | 5,000,000 | S: *"Five million."* |
 
-- The streak breaks when an eject goes by without a reflex shot, when the ball comes into the scoop any way but the
-  subway, or when the ball ends.
-- ArcStreak runs alongside modes and combos.
+- The first time around counts from the loop's first step: the reflex shot pays on its first eject, the others once the
+  ball is back where it started.
+- A streak breaks when the ball touches a playfield switch off the loop (the captive ball's never count), takes more
+  than about 2 to 3 seconds to its next step, comes into the scoop through its front, or the ball ends. The times are
+  guesses to tune on the machine.
+- Loops run alongside modes and combos.
 
 ## Multiballs
 
@@ -837,7 +849,7 @@ default entry. They're shown in this order, after the high scores:
 | Heartwood Champ | Highest total from one Heartwood multiball |
 | Deep Roots | Most times the roots were spread in a game |
 | Spore Champ | Most spores applied in a game |
-| ArcStreak Champ | Longest run of reflex shots |
+| Loop Champ | Most times around one loop without leaving it |
 | Blind Spot | Most camera sets blinded in a game |
 
 Left out for now:

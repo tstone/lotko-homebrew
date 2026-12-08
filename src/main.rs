@@ -347,7 +347,7 @@ async fn main() {
           DropSweepSystem,
           SpreadRootsSystem::new(),
           ComboSystem::new(),
-          ArcStreakSystem::new(),
+          LoopSystem::new(),
           OutlaneSaveSystem::new(),
           // dmd
           DmdQuestStatusSystem::new(),

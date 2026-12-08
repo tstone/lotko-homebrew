@@ -32,8 +32,8 @@ const CONTAINER_Z: i8 = 10;
 /// The river freight terminal (design/city/cargo-quay.md). The lift ramp is the crane. Two containers sit on main
 /// shots, and hitting a container's shot pushes it one shot along toward the crane. Containers pushed onto the same
 /// shot stack, and move together from then on. Once a mode, a hit has a third of a chance to push two shots instead.
-/// Once both are in, the crane flashes and the ramp goes up, and hitting it
-/// completes the mode. The ramp stays down until then, as its coil buzzes while it holds the ramp up.
+/// Until both are in, a crane shot pulls the container farthest out a shot closer, so the hard shots (the orbits) never
+/// have to be made. Once both are in, the crane flashes and the ramp goes up, and hitting it completes the mode. The ramp stays down until then, as its coil buzzes while it holds the ramp up.
 pub struct CargoQuayMode {
   run: ModeRun,
   /// Where each container is. One at [`CRANE`] is loaded.
@@ -83,6 +83,9 @@ impl CargoQuayMode {
     if shot == CRANE {
       if self.is_loaded() {
         self.complete(ctx);
+      } else {
+        let times = ctx.systems.expect::<SporesSystem>().mode_shot(ctx.into());
+        self.push_from(self.farthest(), times, ctx);
       }
       return;
     }
@@ -97,6 +100,15 @@ impl CargoQuayMode {
       times += 1;
     }
     self.push_from(shot, times, ctx);
+  }
+
+  /// The shot of the container farthest from the crane, which a crane shot pulls in
+  fn farthest(&self) -> MainShot {
+    *self
+      .containers
+      .iter()
+      .max_by_key(|shot| distance_to_crane(**shot))
+      .unwrap()
   }
 
   /// Each of a Root Lash's hits pushes a container at random, or lifts them once both are loaded
@@ -306,6 +318,15 @@ mod tests {
     }
     assert_eq!(mode.pushes(), PUSHES);
     assert!(mode.is_loaded());
+  }
+
+  #[test]
+  fn the_crane_pulls_the_container_farthest_out() {
+    let mut mode = CargoQuayMode::new();
+    mode.containers = [MainShot::LeftOrbit, MainShot::RightOrbit];
+    assert_eq!(mode.farthest(), MainShot::LeftOrbit);
+    mode.containers = [MainShot::ArcRamp, MainShot::RightOrbit];
+    assert_eq!(mode.farthest(), MainShot::ArcRamp);
   }
 
   #[test]
